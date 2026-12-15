@@ -8,7 +8,7 @@ from orderlab import __version__
 
 ROOT = Path(__file__).resolve().parents[1]
 INCLUDE = (
-    "README.md", "pyproject.toml", "requirements.lock.txt", ".gitignore",
+    "LICENSE", "README.md", "pyproject.toml", "requirements.lock.txt", ".gitignore",
     ".github/workflows/tests.yml", "orderlab/*.py", "orderlab/rulebook.json",
     "web/index.html", "web/style.css", "web/app.js", "bench/*.py", "bench/*.html",
     "bench/cases.json", "bench/fixtures.json", "bench/reference/v03.json",

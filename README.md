@@ -2,6 +2,8 @@
 
 **v0.6.0**　Python 3.12 · SQLite · LangChain · Pytest · Playwright
 
+[**在线体验**](https://order-lab-replay.fanghao378077.chatgpt.site/) · [交易逻辑](orderlab/domain.py) · [只读工具](orderlab/agent.py) · [评测题库](bench/cases.json) · [MIT](LICENSE)
+
 按限价 10 元买入 100 股，冻结 1,000 元。40 股以 9.80 元成交，撤单时只退 600 元。成交支出 392 元，另外 8 元在成交时已经释放。Order Lab 把这笔账落实到逐笔流水，让助手引用证据解释金额，并支持脱离服务独立复算。
 
 ## 三种体验方式
@@ -13,6 +15,24 @@
 | 实际操作模拟账户 | Windows 双击 `体验作品.cmd` | 本机 Python 3.12，首次安装依赖需联网。使用全新临时库，无需密钥 |
 
 源码包解压后先打开 `examples/portfolio.html`。选择“分两次成交”，再点“故障复现”。两次成交的价差分别为 5 元和 3 元。错误版本把原委托金额整笔退回，导致多退 400 元。切到“成交 60 股”，观察差额如何变化。故障注入只用于隔离实验。
+
+## 一笔订单如何被复核
+
+```mermaid
+flowchart LR
+    A[模拟委托 / 成交 / 撤单] --> B[SQLite 写事务]
+    B --> C[订单与逐笔流水]
+    C --> D[按订单重建预期流水]
+    C --> E[只读工具]
+    D --> E
+    F[模拟规则] --> E
+    E --> G[证据校验与回答]
+    G --> H[快照导出与独立复算]
+```
+
+**可复现实验**　用 10,000 元初始资金运行 [撤单故障注入](tools/bug_experiment.py)。在隔离环境中关闭守恒校验，误退整笔冻结金额会让余额达到 10,008 元。恢复保护并按剩余冻结额退款后，余额为 9,608 元。
+
+**验证范围**　Windows、Python 3.12 和 Edge 下运行 232 项测试，另有 58 道离线行为评测。可在 [Actions](https://github.com/renjh76/order-agent-lab/actions) 查看 Linux 运行结果。评测使用合成订单及固定离线适配器，真实模型效果需单独测量。
 
 ## 本地部署
 
