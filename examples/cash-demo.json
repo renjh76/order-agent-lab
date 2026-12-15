@@ -1,0 +1,223 @@
+{
+  "run_id": "demo-cash-01",
+  "kind": "assistant",
+  "question": "请查订单O-000001，核对撤单释放和成交价差。",
+  "order_id": "O-000001",
+  "started_at": "2026-12-14T09:18:05.226741+00:00",
+  "completed_at": "2026-12-14T09:18:05.256282+00:00",
+  "status": "ok",
+  "reserved_calls": 0,
+  "charged_calls": 0,
+  "result": {
+    "mode": "offline",
+    "model": "scripted-rule-demo",
+    "answer": "订单 O-000001 状态 CANCELLED_PART，已成交 40 股，成交支出 392.00 元，剩余冻结 0.00 元。撤单累计释放 600.00 元，账本一致。费用为 0.00 元，成交时已另行释放价差 8.00 元。\n[SIM-CANCEL-01] 仅撤销未成交数量；已成交部分保留。撤单释放当前剩余冻结金额，不能释放原始委托金额。重复撤单不再记账。成交价差已在成交时单独释放；本模拟器手续费与税费均为0。",
+    "status": "ok",
+    "events": [
+      {
+        "name": "lookup_order",
+        "args": {
+          "order_id": "O-000001"
+        },
+        "ok": true,
+        "output": {
+          "order_id": "O-000001",
+          "symbol": "DEMO",
+          "quantity": 100,
+          "filled_quantity": 40,
+          "remaining_quantity": 60,
+          "limit_price": "10.00",
+          "status": "CANCELLED_PART",
+          "reserved": "0.00",
+          "spent": "392.00",
+          "open_quantity": 0,
+          "cancelled_quantity": 60
+        },
+        "duration_ms": 17.71
+      },
+      {
+        "name": "lookup_rule",
+        "args": {
+          "topic": "cancel"
+        },
+        "ok": true,
+        "output": {
+          "rule_id": "SIM-CANCEL-01",
+          "text": "仅撤销未成交数量；已成交部分保留。撤单释放当前剩余冻结金额，不能释放原始委托金额。重复撤单不再记账。成交价差已在成交时单独释放；本模拟器手续费与税费均为0。"
+        },
+        "duration_ms": 0.45
+      },
+      {
+        "name": "reconcile_cash",
+        "args": {
+          "order_id": "O-000001"
+        },
+        "ok": true,
+        "output": {
+          "order": {
+            "order_id": "O-000001",
+            "symbol": "DEMO",
+            "quantity": 100,
+            "filled_quantity": 40,
+            "remaining_quantity": 60,
+            "limit_price": "10.00",
+            "status": "CANCELLED_PART",
+            "reserved": "0.00",
+            "spent": "392.00",
+            "open_quantity": 0,
+            "cancelled_quantity": 60
+          },
+          "cancel_released": "600.00",
+          "price_improvement_released": "8.00",
+          "fees": "0.00",
+          "assumptions": "本模拟器不计费用、汇率和交收；价差在成交时释放。",
+          "checks": {
+            "cash_conserved": true,
+            "order_totals_match": true,
+            "ledger_matches": true,
+            "order_ledger_matches": true,
+            "fills_match": true,
+            "order_reserves_match": true,
+            "cash_drift": "0.00"
+          },
+          "consistent": true,
+          "sources": [
+            "orders:O-000001",
+            "ledger:O-000001",
+            "fills:O-000001",
+            "account:1"
+          ]
+        },
+        "duration_ms": 0.32
+      }
+    ],
+    "citations": [
+      "orders:O-000001",
+      "SIM-CANCEL-01",
+      "ledger:O-000001",
+      "fills:O-000001",
+      "account:1"
+    ],
+    "metrics": {
+      "model_calls": 4,
+      "tool_calls": 3,
+      "input_tokens": null,
+      "output_tokens": null,
+      "external_calls": 0,
+      "estimated_cost_cny": null,
+      "duration_ms": 23.12
+    },
+    "evidence": {
+      "order": {
+        "order_id": "O-000001",
+        "symbol": "DEMO",
+        "quantity": 100,
+        "filled_quantity": 40,
+        "remaining_quantity": 60,
+        "limit_price": "10.00",
+        "status": "CANCELLED_PART",
+        "reserved": "0.00",
+        "spent": "392.00",
+        "open_quantity": 0,
+        "cancelled_quantity": 60
+      },
+      "revision": 4,
+      "captured_at": "2026-12-14T09:18:05.250282+00:00",
+      "stale": false,
+      "cash": {
+        "order": {
+          "order_id": "O-000001",
+          "symbol": "DEMO",
+          "quantity": 100,
+          "filled_quantity": 40,
+          "remaining_quantity": 60,
+          "limit_price": "10.00",
+          "status": "CANCELLED_PART",
+          "reserved": "0.00",
+          "spent": "392.00",
+          "open_quantity": 0,
+          "cancelled_quantity": 60
+        },
+        "cancel_released": "600.00",
+        "price_improvement_released": "8.00",
+        "fees": "0.00",
+        "assumptions": "本模拟器不计费用、汇率和交收；价差在成交时释放。",
+        "checks": {
+          "cash_conserved": true,
+          "order_totals_match": true,
+          "ledger_matches": true,
+          "order_ledger_matches": true,
+          "fills_match": true,
+          "order_reserves_match": true,
+          "cash_drift": "0.00"
+        },
+        "consistent": true,
+        "sources": [
+          "orders:O-000001",
+          "ledger:O-000001",
+          "fills:O-000001",
+          "account:1"
+        ]
+      },
+      "audit": {
+        "version": 1,
+        "account": {
+          "initial": "10000.00",
+          "available": "9608.00",
+          "frozen": "0.00",
+          "spent": "392.00"
+        },
+        "ledger": [
+          {
+            "id": 1,
+            "order_id": "O-000001",
+            "event": "RESERVE",
+            "available_delta": "-1000.00",
+            "frozen_delta": "1000.00",
+            "spent_delta": "0.00"
+          },
+          {
+            "id": 2,
+            "order_id": "O-000001",
+            "event": "FILL",
+            "available_delta": "5.00",
+            "frozen_delta": "-100.00",
+            "spent_delta": "95.00"
+          },
+          {
+            "id": 3,
+            "order_id": "O-000001",
+            "event": "FILL",
+            "available_delta": "3.00",
+            "frozen_delta": "-300.00",
+            "spent_delta": "297.00"
+          },
+          {
+            "id": 4,
+            "order_id": "O-000001",
+            "event": "CANCEL",
+            "available_delta": "600.00",
+            "frozen_delta": "-600.00",
+            "spent_delta": "0.00"
+          }
+        ],
+        "fills": [
+          {
+            "id": 1,
+            "order_id": "O-000001",
+            "quantity": 10,
+            "price": "9.50"
+          },
+          {
+            "id": 2,
+            "order_id": "O-000001",
+            "quantity": 30,
+            "price": "9.90"
+          }
+        ]
+      }
+    }
+  },
+  "simulation": true,
+  "schema_version": 2
+}

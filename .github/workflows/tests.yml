@@ -1,0 +1,60 @@
+name: Order Lab offline tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.lock.txt
+      - name: Install dependencies
+        id: deps
+        run: |
+          python -m pip install -r requirements.lock.txt
+          python -m pip check
+          python -m playwright install --with-deps chromium
+      - name: Verify installed wheel and packaged browser assets outside the source tree
+        run: |
+          python -m pip wheel --no-deps --wheel-dir dist .
+          python -m pip install --no-deps dist/*.whl
+          python -I -m orderlab.showcase --help
+          python -I -c "from orderlab.server import WEB; assert all((WEB / f).is_file() for f in ('app.js','index.html','style.css'))"
+      - name: Regenerate offline work sample from synthetic fixtures
+        run: python -m tools.portfolio
+      - name: Test isolated SQLite databases and browser flows
+        run: python -m pytest -q --tb=short --junitxml=artifacts/pytest-results.xml
+      - name: Check the public example and offline evaluations
+        run: |
+          python -m tools.verify_export examples/cash-demo.json
+          python -m tools.evaluate --mode offline
+      - name: Evaluate agent behavior on fresh simulated ledgers
+        if: "!cancelled() && steps.deps.outcome == 'success'"
+        run: python -m tools.agent_eval --mode offline
+      - name: Keep offline evaluation diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-eval-offline
+          path: artifacts/agent-eval/offline/
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Save the standalone demo and Python package
+        uses: actions/upload-artifact@v4
+        with:
+          name: order-lab-demo
+          path: |
+            dist/*.whl
+            examples/portfolio.html
+            artifacts/portfolio/report.json
+          retention-days: 7

@@ -1,0 +1,56 @@
+# Order Lab · 模拟订单核验与只读 AI 助手
+
+**v0.6.0**　Python 3.12 · SQLite · LangChain · Pytest · Playwright
+
+按限价 10 元买入 100 股，冻结 1,000 元。40 股以 9.80 元成交，撤单时只退 600 元。成交支出 392 元，另外 8 元在成交时已经释放。Order Lab 把这笔账落实到逐笔流水，让助手引用证据解释金额，并支持脱离服务独立复算。
+
+## 三种体验方式
+
+| 目标 | 入口 | 运行条件 |
+| --- | --- | --- |
+| 看项目和故障案例 | [交互作品页](examples/portfolio.html) | 下载后用浏览器打开，可离线切换 3 组样例、导出 JSON |
+| 查看评测依据 | [58 题 Agent 回归](examples/agent-eval.html) · [规则检索实验](examples/rag.html) | 两份独立的本地 HTML 报告 |
+| 实际操作模拟账户 | Windows 双击 `体验作品.cmd` | 本机 Python 3.12，首次安装依赖需联网。使用全新临时库，无需密钥 |
+
+源码包解压后先打开 `examples/portfolio.html`。选择“分两次成交”，再点“故障复现”。两次成交的价差分别为 5 元和 3 元。错误版本把原委托金额整笔退回，导致多退 400 元。切到“成交 60 股”，观察差额如何变化。故障注入只用于隔离实验。
+
+## 本地部署
+
+建议在新目录中使用 Python 3.12 和锁定依赖。Windows PowerShell 可执行以下命令。
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.lock.txt
+.\.venv\Scripts\python.exe -m orderlab.showcase --open
+```
+
+macOS / Linux 使用 `python3.12 -m venv .venv` 和 `.venv/bin/python`。还可以在独立环境安装打包好的 wheel 并运行 `orderlab-demo --open`。wheel 包含应用、页面与规则，实验和测试脚本随源码提供。
+
+演示服务仅监听 127.0.0.1，自动选择空闲端口。打开时已选中一笔核验完成的订单，可展开证据、新建委托、模拟成交和撤单。Ctrl+C 停止服务并清理临时库。可选参数 `--port 8770 --idle-minutes 180` 固定端口并设置空闲退出。访问相同地址下的 `/api/health` 查看服务版本与模式，`/api/ready` 检查账本与静态文件，异常时返回 503。
+
+**模式边界**　专用演示入口固定离线。另一个入口 `启动演示.cmd` 使用持久库和自动模式，已有模型配置时可能调用 DeepSeek 并产生费用。分享时只发作品页或发布包，切勿打包工作目录、密钥、真实记录或数据库。应用采用单用户本机设计，不能直接将写接口开放给公网。
+
+## 工程设计
+
+- **交易模拟**　`orderlab/domain.py` 使用 Decimal 校验、整数分存储和 SQLite 写事务。请求编号防重放，同编号不同参数返回冲突，换编号重复撤单也不会重复记账。
+- **证据核验**　`orderlab/audit.py` 以订单和成交明细重建预期流水，区分账户总额与逐单归属。JSON 包含当时的快照，可核对计算一致性，未提供数字签名。
+- **只读助手**　`orderlab/agent.py` 用 LangChain 定义查单、查规则、对账三类工具。交易接口不暴露给模型。助手有调用预算、证据校验与过期提示。离线适配器用于测试，完整应用可选 DeepSeek。
+- **测试与评测**　`tests/` 覆盖业务、HTTP、并发、故障和浏览器行为。58 道独立回归题覆盖 6 类任务，使用固定题库与临时账本。通过数不代表线上模型准确率。
+- **检索实验**　`orderlab/retrieval.py` 使用 TF-IDF 和 SQLite 对 8 个规则片段排序。26 道开发题用于对比阈值和 Top-K，默认助手仍按固定主题查规则。
+
+## 验证与复现
+
+下列命令在源码根目录、已安装锁定依赖的虚拟环境内运行。Windows 浏览器测试默认使用 Edge。其他平台先执行 `python -m playwright install chromium`。
+
+```text
+python -m pip check
+python -m tools.verify_export examples/cash-demo.json
+python -m pytest -q
+python -m tools.agent_eval --mode offline --baseline bench/reference/v04.json
+python -m tools.bug_experiment
+python -m tools.portfolio
+```
+
+可将第一条核验命令中的路径换成作品页下载的任一 JSON。校验器使用 Python 标准库。返回码 0 代表账本一致，1 代表数据冲突或格式错误，2 表示证据不足。作品页生成器每次使用临时库，重跑 58 道回归及独立检索实验，刷新静态页面。
+
+详见[使用与实验手册](docs/使用与实验手册.md)和[评测设计](docs/Agent自动化评测.md)。本项目由 AI 辅助开发，所有账户与交易都是模拟数据，不涉及实际券商、交易路由或清算交收。

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Order Lab · 第四课 · 批量与并发</title>
+<style>
+:root{--ink:#123b43;--teal:#14796b;--blue:#3867ae;--muted:#526d75;--line:#d4e2e3;--paper:#f3f7f7}
+*{box-sizing:border-box}body{color:var(--ink);background:var(--paper);margin:0;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--ink);color:white}main,header div{max-width:1120px;padding:0 24px;margin:auto}header div,.flex{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}header div{padding-block:12px;font-size:13px}header b{font-size:19px;letter-spacing:-.5px}header i{font-weight:400;font-style:normal;color:#a9e6d9}
+h1,h2,p{margin:0}h1{font-size:clamp(22px,3vw,30px);line-height:1.4;margin:24px 0 6px}h2{font-size:17px}
+small,footer,details,.caption{font-size:13px;color:var(--muted)}
+#mode{margin:21px 0 12px}.toggle{padding:3px;border-radius:7px;background:#dce8e8;display:inline-flex;gap:3px}
+button{font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink);background:none;border:none;border-radius:5px;padding:7px 14px}button:hover{background:#e8f3f4}button[aria-pressed=true]{color:#106257;background:white;box-shadow:0 1px 3px #123b4326}button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+figure{margin:0;background:white;border:1px solid var(--line);border-radius:9px;padding:20px 24px 17px}
+.legend{display:flex;gap:15px;color:var(--muted);font-size:13px;flex-wrap:wrap}.legend span:before{content:"";display:inline-block;width:14px;height:8px;background:var(--teal);margin-right:6px}.legend span:nth-child(2):before{background:var(--blue)}.legend span:nth-child(3):before{background:#dae3e5}
+.run,.scale{display:grid;grid-template-columns:195px minmax(0,1fr) 116px;gap:22px;align-items:center}
+.scale{margin-top:14px;color:var(--muted);font-size:12px}.ticks{display:flex;justify-content:space-between}.run{padding:15px 0;border-bottom:1px solid #e2ebec}.run small{display:block}
+.track{height:42px;position:relative;background:repeating-linear-gradient(90deg,#e2eaed 0 1px,transparent 1px 25%);border-right:1px solid var(--line)}
+.extent,.bar{position:absolute;left:0;top:0;height:100%;background:#e8eeef;border-right:1px solid #8b9ea6}
+.bar{border:none;top:4px;height:15px;background:var(--teal);min-width:1px}.bar.second{top:23px;background:var(--blue)}
+strong{font-size:19px}.time,.end{text-align:right}.time strong{font-size:21px}#takeaway{line-height:1.7;padding:13px 16px;background:#e8f6f2;border-left:3px solid var(--teal);margin:16px 0 7px}
+#takeaway b{display:block;margin-bottom:3px}#plans{margin-top:22px}#plans>p{margin:4px 0 10px}.plan{display:flex;align-items:center;gap:9px;padding:7px 0;flex-wrap:wrap}.plan b{width:64px}.turn{padding:4px 10px;background:#dfeceb;font-size:14px;border-radius:4px}.turn em{font-size:12px;font-style:normal;margin-right:6px;color:var(--muted)}
+details{margin:16px 0 5px;border-top:1px solid var(--line);padding:13px 0}summary{font-weight:600;color:var(--ink);cursor:pointer}details p{margin:8px 0;overflow-wrap:anywhere}
+footer{margin-bottom:20px;overflow-wrap:anywhere}code{font-family:Consolas,monospace}
+@media(max-width:800px){.run,.scale{grid-template-columns:161px minmax(0,1fr) 95px;gap:11px}.time strong{font-size:18px}}
+@media(max-width:665px){
+ main,header div{padding-inline:14px}h1{margin:17px 0 6px}body{font-size:14px}#mode{margin:13px 0 10px}
+ figure{padding:13px 12px}.run{grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:10px 0}
+ .track{grid-column:1/-1;grid-row:2}.scale{display:block;margin-top:10px}.scale>span{display:none}.legend{gap:9px;font-size:12px}
+ .time strong{font-size:18px}.time small{font-size:12px}.plan{gap:5px}.plan b{width:100%}.turn{padding:3px 6px;font-size:13px}.turn em{margin-right:4px}#takeaway{padding:10px 12px}
+}
+</style></head>
+<body>
+<header><div><b>Order<i>Lab</i></b><span>第四课 · 离线实验</span></div></header>
+<main>
+<h1>批量和并发，分别省了什么？</h1>
+<p>为什么只退回 600 元？三种方案都用了 4 次工具，得到相同的回答和证据。</p>
+<div class="flex" id="mode">
+ <div role="group" aria-label="选择规则读取场景" class="toggle"><button id="local">本地规则</button><button id="slow">模拟慢查询</button></div>
+ <small id="count"></small>
+</div>
+<figure aria-label="两条规则的执行时间线">
+<div class="flex"><h2>两条规则怎样执行</h2><div class="legend"><span>撤单规则</span><span>守恒规则</span><span>调度与等待</span></div></div>
+<div class="scale"><span>方案与模型输出轮数</span><div id="ticks" class="ticks"></div><span class="end">耗时中位数</span></div>
+<div id="rows"></div>
+<div role="status" id="takeaway"></div>
+<figcaption class="caption">粗体为两条规则从发起到全部返回的耗时。下方小字为整次问答耗时，二者分别取中位数。每条时间线取规则耗时居中的那一次。</figcaption>
+</figure>
+<section id="plans"><h2>为什么能少等一轮？</h2>
+<p>查单成功后，核对账本需要的是订单快照，无需先读完两条规则。同一个框里的请求由模型一次提出。</p>
+<div id="flow"></div>
+</section>
+<details><summary>查看测量方法、耗时范围和限制</summary>
+<p id="limits"></p>
+<p>每种方式先预热一次，交替运行。C 复用两个工作线程，仅对两条相互独立的规则并发，按请求顺序回传。数据库查询和账本核对在主线程完成。计时不含创建数据库和线程池的时间。</p>
+<p>实验使用规则模型和同一个临时 SQLite 账本，检查请求与回复编号、结果、引用、完整回答和账本状态。模拟慢查询只给规则读取增加等待，没有模拟大模型网络延迟。这里没有实测 DeepSeek 费用或 Token 节省量。</p>
+<p>下列数据为规则阶段各次计时的最短值至最长值。</p><div id="range"></div>
+</details>
+<footer>课内实验不改变网页助手的默认策略。复现命令　<code>python -m tools.batch_lesson</code></footer>
+</main>
+<script type="application/json" id="lesson">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id),D=JSON.parse($('lesson').textContent);
+const labels={current:'A　当前流程',batch:'B　合并对账',parallel:'C　合并后并发'};
+const tasks={lookup_order:'查单',cancel:'撤单规则',conservation:'守恒规则',reconcile_cash:'对账'};
+function put(el,tag,text,cls=''){const n=document.createElement(tag);n.textContent=text;n.className=cls;el.append(n);return n}
+function middle(rows,key){return [...rows].sort((a,b)=>a[key]-b[key])[Math.floor(rows.length/2)]}
+const decimals=new Intl.NumberFormat('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt=n=>decimals.format(n);
+const overlap=r=>Math.max(r.spans[0][0],r.spans[1][0])<Math.min(r.spans[0][1],r.spans[1][1]);
+function display(profile){
+ const groups=D.profiles[profile],slow=profile==='slow',n=groups.batch.length;
+ const delay=D.delays.cancel+' 和 '+D.delays.conservation+' 毫秒';
+ $('local').setAttribute('aria-pressed',String(!slow));$('slow').setAttribute('aria-pressed',String(slow));
+ $('count').textContent=(slow?'两次读取分别等待 '+delay:'直接读取内存中的规则')+'　每组 '+n+' 次';
+ for(const id of ['ticks','rows','range','takeaway'])$(id).replaceChildren();
+ const chosen=Object.fromEntries(Object.keys(labels).map(k=>[k,middle(groups[k],'ms')]));
+ const max=Math.max(...Object.values(chosen).map(r=>r.ms));
+ const unit=max<2 ? 0.2 : max<10 ? 1 : 5;
+ const limit=4*unit*Math.ceil(max/4/unit);
+ for(let i=0;i<=4;i++) put($('ticks'),'span',Number((i*limit/4).toFixed(2))+(i===4?' ms':''));
+ for(const [key,name] of Object.entries(labels)){
+  const r=chosen[key],row=put($('rows'),'div','','run'),caption=put(row,'div','');
+  put(caption,'b',name);put(caption,'small',D.plans[key].length+' 轮输出 · 规则'+(key==='parallel'?'并发':'串行'));
+  const track=put(row,'div','','track');put(track,'div','','extent').style.width=r.ms/limit*100+'%';
+  r.spans.forEach(([a,b],i)=>{
+    const bar=put(track,'div','',i?'bar second':'bar');
+    bar.style.left=a/limit*100+'%';bar.style.width=(b-a)/limit*100+'%';
+    bar.title=(i?'守恒':'撤单')+'规则　'+fmt(a)+' 至 '+fmt(b)+' ms';
+  });
+  const col=put(row,'div','','time');put(col,'strong',fmt(r.ms)+' ms');
+  put(col,'small','全程 '+fmt(middle(groups[key],'full_ms').full_ms)+' ms');
+  const values=groups[key].map(x=>x.ms);
+  put($('range'),'p',name+'　'+fmt(Math.min(...values))+' 至 '+fmt(Math.max(...values))+' ms');
+ }
+ const delta=chosen.batch.ms-chosen.parallel.ms,amount=Math.abs(delta),count=groups.parallel.filter(overlap).length;
+ const meaning=delta>0?'缩短':'增加';
+ put($('takeaway'),'b','B 与 C 的模型轮数相同。并发让规则耗时'+meaning+'了 '+fmt(amount)+' ms。');
+ put($('takeaway'),'span',n+' 次并发实验中，有 '+count+' 次实际执行时间发生重叠。'+
+ (slow?'两个等待可以重叠，完成时间仍受较慢的那条规则限制。':'本地规则读取很快，提交任务和等待线程返回也需要时间。'));
+}
+for(const [title,key] of [['A','current'],['B、C','batch']]){
+ const row=put($('flow'),'div','','plan');put(row,'b',title);
+ D.plans[key].forEach((calls,i)=>{
+  if(i)put(row,'span','→');
+  const turn=put(row,'span','','turn');put(turn,'em','第'+(i+1)+'轮');put(turn,'span',calls.length?calls.map(x=>tasks[x]).join(' + '):'回答');
+ });
+}
+$('limits').textContent='每项执行 '+Object.values(D.profiles).reduce((n,p)=>n+p.current.length,0)+' 次正式测量。所有方案的最终回答、证据和引用一致。';
+$('local').onclick=()=>display('local');$('slow').onclick=()=>display('slow');display('local');
+</script></body></html>

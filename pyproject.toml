@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "order-agent-lab"
+version = "0.6.0"
+description = "Local simulated order ledger with read-only assistant and evidence replay"
+requires-python = ">=3.11"
+dependencies = ["langchain>=1,<2", "langchain-deepseek>=1,<2"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "playwright>=1.50,<2"]
+
+[project.scripts]
+orderlab-demo = "orderlab.showcase:main"
+
+[tool.setuptools]
+packages = ["orderlab", "orderlab.web"]
+package-dir = {"orderlab.web" = "web"}
+
+[tool.setuptools.package-data]
+orderlab = ["rulebook.json"]
+"orderlab.web" = ["index.html", "app.js", "style.css"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"

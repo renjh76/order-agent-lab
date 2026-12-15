@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Order Lab · 订单与资金核验</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<header><a class="brand" href="/">ORDER<span>LAB</span></a><span class="tag">个人工程实践 / 本地模拟 <span id="app-version"></span></span><span id="mode" class="mode"></span></header>
+<main>
+<section class="intro"><div><p class="eyebrow">从一笔订单，追到每一笔资金</p><h1>订单与资金核验工作台</h1><p class="sub">下单、模拟成交、撤销剩余数量。每一步都有可以核对的账本。</p></div><div id="health" class="health" role="status">正在读取账本</div></section>
+<div id="upgrade-note" class="warning" hidden>服务需要重启：关闭旧的启动窗口，再运行“启动演示.cmd”，然后刷新页面。已有订单会保留。</div>
+<section class="connectionbar" aria-label="模型连接与预算"><div><strong id="config-state">正在检查本地配置</strong><p id="budget" class="footnote"></p></div><button type="button" id="check-connection" class="secondary">检查模型连接</button><p id="config-message" role="status"></p></section>
+<section id="pending-request" class="warning" hidden aria-live="polite"><strong>有一个请求尚未确认结果</strong><p id="pending-description"></p><button id="retry-request" type="button">使用原编号重试</button><small>重试会查询原结果，或继续原请求，不会生成新的请求编号。</small></section>
+<section class="balances" aria-label="账户金额"><article><p>可用金额</p><strong id="available">—</strong><small>人民币 · 模拟账户</small></article><article><p>冻结金额</p><strong id="frozen">—</strong><small>尚未成交的委托占用</small></article><article><p>累计成交支出</p><strong id="spent">—</strong><small>已成交数量 × 实际成交价</small></article></section>
+<div class="workspace"><div class="operations">
+<section class="panel"><div class="panelhead"><h2>01 <span>创建模拟委托</span></h2><span class="muted">初始现金 10,000.00 元</span></div>
+<form id="order-form"><label>模拟标的<input id="symbol" value="DEMO" maxlength="10" required pattern="[A-Z][A-Z0-9]{0,9}"></label><label>委托数量<input id="quantity" type="number" min="1" max="1000000" step="1" value="100" required></label><label>买入限价 / 元<input id="limit-price" type="number" min="0.01" max="1000000" step="0.01" value="10.00" required></label><button id="submit-order" type="submit">提交模拟委托</button></form></section>
+<section class="panel"><div class="panelhead"><h2>02 <span>订单状态</span></h2><button id="refresh" class="quiet">刷新账本</button></div><div class="filters"><label>查找订单<input id="order-search" placeholder="订单号或模拟标的"></label><label>状态<select id="order-filter"><option value="">全部状态</option><option value="SUBMITTED">已提交</option><option value="FILLED_PART">部分成交</option><option value="FILLED_ALL">全部成交</option><option value="CANCELLED_PART">部分成交后撤单</option><option value="CANCELLED_ALL">全部撤单</option></select></label></div><div id="empty" class="empty">创建第一笔委托后，在这里查看订单。</div><div class="tablewrap"><table id="orders-table"><thead><tr><th>订单 / 标的</th><th>状态</th><th>委托 / 已成交</th><th>剩余冻结</th></tr></thead><tbody id="orders"></tbody></table></div>
+<div id="order-actions" hidden><p class="selected">当前订单 <strong id="selected-id"></strong></p><form id="fill-form"><label>本次成交数量<input id="fill-quantity" type="number" min="1" step="1" value="40" required></label><label>本次成交价 / 元<input id="fill-price" type="number" min="0.01" step="0.01" value="9.80" required></label><button type="submit" id="fill-order">模拟成交</button><button type="button" id="cancel-order" class="secondary">撤销剩余委托</button></form></div></section>
+<section class="panel"><div class="panelhead"><h2>03 <span>资金流水</span></h2><label class="inline-label">范围<select id="ledger-scope"><option value="selected">当前订单</option><option value="all">全部订单</option></select></label></div><p id="order-summary" class="selected"></p><div class="tablewrap"><table><thead><tr><th>订单</th><th>事件</th><th>可用变化</th><th>冻结变化</th><th>成交支出变化</th></tr></thead><tbody id="ledger"></tbody></table></div><p class="footnote">本项目自定简化规则：忽略费用、汇率与交收；价差即时释放。</p></section>
+<section class="panel"><div class="panelhead"><h2>04 <span>问答与连接记录</span></h2><label class="inline-label">范围<select id="history-scope"><option value="selected">当前订单</option><option value="all">全部记录</option></select></label></div><p class="footnote">查看最近 20 条记录；查看和导出不会再次调用模型。</p><div id="run-history"></div><p id="history-empty" class="empty">尚无记录。</p></section>
+</div>
+<aside class="panel assistant"><p class="eyebrow">READ-ONLY ASSISTANT</p><h2>让每个解释都有依据</h2><p class="sub">助手只能查询所选订单、检索模拟规则、核对账本，不能执行交易。</p><form id="ask-form"><label for="question">关于这笔订单，你想了解什么？</label><textarea id="question" rows="4" maxlength="2000">部分成交后撤单，为什么没有退回全部冻结金额？请核对资金。</textarea><button id="ask" type="submit">查询并核对</button></form><p id="answer-context" tabindex="-1" class="footnote"></p><div id="fact-card" hidden><h3>数据库事实</h3><dl id="facts"></dl>
+<details id="audit" hidden><summary id="audit-summary"></summary>
+<ol id="audit-entries"></ol>
+<p id="audit-account" class="footnote"></p></details>
+<p id="legacy-audit" class="footnote" hidden>这条历史记录只保存了核对汇总，未保存当时的逐笔明细。</p>
+</div><h3 class="answer-heading">模型解释 / 处理结果</h3><div id="answer" role="status" aria-live="polite">等待选择订单。</div><details id="evidence"><summary>查看工具调用与证据</summary><pre id="events"></pre></details><p id="usage" class="footnote"></p><a id="export-run" hidden>导出本次记录 JSON</a></aside>
+</div>
+<div id="notice" role="alert" aria-live="polite"></div>
+<footer>模拟订单不连接券商，不使用真实账户或资金。工具证据与模型解释可以分别核对。</footer>
+</main></body></html>

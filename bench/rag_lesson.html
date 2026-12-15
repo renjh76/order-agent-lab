@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Order Lab · 第七课 · 规则检索</title>
+<style>
+:root{--ink:#123b43;--teal:#096b5a;--line:#d5e2e3;--muted:#4f6972;--warm:#964109;--wash:#e7f5ef}
+*{box-sizing:border-box}body{margin:0;background:#f2f6f6;color:var(--ink);font:15px/1.58 'Segoe UI','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+main,header div{width:min(1110px,94%);margin:auto}header{background:var(--ink);color:white}header div,.flex,.group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header div,.flex{justify-content:space-between}
+header div{padding:12px 0;font-size:13px}header b{font-size:19px;letter-spacing:-.6px}header span{color:#a9e6d9}
+main{padding:22px 0 36px}h1,h2,p{margin:0}h1{font-size:clamp(22px,3vw,29px)}h2{font-size:17px}
+small,.hint{font-size:13px;color:var(--muted)}section,.panel{background:white;border:1px solid var(--line);padding:17px 20px;border-radius:10px;min-width:0}
+section,.grid,details{margin-top:14px}select,button,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--teal)}
+select,button{border:1px solid #bbcdcc;background:white;padding:6px 12px;border-radius:6px}button{font-size:14px}
+button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}button:hover{border-color:var(--teal)}
+:focus-visible{outline:3px solid #d99333;outline-offset:2px}
+select{width:100%;font-weight:600;font-size:17px;padding:10px;margin:8px 0 14px}input{width:130px}output{color:var(--teal);font-weight:700}
+.group{gap:6px}.group>span{font-size:14px;margin-right:3px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#lesson{margin-top:12px;padding:9px 13px;background:#f2f7fa;border-left:3px solid #5c8495;color:#315360;font-size:14px}
+.row,article{border-top:1px solid var(--line);margin-top:11px;padding-top:10px}
+code{font:600 13px Consolas,monospace;color:var(--teal);margin-right:7px}
+.track{height:6px;background:#e9eff1;margin:6px 0;border-radius:5px;position:relative}
+.track i,.track em{display:block;position:absolute}.track i{height:6px;background:#89a2ac;border-radius:5px}.track em{background:#bd6024;width:2px;height:12px;top:-3px}
+.selected .track i{background:var(--teal)}.selected .score,.good{color:var(--teal)}.warn{color:var(--warm)}.score{color:var(--muted);font-size:13px}
+#evidence article p{margin:5px 0}.money{background:var(--wash);padding:8px 12px;color:#075b4b;font-weight:600}
+#verdict{margin:12px 0 4px;font-weight:600}#gold{display:block;margin-top:10px}#totals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 6px}
+#totals div{border-left:3px solid var(--line);padding-left:14px}#totals b{display:block;font-size:23px}summary{cursor:pointer;color:var(--teal)}details p{margin-top:8px}footer{margin-top:12px;color:var(--muted);font-size:13px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}#totals{grid-template-columns:1fr 1fr}select{font-size:15px}section,.panel{padding:14px}header div{gap:2px}#question{display:block}input{width:110px}}
+@media(min-width:781px){#question{display:none}}
+#compare{scroll-margin:12px}.compareLink{color:var(--teal);font-weight:600}
+#matrix{margin:14px 0;display:grid;grid-template-columns:minmax(105px,1fr) minmax(238px,2.35fr) repeat(4,minmax(82px,1fr));align-items:center}
+.policy{display:contents}.policy>div{padding:10px 3px;border-top:1px solid var(--line);text-align:right;align-self:stretch}
+.policy>div:first-child,.policy>div:nth-child(2){text-align:left}.policy>div:first-child{font-weight:600}
+.policy:first-child>div{font-size:13px;color:var(--muted);border:0}.policy.active>div{background:#f1f7f7}
+.slots{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}
+.slots span{display:grid;place-items:center;min-height:24px;background:#f2f5f5;font:13px Consolas,monospace;color:#60737b}
+.slots .correct{color:white;background:var(--teal)}.slots .excess{background:#ffead5;color:#833e0b}
+.slots .miss{outline:1px dashed var(--warm);outline-offset:-1px;color:var(--warm);background:white}
+#comparisonText{margin:8px 0;color:var(--teal);font-weight:600}
+#probe p{margin:8px 0}#probe .example{border-left:3px solid var(--line);padding-left:12px}
+#probe .example b{display:block}#probe code{white-space:nowrap}
+@media(max-width:800px){
+ #matrix{display:block}.policy{display:grid;grid-template-columns:repeat(4,1fr);padding:9px 0;border-top:1px solid var(--line)}
+ .policy:first-child{display:none}.policy>div{border:0;text-align:left;padding:3px 0;font-size:14px}
+ .policy>div:nth-child(-n+2){grid-column:1/-1}.policy>div[data-label]::before{content:attr(data-label);display:block;font-size:12px;color:var(--muted)}
+}
+</style>
+</head>
+<body>
+<header><div><b>Order Lab <span> / 07</span></b><span>离线检索实验　·　模拟订单 O-000001</span></div></header>
+<main>
+<h1>一句话问了两件事，依据找全了吗？</h1>
+<div class="flex"><p class="hint">先看整句结果，再点「分句检索」。对比撤单释放的 600 元和成交时释放的 8 元各自对应哪条规则。</p>
+<a class="compareLink" href="#compare" id="jumpCompare">对比 Top 2、Top 8 和全量</a></div>
+<section>
+<div class="flex"><label for="case"><b>选择问题</b></label><div class="group"><button data-jump="0">两笔释放</button><button data-jump="13">口语漏检</button><button data-jump="20">相似误检</button></div></div>
+<select id="case"></select><p id="question"></p>
+<div class="flex">
+<div class="group" id="modes"><span>提问方式</span><button data-mode="whole">整句检索</button><button data-mode="split">分句检索</button></div>
+<div class="group" id="k"><span>最多返回</span><button data-k="1">Top 1</button><button data-k="2">Top 2</button><button data-k="3">Top 3</button><button id="topAll"></button></div>
+<label class="group" for="threshold"><span>相似度阈值</span><input id="threshold" type="range" value="10" min="0" max="25" step="5"><output id="value" for="threshold"></output></label>
+</div>
+<p id="lesson"></p>
+</section>
+<div class="grid">
+<div class="panel">
+<div class="flex"><h2>01　候选规则</h2><small>橙线代表阈值 · 优先展示入选规则</small></div>
+<div id="ranking"></div>
+</div>
+<div class="panel" aria-live="polite">
+<div class="flex"><h2>02　规则原文与账本事实</h2><small id="version"></small></div>
+<p id="verdict"></p><div id="evidence"></div><small id="gold"></small>
+</div>
+</div>
+<section>
+<div class="flex"><h2 id="all"></h2><small>统计检索结果，包含被回答规则拦截的误检</small></div>
+<div id="totals"></div>
+<p class="hint">找全按题计，允许多找。召回、精确率按片段计。最后一项统计范围外问题中返回了任意片段的题数，越少越好。</p>
+</section>
+<section id="compare">
+<div class="flex"><h2>04　多取的片段回答了哪个问题？</h2><small id="scope"></small></div>
+<p id="comparisonText"></p>
+<div class="group"><button data-jump="0">撤单与价差</button><button data-jump="10">限价与成交</button><button data-jump="20">到账时间</button></div>
+<div id="matrix" role="table" aria-label="对比当前问题的片段和全部题目的检索效果"></div>
+<p class="hint">绿色为命中，橙色为多取，虚线为漏掉，灰色为未取。四项指标汇总全部题目。字符数仅计规则原文，包含标点。统计发生在回答拦截前，无法换算成实际费用或响应时间。</p>
+<p class="row" id="tradeoff"></p>
+<details id="probe"><summary>精简 Top 2 的反例 · 把「以及」换成逗号</summary><div id="probeRows"></div>
+<p class="hint">这两个例子固定使用分句检索和 0.10 阈值，单独验证策略局限，不计入上表。这里只按标点断句。「以及」连接的两个意图会共用最高分，手续费规则可能被过滤。</p></details>
+</section>
+<details class="panel"><summary>这些分数是怎么算的？</summary>
+<p>将 3 条规则按含义拆成 8 个片段。把标题、辅助关键词和原文切成汉字与相邻双字，按 TF-IDF 计算稀疏向量，单字权重再乘以 0.22。SQLite 存储每个词对应的片段和权重，归一化向量的点积就是余弦相似度。分数反映字词重合程度，不能当成回答正确的概率。</p>
+<p>整句模式使用一个问题向量。分句模式按标点拆开，先取各句过线的第一名，再取第二名，同名次按得分排序并去重，直到达到 Top K。图中分句得分来自对应的子句。只有正分片段才进入候选。</p>
+<p>本页回放 Python 预先计算的检索结果。预设标签只用于评分。右侧仅摘录原文，金额来自独立的模拟账本。范围外问题另有关键词拦截，仍可能遗漏。双击「练习规则检索.cmd」可自行提问。</p>
+</details>
+<footer>Order Lab　/　TF-IDF + SQLite　·　小样本开发集，未调用在线模型。</footer>
+</main>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id);
+function add(parent,tag,text,cls=''){
+ const node=document.createElement(tag);node.className=cls;node.textContent=text;parent.append(node);return node;
+}
+const keys=Object.keys(data.docs), count=keys.length;
+el('topAll').dataset.k=count;el('topAll').textContent='Top '+count;
+let mode=location.hash==='#compare'?'split':'whole',k=2;
+const box=el('case'),range=el('threshold');
+data.modes.whole.rows.forEach((item,i)=>box.add(new Option(String(i+1).padStart(2,'0')+'　'+item.question,i)));
+function ratio(count,base){return base ? count+' / '+base+'　'+Math.round(count*100/base)+'%' : '—'}
+function compare(current,i,t){
+ const q=current.rows[i],stats=current.metrics, matrix=el('matrix');
+ matrix.replaceChildren();
+ el('scope').textContent=(mode==='split'?'分句':'整句')+'检索，阈值 '+(t/100).toFixed(2);
+ el('comparisonText').textContent=q.question;
+ const labels=['策略','本题入选片段','找全题数','片段精确率','范围外误检','原文字符'];
+ function line(values,active=false){
+  const row=add(matrix,'div','','policy'+(active?' active':''));row.setAttribute('role','row');
+  return values.map((value,n)=>{
+   const cell=add(row,'div',value);cell.setAttribute('role',values===labels?'columnheader':'cell');
+   if(n>1)cell.dataset.label=labels[n];
+   return cell;
+  });
+ }
+ line(labels);
+ const top2=stats['2-'+t],large=stats[count+'-'+t],compact=stats['compact-'+t];
+ for(const [label,sc] of [['Top 2',top2],['Top '+count,large],['精简 Top 2',compact],['全部片段',stats.full]]){
+  const row=line([label,'',sc.complete+' / '+sc.supported,sc.retrieved?(sc.covered*100/sc.retrieved).toFixed(1)+'%':'—',sc.false_hits+' / '+sc.unsupported,sc.total_chars],sc===stats[k+'-'+t]);
+  const slots=add(row[1],'div','','slots');
+  for(const id of keys){
+   const need=q.expected.includes(id),found=sc.picks[i].includes(id);
+   const [cls,desc]=found?(need?['correct','命中']:['excess','多取']):(need?['miss','漏掉']:['','未取']);
+   const item=add(slots,'span',id,cls);
+   item.title=data.docs[id].title+' · '+desc;item.setAttribute('aria-label',id+' '+item.title);
+  }
+ }
+ el('tradeoff').textContent='Top '+count+' 在这组题中单题最多取到 '+large.max_count+' 条。全量每题都取 '+count+' 条，连没有相关规则的问题也会拿到全部片段。精简 Top 2 还会过滤掉得分低于'+(mode==='split'?'各自子句':'整句')+'最高分 '+Math.round(data.compact_ratio*100)+'% 的候选。';
+}
+for(const probe of data.probe){
+ const block=add(el('probeRows'),'p','','example');add(block,'b',probe.question);
+ add(block,'span','原 Top 2　'+probe.top2.map(h=>h.id+' '+h.score.toFixed(3)).join('、')+'　精简后保留 '+probe.compact.join('、'));
+}
+function draw(){
+ const i=Number(box.value), t=Number(range.value), current=data.modes[mode];
+ const row=current.rows[i], m=current.metrics[k+'-'+t], picks=m.picks[i];
+ el('question').textContent=row.question;
+ el('value').textContent=(t/100).toFixed(2);
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+ document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));
+ el('lesson').textContent='本题最多取 '+k+' 条，实际取到 '+picks.length+' 条，共 '+m.chars[i]+' 个原文字符。'+(mode==='whole'?'整句只计算一次相似度，低于阈值的候选会被过滤。':'分句后优先保留各句的第一名，再按名次补充其他片段。');
+ const list=el('ranking'),ev=el('evidence');list.replaceChildren();ev.replaceChildren();
+ const seen=new Set();
+ const sorted=[...row.ranked].sort((a,b)=>Number(picks.includes(b.id))-Number(picks.includes(a.id)));
+ for(const hit of sorted){
+  if(seen.has(hit.id)||seen.size>=Math.max(4,k))continue;
+  if(hit.score<t/100 && picks.includes(hit.id))continue;
+  seen.add(hit.id);
+  const selected=picks.includes(hit.id),item=add(list,'div','','row'+(selected?' selected':''));
+  const head=add(item,'div','','flex'),title=add(head,'b','');
+  add(title,'code',hit.id);add(title,'span',data.docs[hit.id].title);
+  add(head,'strong',hit.score.toFixed(3)+'　'+(selected?'入选':hit.score<t/100?'低于阈值':'超出 K'),'score');
+  const bar=add(item,'div','','track');add(bar,'i','').style.width=hit.score*100+'%';add(bar,'em','').style.left=t+'%';
+  add(item,'small',(mode==='split'?'「'+hit.part+'」第 '+hit.position+' 名 · ':'')+'重合字词　'+hit.matches.join(' / '));
+ }
+ if(!seen.size)add(list,'p','没有重合的汉字或双字。','row');
+ const missing=row.expected.filter(id=>!picks.includes(id)), extra=picks.filter(id=>!row.expected.includes(id));
+ const outside=!row.expected.length;
+ const verdict=outside?(picks.length?'范围外问题误检':'正确留空'):missing.length?'漏掉 '+missing.join('、'):'已找全所需依据';
+ el('verdict').textContent=verdict+(!outside&&extra.length?'，另有 '+extra.join('、')+' 无关':'');
+ el('verdict').className=missing.length||extra.length?'warn':'good';
+ el('gold').textContent='预设标签　'+(row.expected.join(' + ')||'无适用规则')+'　·　仅用于评分';
+ el('version').textContent='模拟账本 v'+data.revision;
+ if(row.guard||!picks.length)add(ev,'p',row.guard||data.no_hit);
+ else for(const id of picks){
+  const doc=data.docs[id],article=add(ev,'article','');
+  add(article,'code',doc.source+' · '+id);add(article,'p',doc.quote);
+  if(doc.fact)add(article,'p',doc.fact,'money');
+ }
+ el('all').textContent='03　全部 '+current.rows.length+' 道题的检索表现';
+ const totals=el('totals');totals.replaceChildren();
+ for(const [label,n,d] of [['找全问题',m.complete,m.supported],['片段召回率',m.covered,m.required],['片段精确率',m.covered,m.retrieved],['范围外误检',m.false_hits,m.unsupported]]){
+  const card=add(totals,'div','');add(card,'small',label);add(card,'b',ratio(n,d));
+ }
+ compare(current,i,t);
+}
+function showComparison(){mode='split';range.value=10;k=2;draw()}
+el('jumpCompare').onclick=()=>{if(location.hash==='#compare')showComparison()};
+window.addEventListener('hashchange',()=>{if(location.hash==='#compare')showComparison()});
+box.onchange=range.oninput=draw;
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;draw()});
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{k=Number(b.dataset.k);draw()});
+document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{box.value=b.dataset.jump;draw()});
+draw();
+</script>
+</body></html>

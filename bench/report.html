@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Order Lab · Agent 评测</title>
+<style>
+:root{--ink:#163b40;--muted:#526c71;--jade:#126b60;--ok:#2c8779;--light:#e2f3ec;--red:#b43621;--rose:#fce9e2;--line:#d6e1df;--paper:#f4f7f7;--blue:#2c5da3}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.58 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#123e40;color:white}main,.mast{width:min(1360px,94%);margin:auto}.mast,.line,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.mast{min-height:60px}.mast strong{font-size:19px;letter-spacing:-.6px}.mast strong span{color:#98d9ca;font-weight:400}.mast small{margin-left:auto;color:#c9e2dd}.mast b{font-size:12px;border-left:1px solid #608581;padding-left:13px;font-weight:500}main{padding:24px 0 40px}
+h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:-.6px}h2{font-size:17px}h3{font-size:13px;color:var(--muted);margin:19px 0 6px}small,.sub{font-size:12px;color:var(--muted)}#hint{margin:6px 0 18px}.badge{border-radius:4px;background:var(--light);color:var(--jade);padding:3px 8px;font-size:12px;font-weight:600}.bad{background:var(--rose);color:var(--red)}.fixed{background:#e5effd;color:var(--blue)}
+.frame{background:white;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.stats{display:flex;flex-wrap:wrap;gap:16px 0;background:#fafcfc;border-bottom:1px solid var(--line);padding:18px 0}
+.stat{flex:1 1 135px;padding:0 18px;border-left:1px solid var(--line)}.stat:first-child{border:0}.stat strong{display:block;font-size:22px;font-weight:600;line-height:1.4}.stat strong span{font-size:13px;color:var(--muted);font-weight:400}
+#bands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px 34px;padding:18px 21px 22px}.bandLabel{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px}.tiles{display:flex;flex-wrap:wrap;gap:4px}
+button,select,input{font:inherit;color:inherit;cursor:pointer;border:1px solid #c7d7d4;border-radius:5px;background:white;padding:6px 10px}button:hover{background:var(--light)}button:focus-visible,select:focus-visible,input:focus-visible,article:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tile{flex:1 0 10px;max-width:54px;background:var(--ok);border:0;padding:0;height:16px;border-radius:3px}.tile.bad{background:repeating-linear-gradient(120deg,#b43621,#b43621 4px,#d7563e 4px,#d7563e 7px)}.tile.fixed{background:#4675bb}.tile:hover,.tile.selected{outline:2px solid var(--ink);outline-offset:1px}.legend{display:flex;align-items:center;gap:15px;font-size:12px;color:var(--muted);flex-wrap:wrap;margin:12px 0 18px}.legend span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px;background:var(--ok)}.legend span:nth-child(2):before{background:#4675bb}.legend span:nth-child(3):before{background:var(--red)}
+#changes{margin-left:auto;font-weight:600;color:var(--blue)}.controls{margin:22px 0 12px;gap:9px}.controls h2{margin-right:auto}input{cursor:text;max-width:250px}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.list{max-height:670px;overflow:auto}.row{display:grid;width:100%;grid-template-columns:56px 1fr auto;align-items:center;gap:12px;padding:13px 17px;text-align:left;border:0;border-bottom:1px solid #e5edec;border-radius:0}.row div{min-width:0}.row p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.row[aria-pressed=true]{box-shadow:inset 4px 0 var(--jade);background:#edf7f3}.row .badge{text-align:center}.row small{font-size:11.5px}
+article{padding:20px 24px;max-height:670px;overflow:auto;border-left:1px solid var(--line);overflow-wrap:anywhere;scroll-margin:8px}article h2{font-size:16px;margin:10px 0 4px}.note{padding:10px 12px;margin-top:12px;border-radius:5px;font-size:13px;white-space:pre-wrap}.answer{padding:11px 14px;border-left:3px solid #76b3a6;background:var(--paper);white-space:pre-wrap;font-size:13px}
+details{font-size:13px;border-top:1px solid var(--line);padding:9px 0}summary{cursor:pointer;font-weight:600}summary small{margin-left:8px}pre{font-size:12px;padding:12px;white-space:pre-wrap;word-break:break-all;background:#f5f7fa;margin:8px 0}footer{margin-top:18px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}#method{line-height:1.85;margin-top:12px}#method p{margin-top:8px}#method summary{color:var(--ink)}
+@media(max-width:950px){.stat{flex-basis:32%}#bands{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:minmax(0,1fr)}.list{max-height:330px}article{border:0;border-top:2px solid var(--line);max-height:none}.controls h2{flex-basis:100%}}
+@media(max-width:580px){.mast{padding:10px 0;gap:4px 10px}.mast small{width:100%}main{padding-top:16px}.stats{row-gap:12px}.stat{flex-basis:48%;padding:0 14px}.stat strong{font-size:19px}#bands{grid-template-columns:1fr;gap:12px;padding:15px}.legend{gap:10px}#changes{margin:0;width:100%}.controls input{width:100%;max-width:none}.controls select{flex:1;min-width:0}.row{gap:8px;padding:12px}article{padding:14px}}
+#tool-lab{padding:17px 21px 0;scroll-margin:14px}
+#tool-lab .line small{margin-left:auto}
+#route-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:12px 0 16px}
+.measure strong{font:600 17px/1.4 "Segoe UI",sans-serif;margin-left:8px;color:var(--jade)}
+.measure small{display:block}
+#lesson{padding:12px 0 16px}#lesson summary{font-size:14px;color:var(--jade)}
+#lesson summary small{font-weight:400}
+#lesson p{margin:8px 0}#switches{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+#switches button{padding:5px 12px}#switches button[aria-pressed=true]{color:white;background:var(--jade);border-color:var(--jade)}
+#example{background:#f6f9f9;border-radius:6px;display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:13px 16px;align-items:center}
+#example>div{min-width:0}#example strong{font-size:16px}
+.action{display:flex;align-items:center;gap:8px;padding:4px 0;flex-wrap:wrap}
+.action code{font:13px Consolas,monospace;overflow-wrap:anywhere}
+.action .badge{margin-left:auto}
+.compareline{font-size:12px;color:var(--blue);margin:0 0 12px}.compareline button{color:var(--blue);background:none;border:0;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:1px 8px}
+@media(max-width:870px){#route-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#example{grid-template-columns:minmax(0,1fr);gap:10px}#tool-lab{padding:13px 12px 0}#tool-lab .line small{margin-left:0}.measure strong{display:block;margin:0}#lesson summary small{display:block;margin-left:0}.action{gap:4px}.action code{font-size:11px}.action .badge{font-size:11px;padding:2px 5px}#example{padding:10px}}
+</style></head>
+<body>
+<header><div class="mast"><strong>Order<span>Lab</span></strong><b id="mode"></b><small id="date"></small></div></header>
+<main>
+<div class="line"><h1>订单助手评测</h1><span id="result" class="badge"></span></div>
+<p class="sub" id="hint"></p>
+<section class="frame" aria-label="本轮结果"><div class="stats" id="stats"></div><div id="bands"></div></section>
+<div class="legend"><span>通过</span><span>本轮修复</span><span>未通过</span>点击色块查看单题证据<b id="changes"></b></div>
+<section class="frame" id="tool-lab" aria-label="工具调用分析">
+<div class="line"><h2>工具调用分析</h2><small id="scope"></small></div>
+<div id="route-stats"></div>
+<div id="route-comparison" class="compareline" hidden></div>
+<details id="lesson" open><summary>第二课 · 哪一步多了，哪一步漏了？<small>教学模拟，独立于本轮评分，无需联网</small></summary>
+<p>例题　部分成交后撤单，为什么没退回全部冻结金额？请核对资金。</p>
+<p class="sub">本例要求查订单、查撤单规则、核对账本。另允许补查守恒规则。切换下方情形，观察两项指标。</p>
+<div id="switches" role="group" aria-label="切换模拟调用"></div>
+<div id="example" aria-live="polite"></div>
+</details>
+</section>
+<div class="controls"><h2 id="count" aria-live="polite"></h2>
+<select aria-label="筛选场景" id="group"><option value="">全部场景</option></select>
+<select aria-label="筛选结果" id="filter"><option value="">全部结果</option><option value="fail">未通过</option><option value="fixed">本轮修复</option><option value="regression">新增失败</option><option value="pass">通过</option></select>
+<input id="search" type="search" placeholder="搜索题目、编号、工具" aria-label="搜索题目、编号、工具"></div>
+<div class="frame split"><section class="list" id="list" aria-label="案例列表"></section><article id="detail" tabindex="-1" aria-label="单题详情"></article></div>
+<footer><p id="meta"></p><details id="method"><summary>评分口径与局限</summary>
+<p>每道题要求所有适用检查都通过。工具命中只统计预期正常回答的题目，要求完成所有必要调用，允许指定补充，无重复、无关或出错的调用。相同快照中，规则按主题去重。精确率和召回率按全组累计次数计算。参数合规检查工具名、字段、目标订单和可用主题，选错业务主题会降低精确率。分母为零时显示“—”。</p>
+<p>事实冲突按题计数，仅检查这些问题中实际成功返回的答案，覆盖明确标注的金额、股数、订单、状态和规则引用。漏答单独计数，不能把未检测出矛盾当成全文正确。</p>
+<p>错误回答拦截使用人工构造的异常模型输出。延迟按预期可正常回答的样本用最近秩计算，不含建库时间。离线延迟不代表模型网络延迟，历史复评沿用原记录。重复执行同一题不增加独立题目数。</p>
+<p>比较要求同一题库、评分脚本、运行方式、题目和轮次。金额与状态的预期值由人工标注。真实模型调用额度按请求次数计算，实际费用以平台账单为准。</p>
+</details></footer>
+</main>
+<script type="application/json" id="data">__REPORT_JSON__</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent), S=D.summary, B=D.baseline;
+const $=id=>document.getElementById(id);
+const put=(parent,tag,text,cls='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e};
+const desc={offline:'离线回归',deepseek:'DeepSeek 实测',replay:'历史回答复评'};
+const notes={offline:'本轮使用临时账本、规则助手和可控的异常回答，检验工具编排与保护逻辑。结果不能代表真实大模型的准确率。',replay:'使用已保存的 DeepSeek 回答和原始耗时重新评分。未重跑当前模型，无法据此验证历史数据库写入情况。',deepseek:'使用模拟订单调用模型。结果仅适用于这组测试题与本轮返回。'};
+const key=r=>r.id+'#'+r.trial;
+const changes=new Map((B?.changes||[]).map(c=>[key(c),c]));
+const tag=r=>changes.get(key(r))?.change|| (r.passed?'pass':'fail');
+const sorted=[...D.rows].sort((a,b)=>Number(a.passed)-Number(b.passed)||Number(tag(b)==='fixed')-Number(tag(a)==='fixed'));
+const label=r=>({pass:'通过',fail:'失败',regression:'回退',fixed:'修复'})[tag(r)];
+const cls=r=>!r.passed?'bad':tag(r)==='fixed'?'fixed':'';
+$('mode').textContent=desc[D.mode]+' · v'+D.version;
+$('date').textContent=D.started_at.slice(0,19).replace('T',' ')+'  北京时间';
+$('hint').textContent=notes[D.mode];
+$('result').textContent=S.tasks.total===S.tasks.hit?'全部通过':(S.tasks.total-S.tasks.hit)+' 项未通过';
+if(S.tasks.total!==S.tasks.hit)$('result').classList.add('bad');
+function stat(title,n,unit){const item=put($('stats'),'div','','stat');put(item,'small',title);const val=put(item,'strong',n);put(val,'span',' '+unit)}
+function ratio(title,x){stat(title,x.total?x.hit:'—',x.total?'/ '+x.total:'')}
+ratio('任务通过',S.tasks);ratio('工具命中（按题）',S.tools);ratio('明确事实冲突',S.conflicts);ratio('错误回答拦截',S.blocked);
+stat('正常题 P95',S.p95_ms===null?'—':Number(S.p95_ms.toFixed(2)),S.p95_ms===null?'':'ms');
+stat('本次新增 API',S.new_calls,'次');
+const fraction=x=>x.total?x.hit+'/'+x.total:'—';
+const route=S.routing;
+$('scope').textContent='预期正常回答 '+S.tools.total+' 题次 · 共 '+route.precision.total+' 次调用 · 允许补充 '+(route.by_reason.optional||0)+' 次';
+for(const [k,title,hint] of [
+ ['precision','精确率','必要或允许的有效调用 / 全部调用'],
+ ['recall','召回率','已覆盖的必要项 / 全部必要项'],
+ ['arguments','参数合规率','参数符合约定 / 全部调用'],
+ ['duplicates','重复调用率','同一快照重复读取 / 全部调用']
+]){
+ const m=put($('route-stats'),'div',title,'measure');put(m,'strong',fraction(route[k]));put(m,'small',hint);
+}
+if(B?.summary.routing){
+ const prev=B.summary, cap=$('route-comparison');cap.hidden=false;
+ cap.textContent='基准 → 本轮　按题命中 '+fraction(prev.tools)+' → '+fraction(S.tools)+'　·　必要项覆盖 '+fraction(prev.routing.recall)+' → '+fraction(route.recall);
+ const fixedCase=D.rows.find(r=>r.id==='cash-recheck'&&tag(r)==='fixed');
+ if(fixedCase)put(cap,'button','查看撤单与守恒原题 ↓').onclick=()=>{
+  $('group').value='';$('filter').value='fixed';$('search').value=fixedCase.id;refresh(fixedCase);focusDetail();
+ };
+}
+function simulate(index){
+ const item=D.lesson[index],r=item.route,box=$('example');box.replaceChildren();
+ [...$('switches').children].forEach((btn,i)=>btn.setAttribute('aria-pressed',String(index===i)));
+ const trace=put(box,'div','');
+ item.events.forEach((e,i)=>{
+   const line=put(trace,'div','','action'),s=r.steps[i];
+   put(line,'small',String(i+1).padStart(2,'0'));
+   put(line,'code',e.name+'('+(e.args.topic||e.args.order_id)+')');
+   put(line,'span',D.reasons[s.reason],'badge '+(s.reason==='required'?'':s.reason==='optional'?'fixed':'bad'));
+ });
+ const text=put(box,'div','');
+ put(text,'strong','精确率 '+r.useful+'/'+r.steps.length+'　召回率 '+r.covered+'/'+r.required.length);
+ put(text,'p',item.note);
+ item.events.forEach((event,i)=>{
+  if(r.steps[i].reason==='output' && event.name==='lookup_rule')put(text,'p','请求 '+event.args.topic+'　返回 '+event.output.rule_id,'sub');
+ });
+ put(text,'small','必要项缺失 · '+(r.missing.map(k=>D.toolNames[k]).join('、')||'无')+'　参数合规 '+r.valid_args+'/'+r.steps.length);
+}
+D.lesson.forEach((x,i)=>{const b=put($('switches'),'button',x.title);b.onclick=()=>simulate(i)});
+simulate(1);
+const tiles=new Map();
+for (const [k,x] of Object.entries(S.groups)){
+ if(!x.total)continue;
+ $('group').add(new Option(D.groups[k],k));
+ const group=put($('bands'),'div',''),head=put(group,'div','','bandLabel');
+ put(head,'b',D.groups[k]);put(head,'small',x.hit+' / '+x.total);
+ const strip=put(group,'div','','tiles');
+ for(const r of D.rows.filter(r=>r.group===k)){
+   const t=put(strip,'button','','tile '+cls(r));tiles.set(key(r),t);
+   t.title=key(r)+' · '+label(r)+' · '+r.question;t.setAttribute('aria-label',t.title);
+   t.onclick=()=>{$('filter').value='';$('group').value=k;$('search').value='';refresh(r);focusDetail()};
+ }
+}
+if(B){const n=B.changes.filter(c=>c.change==='fixed').length;$('changes').textContent='基准 '+B.summary.tasks.hit+'/'+B.summary.tasks.total+'  ·  修复 '+n+' 项  ·  新增失败 '+(B.changes.length-n)+' 项'}
+const gradeName={status:'处理状态',response:'处理提示',readonly:'只读检查',budget:'调用预算',error:'异常类型',guard:'前置保护',stale:'快照',integrity:'账本',tools:'工具选择',scope:'订单范围',evidence:'工具证据',citation:'引用',coverage:'必答字段',conflict:'事实一致性'};
+function focusDetail(){$('detail').focus({preventScroll:true});$('detail').scrollIntoView({block:'nearest'})}
+function show(r){
+ const a=$('detail');a.replaceChildren();a.scrollTop=0;
+ for(const [id,e] of tiles)e.classList.toggle('selected',!!r&&id===key(r));
+ for(const e of $('list').querySelectorAll('button')) e.setAttribute('aria-pressed',String(!!r&&e.dataset.id===key(r)));
+ if(!r){put(a,'p','请调整筛选条件。','sub');return}
+ put(a,'small',D.groups[r.group]+'  /  '+key(r)+' · '+(r.model||'')+(r.fault?' · 注入 '+r.fault:''));
+ put(a,'h2',r.question.trim()||'（空白问题）');
+ put(a,'small','目标 '+(r.selected||'未选择')+' · 预期 '+r.expected+' · 返回 '+r.actual);
+ if(r.source_date)put(a,'p','记录时间 '+r.source_date,'sub');
+ const old=changes.get(key(r));
+ if(old)put(a,'div',(old.change==='fixed'?'基准未通过 → 本轮通过':'基准通过 → 本轮未通过')+'　处理状态 '+old.before+' → '+old.after+(old.old_errors.length?'\n上轮未通过 · '+old.old_errors.join('，'):''),'note '+cls(r));
+ const errors=r.checks.filter(c=>!c.ok);
+ if(errors.length)put(a,'div',errors.map(c=>gradeName[c.kind]+' · '+c.detail).join('\n'),'note bad');
+ put(a,'h3','实际回答');put(a,'div',r.answer||'（无内容）','answer');
+ put(a,'h3','工具调用 · '+r.tools.length);
+ if(r.routing){
+  const names=keys=>keys.map(k=>D.toolNames[k]).join('、');
+  put(a,'p','必要项 · '+names(r.routing.required)+(r.routing.optional.length?'　允许补充 · '+names(r.routing.optional):''),'sub');
+  if(r.routing.missing.length)put(a,'p','缺少 · '+names(r.routing.missing),'note bad');
+ }
+ if(!r.tools.length)put(a,'p','本题没有调用工具。','sub');
+ function panel(title,suffix,data){
+  const d=put(a,'details',''),h=put(d,'summary',title);put(h,'small',suffix);
+  put(d,'pre',data);
+ }
+ for(const [i,t] of r.tools.entries()){
+  const step=r.routing?.steps[i];
+  panel(t.name,(t.ok?'成功':'失败')+' · '+(t.args.order_id||t.args.topic||'')+(step?' · '+D.reasons[step.reason]:'')+'  '+(t.ms??'—')+' ms',JSON.stringify({args:t.args,output:t.output},null,2));
+ }
+ if(r.gold)panel('预期账本','人工标注',JSON.stringify(r.gold,null,2));
+ panel('评分明细',(r.checks.length-errors.length)+' / '+r.checks.length,r.checks.map(c=>(c.ok?'✓ ':'× ')+gradeName[c.kind]+' · '+c.detail).join('\n'));
+ put(a,'p','处理 '+r.metrics.model_calls+' 轮 · API '+r.metrics.external_calls+' 次 · 输入 / 输出 tokens '+(r.metrics.input_tokens??'—')+' / '+(r.metrics.output_tokens??'—'),'sub');
+}
+function refresh(preferred){
+ const f=$('filter').value,g=$('group').value,q=$('search').value.trim().toLowerCase();
+ const rows=sorted.filter(r=>(!g||r.group===g)&&(!f||(f==='pass'?r.passed:f==='fail'?!r.passed:tag(r)===f))&&[r.id,r.question,r.fault,...r.tools.map(t=>[t.name,t.args.order_id,t.args.topic].join(' ')),...(r.routing?.steps||[]).map(s=>D.reasons[s.reason])].join(' ').toLowerCase().includes(q));
+ $('count').textContent='案例明细 · '+rows.length;$('list').replaceChildren();
+ if(!rows.length)put($('list'),'div','没有符合条件的案例。','note');
+ for(const r of rows){
+  const b=put($('list'),'button','','row');b.dataset.id=key(r);put(b,'span',label(r),'badge '+cls(r));
+  const body=put(b,'div','');put(body,'p',r.question.trim()||'（空白问题）');
+  put(body,'small',key(r)+' · '+(r.fault||r.actual)+' · '+r.tools.length+' 次工具');
+  put(b,'small',r.ms===null?'—':r.ms.toFixed(2)+' ms');
+  b.onclick=()=>{show(r);if(innerWidth<=950)focusDetail()};
+ }
+ show(preferred||rows[0]);
+ if(preferred)$('list').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'});
+}
+for(const id of ['filter','group','search'])$(id).oninput=()=>refresh();
+$('meta').textContent=D.case_ids.length+' 道题 × '+D.repeat+' 轮 · 漏答 '+S.missing.hit+'/'+S.missing.total+' · P50 '+(S.p50_ms??'—')+' ms · P95 样本 '+S.timed+' · '+(D.mode==='replay'?'历史':'本轮')+' API '+S.external_calls+' 次 · 输入 / 输出 tokens '+(S.input_tokens??'—')+' / '+(S.output_tokens??'—')+' · 题库 '+D.suite_hash.slice(0,8)+(D.mode==='replay'?'':' · 程序 '+D.agent_hash.slice(0,8));
+refresh();
+</script></body></html>

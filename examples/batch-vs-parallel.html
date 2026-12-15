@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Order Lab · 第四课 · 批量与并发</title>
+<style>
+:root{--ink:#123b43;--teal:#14796b;--blue:#3867ae;--muted:#526d75;--line:#d4e2e3;--paper:#f3f7f7}
+*{box-sizing:border-box}body{color:var(--ink);background:var(--paper);margin:0;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--ink);color:white}main,header div{max-width:1120px;padding:0 24px;margin:auto}header div,.flex{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}header div{padding-block:12px;font-size:13px}header b{font-size:19px;letter-spacing:-.5px}header i{font-weight:400;font-style:normal;color:#a9e6d9}
+h1,h2,p{margin:0}h1{font-size:clamp(22px,3vw,30px);line-height:1.4;margin:24px 0 6px}h2{font-size:17px}
+small,footer,details,.caption{font-size:13px;color:var(--muted)}
+#mode{margin:21px 0 12px}.toggle{padding:3px;border-radius:7px;background:#dce8e8;display:inline-flex;gap:3px}
+button{font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink);background:none;border:none;border-radius:5px;padding:7px 14px}button:hover{background:#e8f3f4}button[aria-pressed=true]{color:#106257;background:white;box-shadow:0 1px 3px #123b4326}button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+figure{margin:0;background:white;border:1px solid var(--line);border-radius:9px;padding:20px 24px 17px}
+.legend{display:flex;gap:15px;color:var(--muted);font-size:13px;flex-wrap:wrap}.legend span:before{content:"";display:inline-block;width:14px;height:8px;background:var(--teal);margin-right:6px}.legend span:nth-child(2):before{background:var(--blue)}.legend span:nth-child(3):before{background:#dae3e5}
+.run,.scale{display:grid;grid-template-columns:195px minmax(0,1fr) 116px;gap:22px;align-items:center}
+.scale{margin-top:14px;color:var(--muted);font-size:12px}.ticks{display:flex;justify-content:space-between}.run{padding:15px 0;border-bottom:1px solid #e2ebec}.run small{display:block}
+.track{height:42px;position:relative;background:repeating-linear-gradient(90deg,#e2eaed 0 1px,transparent 1px 25%);border-right:1px solid var(--line)}
+.extent,.bar{position:absolute;left:0;top:0;height:100%;background:#e8eeef;border-right:1px solid #8b9ea6}
+.bar{border:none;top:4px;height:15px;background:var(--teal);min-width:1px}.bar.second{top:23px;background:var(--blue)}
+strong{font-size:19px}.time,.end{text-align:right}.time strong{font-size:21px}#takeaway{line-height:1.7;padding:13px 16px;background:#e8f6f2;border-left:3px solid var(--teal);margin:16px 0 7px}
+#takeaway b{display:block;margin-bottom:3px}#plans{margin-top:22px}#plans>p{margin:4px 0 10px}.plan{display:flex;align-items:center;gap:9px;padding:7px 0;flex-wrap:wrap}.plan b{width:64px}.turn{padding:4px 10px;background:#dfeceb;font-size:14px;border-radius:4px}.turn em{font-size:12px;font-style:normal;margin-right:6px;color:var(--muted)}
+details{margin:16px 0 5px;border-top:1px solid var(--line);padding:13px 0}summary{font-weight:600;color:var(--ink);cursor:pointer}details p{margin:8px 0;overflow-wrap:anywhere}
+footer{margin-bottom:20px;overflow-wrap:anywhere}code{font-family:Consolas,monospace}
+@media(max-width:800px){.run,.scale{grid-template-columns:161px minmax(0,1fr) 95px;gap:11px}.time strong{font-size:18px}}
+@media(max-width:665px){
+ main,header div{padding-inline:14px}h1{margin:17px 0 6px}body{font-size:14px}#mode{margin:13px 0 10px}
+ figure{padding:13px 12px}.run{grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:10px 0}
+ .track{grid-column:1/-1;grid-row:2}.scale{display:block;margin-top:10px}.scale>span{display:none}.legend{gap:9px;font-size:12px}
+ .time strong{font-size:18px}.time small{font-size:12px}.plan{gap:5px}.plan b{width:100%}.turn{padding:3px 6px;font-size:13px}.turn em{margin-right:4px}#takeaway{padding:10px 12px}
+}
+</style></head>
+<body>
+<header><div><b>Order<i>Lab</i></b><span>第四课 · 离线实验</span></div></header>
+<main>
+<h1>批量和并发，分别省了什么？</h1>
+<p>为什么只退回 600 元？三种方案都用了 4 次工具，得到相同的回答和证据。</p>
+<div class="flex" id="mode">
+ <div role="group" aria-label="选择规则读取场景" class="toggle"><button id="local">本地规则</button><button id="slow">模拟慢查询</button></div>
+ <small id="count"></small>
+</div>
+<figure aria-label="两条规则的执行时间线">
+<div class="flex"><h2>两条规则怎样执行</h2><div class="legend"><span>撤单规则</span><span>守恒规则</span><span>调度与等待</span></div></div>
+<div class="scale"><span>方案与模型输出轮数</span><div id="ticks" class="ticks"></div><span class="end">耗时中位数</span></div>
+<div id="rows"></div>
+<div role="status" id="takeaway"></div>
+<figcaption class="caption">粗体为两条规则从发起到全部返回的耗时。下方小字为整次问答耗时，二者分别取中位数。每条时间线取规则耗时居中的那一次。</figcaption>
+</figure>
+<section id="plans"><h2>为什么能少等一轮？</h2>
+<p>查单成功后，核对账本需要的是订单快照，无需先读完两条规则。同一个框里的请求由模型一次提出。</p>
+<div id="flow"></div>
+</section>
+<details><summary>查看测量方法、耗时范围和限制</summary>
+<p id="limits"></p>
+<p>每种方式先预热一次，交替运行。C 复用两个工作线程，仅对两条相互独立的规则并发，按请求顺序回传。数据库查询和账本核对在主线程完成。计时不含创建数据库和线程池的时间。</p>
+<p>实验使用规则模型和同一个临时 SQLite 账本，检查请求与回复编号、结果、引用、完整回答和账本状态。模拟慢查询只给规则读取增加等待，没有模拟大模型网络延迟。这里没有实测 DeepSeek 费用或 Token 节省量。</p>
+<p>下列数据为规则阶段各次计时的最短值至最长值。</p><div id="range"></div>
+</details>
+<footer>课内实验不改变网页助手的默认策略。复现命令　<code>python -m tools.batch_lesson</code></footer>
+</main>
+<script type="application/json" id="lesson">{"plans":{"parallel":[["lookup_order"],["cancel","conservation","reconcile_cash"],[]],"current":[["lookup_order"],["cancel","conservation"],["reconcile_cash"],[]],"batch":[["lookup_order"],["cancel","conservation","reconcile_cash"],[]]},"profiles":{"local":{"current":[{"ms":0.5622,"spans":[[0.0008,0.3302],[0.3306,0.5615]],"full_ms":5.8407},{"ms":0.6017,"spans":[[0.001,0.3651],[0.3656,0.6009]],"full_ms":6.1654},{"ms":0.7012,"spans":[[0.0012,0.4404],[0.441,0.7003]],"full_ms":6.2788},{"ms":0.5714,"spans":[[0.0008,0.3441],[0.3445,0.5706]],"full_ms":6.0365},{"ms":0.5509,"spans":[[0.0009,0.3189],[0.3193,0.5502]],"full_ms":5.8657},{"ms":0.6398,"spans":[[0.0011,0.3955],[0.3961,0.639]],"full_ms":6.2568},{"ms":0.6698,"spans":[[0.001,0.4186],[0.4191,0.6692]],"full_ms":6.7355},{"ms":0.6632,"spans":[[0.0013,0.4057],[0.4062,0.6624]],"full_ms":6.6512},{"ms":0.6074,"spans":[[0.0011,0.3638],[0.3644,0.6066]],"full_ms":7.5744},{"ms":0.748,"spans":[[0.0011,0.4563],[0.4569,0.7473]],"full_ms":6.4941},{"ms":0.6462,"spans":[[0.0009,0.3942],[0.3947,0.6453]],"full_ms":6.2693},{"ms":0.5536,"spans":[[0.0008,0.3111],[0.3115,0.553]],"full_ms":5.8376},{"ms":0.6714,"spans":[[0.0008,0.415],[0.4155,0.6707]],"full_ms":6.2856},{"ms":0.5464,"spans":[[0.0009,0.3185],[0.319,0.5457]],"full_ms":5.9727},{"ms":0.571,"spans":[[0.0009,0.3364],[0.3369,0.5702]],"full_ms":6.3946},{"ms":0.7977,"spans":[[0.0012,0.5254],[0.5262,0.7969]],"full_ms":6.4234},{"ms":0.8099,"spans":[[0.001,0.5239],[0.5244,0.8088]],"full_ms":6.9015},{"ms":0.5346,"spans":[[0.0008,0.3098],[0.3103,0.5339]],"full_ms":5.5955},{"ms":0.677,"spans":[[0.0013,0.4452],[0.4455,0.6762]],"full_ms":6.4385},{"ms":0.5801,"spans":[[0.0011,0.3458],[0.3463,0.5793]],"full_ms":6.257},{"ms":0.6088,"spans":[[0.0011,0.3624],[0.3628,0.6081]],"full_ms":6.453},{"ms":0.6946,"spans":[[0.0013,0.426],[0.4265,0.6937]],"full_ms":6.6759},{"ms":0.6447,"spans":[[0.0012,0.3871],[0.3874,0.644]],"full_ms":6.3538},{"ms":0.677,"spans":[[0.001,0.4212],[0.4218,0.6763]],"full_ms":6.6211},{"ms":0.5937,"spans":[[0.0008,0.3551],[0.3555,0.5929]],"full_ms":6.5137},{"ms":0.5765,"spans":[[0.0009,0.3416],[0.3423,0.5757]],"full_ms":5.9728},{"ms":0.5814,"spans":[[0.0009,0.3459],[0.3464,0.5806]],"full_ms":6.1818},{"ms":0.5558,"spans":[[0.0009,0.3064],[0.3069,0.555]],"full_ms":5.7708},{"ms":0.5509,"spans":[[0.0009,0.3216],[0.322,0.5501]],"full_ms":5.9424},{"ms":0.6054,"spans":[[0.001,0.3656],[0.366,0.6047]],"full_ms":6.3295},{"ms":0.8541,"spans":[[0.0013,0.5048],[0.5054,0.8533]],"full_ms":7.1975},{"ms":0.6328,"spans":[[0.0009,0.3842],[0.3847,0.6319]],"full_ms":7.117},{"ms":0.5286,"spans":[[0.0009,0.303],[0.3035,0.5279]],"full_ms":5.8065},{"ms":0.5667,"spans":[[0.0009,0.3108],[0.3112,0.566]],"full_ms":5.8597},{"ms":0.5705,"spans":[[0.001,0.3388],[0.3392,0.5698]],"full_ms":6.196},{"ms":0.5958,"spans":[[0.001,0.3599],[0.3604,0.5951]],"full_ms":6.3283},{"ms":0.6805,"spans":[[0.001,0.4252],[0.4256,0.6796]],"full_ms":6.5974},{"ms":0.6008,"spans":[[0.0009,0.3661],[0.3667,0.6001]],"full_ms":6.3206},{"ms":0.547,"spans":[[0.0009,0.3223],[0.3227,0.546]],"full_ms":6.0139},{"ms":0.6219,"spans":[[0.0008,0.3509],[0.3514,0.6211]],"full_ms":5.6511},{"ms":0.6512,"spans":[[0.0009,0.4144],[0.415,0.6504]],"full_ms":6.1372},{"ms":0.5814,"spans":[[0.001,0.3449],[0.3454,0.5806]],"full_ms":6.0652},{"ms":0.7306,"spans":[[0.0009,0.4566],[0.4571,0.7298]],"full_ms":6.6033},{"ms":0.7379,"spans":[[0.0009,0.4632],[0.4637,0.7369]],"full_ms":6.253},{"ms":0.5415,"spans":[[0.0008,0.3033],[0.3038,0.5408]],"full_ms":5.9994}],"batch":[{"ms":0.5229,"spans":[[0.0008,0.3015],[0.3019,0.5222]],"full_ms":5.7281},{"ms":0.6391,"spans":[[0.0009,0.3624],[0.3628,0.6384]],"full_ms":6.0837},{"ms":0.551,"spans":[[0.0009,0.3179],[0.3184,0.5502]],"full_ms":6.2998},{"ms":0.6415,"spans":[[0.0012,0.4126],[0.4129,0.6407]],"full_ms":6.4927},{"ms":0.6763,"spans":[[0.0012,0.4157],[0.4161,0.6756]],"full_ms":6.5001},{"ms":0.6825,"spans":[[0.001,0.4253],[0.4257,0.6817]],"full_ms":6.4341},{"ms":0.6478,"spans":[[0.001,0.406],[0.4064,0.6471]],"full_ms":6.3952},{"ms":0.5934,"spans":[[0.0009,0.3583],[0.3587,0.5927]],"full_ms":5.9068},{"ms":0.57,"spans":[[0.0008,0.3322],[0.3327,0.5692]],"full_ms":5.7833},{"ms":0.6188,"spans":[[0.001,0.3719],[0.3722,0.618]],"full_ms":6.0721},{"ms":0.6324,"spans":[[0.001,0.3878],[0.3883,0.6315]],"full_ms":6.4014},{"ms":0.7018,"spans":[[0.0009,0.4429],[0.4434,0.701]],"full_ms":6.7679},{"ms":0.5722,"spans":[[0.001,0.3336],[0.3341,0.5715]],"full_ms":6.2316},{"ms":0.5676,"spans":[[0.001,0.332],[0.3325,0.5668]],"full_ms":5.8494},{"ms":0.5355,"spans":[[0.0008,0.3091],[0.3095,0.5348]],"full_ms":5.717},{"ms":0.5919,"spans":[[0.001,0.3552],[0.3557,0.5912]],"full_ms":5.909},{"ms":0.637,"spans":[[0.0011,0.3924],[0.3929,0.6361]],"full_ms":6.5441},{"ms":0.6227,"spans":[[0.001,0.3928],[0.3933,0.6219]],"full_ms":6.7197},{"ms":0.6277,"spans":[[0.0011,0.3844],[0.3849,0.6268]],"full_ms":6.0239},{"ms":0.5646,"spans":[[0.0009,0.3227],[0.3232,0.5638]],"full_ms":6.1564},{"ms":0.5508,"spans":[[0.0008,0.3184],[0.3188,0.5502]],"full_ms":6.1407},{"ms":0.5528,"spans":[[0.0009,0.3214],[0.3218,0.5518]],"full_ms":5.8166},{"ms":0.5981,"spans":[[0.0009,0.3598],[0.3602,0.5973]],"full_ms":6.1816},{"ms":0.595,"spans":[[0.0008,0.353],[0.3534,0.5943]],"full_ms":6.2203},{"ms":0.6895,"spans":[[0.0012,0.4489],[0.4494,0.6887]],"full_ms":7.4148},{"ms":0.7244,"spans":[[0.0109,0.4608],[0.4612,0.7237]],"full_ms":6.4311},{"ms":0.7002,"spans":[[0.0011,0.4569],[0.4575,0.6995]],"full_ms":6.5754},{"ms":0.5202,"spans":[[0.0007,0.2987],[0.2992,0.5195]],"full_ms":6.138},{"ms":0.5537,"spans":[[0.0008,0.3267],[0.3271,0.553]],"full_ms":6.1457},{"ms":0.6081,"spans":[[0.0011,0.3749],[0.3754,0.6073]],"full_ms":6.2174},{"ms":0.5458,"spans":[[0.0012,0.3211],[0.3215,0.5451]],"full_ms":5.6591},{"ms":0.6022,"spans":[[0.0009,0.3664],[0.367,0.6015]],"full_ms":6.2549},{"ms":0.7059,"spans":[[0.0014,0.4465],[0.447,0.7052]],"full_ms":7.1722},{"ms":0.6604,"spans":[[0.001,0.3627],[0.3631,0.6596]],"full_ms":6.5755},{"ms":0.5519,"spans":[[0.0009,0.3225],[0.323,0.5513]],"full_ms":5.8278},{"ms":0.5635,"spans":[[0.0007,0.3299],[0.3304,0.5627]],"full_ms":6.0938},{"ms":0.5338,"spans":[[0.0009,0.3085],[0.3089,0.533]],"full_ms":5.7314},{"ms":0.5611,"spans":[[0.0011,0.337],[0.3375,0.5603]],"full_ms":6.1447},{"ms":0.7052,"spans":[[0.0009,0.4059],[0.4064,0.7042]],"full_ms":6.3236},{"ms":0.7828,"spans":[[0.001,0.4989],[0.4994,0.7816]],"full_ms":6.7587},{"ms":0.5384,"spans":[[0.0008,0.3127],[0.3132,0.5377]],"full_ms":5.6995},{"ms":0.5331,"spans":[[0.0008,0.3047],[0.3052,0.5324]],"full_ms":5.5853},{"ms":0.5434,"spans":[[0.0008,0.3162],[0.3168,0.5427]],"full_ms":5.9805},{"ms":0.6255,"spans":[[0.0009,0.3849],[0.3855,0.6247]],"full_ms":6.3298},{"ms":0.5397,"spans":[[0.0012,0.3203],[0.3207,0.5389]],"full_ms":5.926}],"parallel":[{"ms":0.9541,"spans":[[0.1452,0.5707],[0.5792,0.8595]],"full_ms":6.5493},{"ms":0.6618,"spans":[[0.0528,0.3688],[0.3813,0.6129]],"full_ms":6.1887},{"ms":0.727,"spans":[[0.0821,0.4336],[0.4469,0.6815]],"full_ms":6.449},{"ms":0.7399,"spans":[[0.0725,0.4448],[0.4583,0.6901]],"full_ms":6.3792},{"ms":0.859,"spans":[[0.0745,0.4913],[0.508,0.8052]],"full_ms":6.442},{"ms":0.7829,"spans":[[0.0677,0.4573],[0.4715,0.7299]],"full_ms":6.8228},{"ms":0.7907,"spans":[[0.0706,0.4917],[0.5056,0.7424]],"full_ms":6.6073},{"ms":0.8673,"spans":[[0.0827,0.5243],[0.54,0.8177]],"full_ms":7.2627},{"ms":0.8404,"spans":[[0.0815,0.5028],[0.5181,0.7907]],"full_ms":6.5121},{"ms":0.7606,"spans":[[0.0703,0.4146],[0.4301,0.7141]],"full_ms":6.1229},{"ms":0.789,"spans":[[0.0694,0.445],[0.4605,0.7431]],"full_ms":6.1445},{"ms":0.6804,"spans":[[0.0646,0.3886],[0.4013,0.6338]],"full_ms":6.2854},{"ms":0.8496,"spans":[[0.0733,0.5049],[0.5201,0.8074]],"full_ms":6.5008},{"ms":0.9456,"spans":[[0.0747,0.5812],[0.598,0.8913]],"full_ms":6.7708},{"ms":0.8334,"spans":[[0.0651,0.4665],[0.4814,0.7831]],"full_ms":6.4592},{"ms":0.8847,"spans":[[0.0722,0.5239],[0.5396,0.8288]],"full_ms":6.7345},{"ms":0.7852,"spans":[[0.0715,0.4613],[0.477,0.7429]],"full_ms":6.1259},{"ms":0.7127,"spans":[[0.0701,0.4265],[0.4397,0.6698]],"full_ms":6.5575},{"ms":0.8341,"spans":[[0.0752,0.4747],[0.4905,0.7801]],"full_ms":6.9712},{"ms":0.7739,"spans":[[0.0701,0.4771],[0.4903,0.7227]],"full_ms":6.8246},{"ms":0.9043,"spans":[[0.086,0.5454],[0.5615,0.857]],"full_ms":7.1631},{"ms":0.8075,"spans":[[0.0722,0.5104],[0.5244,0.7644]],"full_ms":7.1603},{"ms":0.805,"spans":[[0.0726,0.4688],[0.4844,0.7628]],"full_ms":6.2733},{"ms":0.7896,"spans":[[0.0724,0.4599],[0.4756,0.7479]],"full_ms":6.2331},{"ms":0.7402,"spans":[[0.0714,0.4439],[0.4585,0.6949]],"full_ms":6.2203},{"ms":0.8298,"spans":[[0.0742,0.4698],[0.4863,0.7724]],"full_ms":6.7326},{"ms":0.8214,"spans":[[0.0757,0.5139],[0.5288,0.7691]],"full_ms":7.0056},{"ms":0.8402,"spans":[[0.0699,0.4985],[0.512,0.7875]],"full_ms":6.5369},{"ms":0.8049,"spans":[[0.0718,0.5033],[0.517,0.75]],"full_ms":6.9084},{"ms":0.8439,"spans":[[0.0719,0.4996],[0.5158,0.7966]],"full_ms":6.4789},{"ms":0.7326,"spans":[[0.0692,0.4426],[0.4556,0.6838]],"full_ms":6.3422},{"ms":1.1379,"spans":[[0.0758,0.8062],[0.8216,1.0837]],"full_ms":7.041},{"ms":0.7044,"spans":[[0.066,0.4154],[0.4285,0.6683]],"full_ms":6.3079},{"ms":0.7218,"spans":[[0.0648,0.4209],[0.4336,0.6721]],"full_ms":6.3578},{"ms":0.8637,"spans":[[0.0722,0.511],[0.5267,0.8164]],"full_ms":6.7431},{"ms":0.7998,"spans":[[0.0754,0.4927],[0.507,0.7528]],"full_ms":6.8918},{"ms":0.9324,"spans":[[0.0794,0.5052],[0.5215,0.8662]],"full_ms":6.6162},{"ms":0.7602,"spans":[[0.0702,0.4589],[0.4718,0.7133]],"full_ms":6.5148},{"ms":0.8528,"spans":[[0.0642,0.4794],[0.4952,0.7844]],"full_ms":6.2716},{"ms":0.8889,"spans":[[0.0706,0.4694],[0.4852,0.8557]],"full_ms":6.2399},{"ms":0.8057,"spans":[[0.069,0.5092],[0.5232,0.7574]],"full_ms":6.4287},{"ms":0.7269,"spans":[[0.0686,0.4354],[0.4495,0.6845]],"full_ms":6.412},{"ms":0.8193,"spans":[[0.0636,0.4627],[0.4781,0.7609]],"full_ms":6.7054},{"ms":0.8227,"spans":[[0.0705,0.4754],[0.4908,0.7788]],"full_ms":5.9967},{"ms":0.808,"spans":[[0.092,0.4712],[0.4861,0.7612]],"full_ms":6.0379}]},"slow":{"current":[{"ms":121.3632,"spans":[[0.0012,80.6375],[80.6385,121.3615]],"full_ms":128.5011},{"ms":121.6195,"spans":[[0.0012,80.8042],[80.8055,121.6174]],"full_ms":127.8543},{"ms":122.0014,"spans":[[0.0012,81.0511],[81.0523,121.9998]],"full_ms":128.6499},{"ms":121.6507,"spans":[[0.0009,80.8871],[80.8884,121.6488]],"full_ms":127.7529},{"ms":122.0368,"spans":[[0.0009,80.9725],[80.9738,122.035]],"full_ms":127.7538},{"ms":122.1065,"spans":[[0.0008,81.2439],[81.245,122.1052]],"full_ms":127.9504},{"ms":122.4871,"spans":[[0.0012,81.246],[81.2474,122.4844]],"full_ms":129.4032},{"ms":122.299,"spans":[[0.001,81.3836],[81.3848,122.2974]],"full_ms":128.4142},{"ms":121.9094,"spans":[[0.001,80.7089],[80.711,121.9078]],"full_ms":127.9747},{"ms":121.6672,"spans":[[0.0008,81.0143],[81.0155,121.6656]],"full_ms":127.5141},{"ms":122.1675,"spans":[[0.001,80.642],[80.6429,122.1661]],"full_ms":127.7986},{"ms":121.7164,"spans":[[0.0012,80.7693],[80.7704,121.7147]],"full_ms":128.0395},{"ms":122.0174,"spans":[[0.0011,80.8511],[80.8521,122.0154]],"full_ms":129.205},{"ms":121.835,"spans":[[0.0008,80.9579],[80.959,121.8333]],"full_ms":127.3628},{"ms":121.4205,"spans":[[0.0008,80.7423],[80.7444,121.4184]],"full_ms":127.3333}],"batch":[{"ms":121.3487,"spans":[[0.0008,80.6164],[80.6175,121.3469]],"full_ms":127.4021},{"ms":121.6249,"spans":[[0.0012,80.7178],[80.7189,121.6229]],"full_ms":127.9107},{"ms":122.122,"spans":[[0.0011,81.1137],[81.1146,122.1188]],"full_ms":128.939},{"ms":121.5272,"spans":[[0.0012,80.5926],[80.5935,121.5258]],"full_ms":127.4928},{"ms":122.0437,"spans":[[0.0008,80.8167],[80.8177,122.0422]],"full_ms":127.8333},{"ms":122.1066,"spans":[[0.0008,81.1409],[81.142,122.1049]],"full_ms":127.6031},{"ms":121.6912,"spans":[[0.0009,80.9834],[80.9849,121.6897]],"full_ms":127.2605},{"ms":122.0074,"spans":[[0.0009,80.8942],[80.896,122.0054]],"full_ms":128.1253},{"ms":121.4896,"spans":[[0.0009,80.7651],[80.7659,121.4876]],"full_ms":127.8019},{"ms":121.8551,"spans":[[0.0009,80.9258],[80.9275,121.8524]],"full_ms":128.2033},{"ms":121.7634,"spans":[[0.0009,80.8387],[80.8396,121.7614]],"full_ms":127.7756},{"ms":121.8569,"spans":[[0.0013,81.0649],[81.0661,121.8554]],"full_ms":128.3725},{"ms":121.9552,"spans":[[0.0011,80.9865],[80.9875,121.9536]],"full_ms":131.6058},{"ms":121.2694,"spans":[[0.0012,80.7017],[80.7027,121.2673]],"full_ms":128.1269},{"ms":121.1848,"spans":[[0.001,80.6103],[80.6113,121.1831]],"full_ms":127.2223}],"parallel":[{"ms":81.2265,"spans":[[0.0657,81.1701],[0.0871,40.8066]],"full_ms":88.1791},{"ms":80.9027,"spans":[[0.0724,80.8466],[0.0869,41.3329]],"full_ms":87.3867},{"ms":81.0305,"spans":[[0.0637,80.9697],[0.0841,41.4419]],"full_ms":87.3606},{"ms":81.1188,"spans":[[0.0583,81.058],[0.0739,40.6869]],"full_ms":86.9637},{"ms":81.0061,"spans":[[0.0652,80.9351],[0.0947,41.1677]],"full_ms":87.2296},{"ms":81.2096,"spans":[[0.0666,81.1473],[0.1046,40.9599]],"full_ms":87.5957},{"ms":80.9089,"spans":[[0.071,80.8527],[0.0898,40.9121]],"full_ms":86.566},{"ms":80.8351,"spans":[[0.057,80.7693],[0.0737,40.8956]],"full_ms":86.891},{"ms":80.9387,"spans":[[0.0608,80.8881],[0.0931,41.0669]],"full_ms":86.5095},{"ms":81.0171,"spans":[[0.072,80.9653],[0.1091,41.0259]],"full_ms":86.9151},{"ms":80.8686,"spans":[[0.0575,80.8183],[0.069,41.2056]],"full_ms":86.866},{"ms":81.0223,"spans":[[0.0684,80.9547],[0.085,40.9837]],"full_ms":87.2448},{"ms":81.7505,"spans":[[0.0777,81.6462],[0.105,41.0067]],"full_ms":90.394},{"ms":80.9385,"spans":[[0.0673,80.881],[0.0987,41.2951]],"full_ms":86.7346},{"ms":81.1172,"spans":[[0.0658,81.0491],[0.0907,40.8672]],"full_ms":87.0529}]}},"delays":{"cancel":80,"conservation":40},"id":"cash-recheck"}</script>
+<script>
+const $=id=>document.getElementById(id),D=JSON.parse($('lesson').textContent);
+const labels={current:'A　当前流程',batch:'B　合并对账',parallel:'C　合并后并发'};
+const tasks={lookup_order:'查单',cancel:'撤单规则',conservation:'守恒规则',reconcile_cash:'对账'};
+function put(el,tag,text,cls=''){const n=document.createElement(tag);n.textContent=text;n.className=cls;el.append(n);return n}
+function middle(rows,key){return [...rows].sort((a,b)=>a[key]-b[key])[Math.floor(rows.length/2)]}
+const decimals=new Intl.NumberFormat('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt=n=>decimals.format(n);
+const overlap=r=>Math.max(r.spans[0][0],r.spans[1][0])<Math.min(r.spans[0][1],r.spans[1][1]);
+function display(profile){
+ const groups=D.profiles[profile],slow=profile==='slow',n=groups.batch.length;
+ const delay=D.delays.cancel+' 和 '+D.delays.conservation+' 毫秒';
+ $('local').setAttribute('aria-pressed',String(!slow));$('slow').setAttribute('aria-pressed',String(slow));
+ $('count').textContent=(slow?'两次读取分别等待 '+delay:'直接读取内存中的规则')+'　每组 '+n+' 次';
+ for(const id of ['ticks','rows','range','takeaway'])$(id).replaceChildren();
+ const chosen=Object.fromEntries(Object.keys(labels).map(k=>[k,middle(groups[k],'ms')]));
+ const max=Math.max(...Object.values(chosen).map(r=>r.ms));
+ const unit=max<2 ? 0.2 : max<10 ? 1 : 5;
+ const limit=4*unit*Math.ceil(max/4/unit);
+ for(let i=0;i<=4;i++) put($('ticks'),'span',Number((i*limit/4).toFixed(2))+(i===4?' ms':''));
+ for(const [key,name] of Object.entries(labels)){
+  const r=chosen[key],row=put($('rows'),'div','','run'),caption=put(row,'div','');
+  put(caption,'b',name);put(caption,'small',D.plans[key].length+' 轮输出 · 规则'+(key==='parallel'?'并发':'串行'));
+  const track=put(row,'div','','track');put(track,'div','','extent').style.width=r.ms/limit*100+'%';
+  r.spans.forEach(([a,b],i)=>{
+    const bar=put(track,'div','',i?'bar second':'bar');
+    bar.style.left=a/limit*100+'%';bar.style.width=(b-a)/limit*100+'%';
+    bar.title=(i?'守恒':'撤单')+'规则　'+fmt(a)+' 至 '+fmt(b)+' ms';
+  });
+  const col=put(row,'div','','time');put(col,'strong',fmt(r.ms)+' ms');
+  put(col,'small','全程 '+fmt(middle(groups[key],'full_ms').full_ms)+' ms');
+  const values=groups[key].map(x=>x.ms);
+  put($('range'),'p',name+'　'+fmt(Math.min(...values))+' 至 '+fmt(Math.max(...values))+' ms');
+ }
+ const delta=chosen.batch.ms-chosen.parallel.ms,amount=Math.abs(delta),count=groups.parallel.filter(overlap).length;
+ const meaning=delta>0?'缩短':'增加';
+ put($('takeaway'),'b','B 与 C 的模型轮数相同。并发让规则耗时'+meaning+'了 '+fmt(amount)+' ms。');
+ put($('takeaway'),'span',n+' 次并发实验中，有 '+count+' 次实际执行时间发生重叠。'+
+ (slow?'两个等待可以重叠，完成时间仍受较慢的那条规则限制。':'本地规则读取很快，提交任务和等待线程返回也需要时间。'));
+}
+for(const [title,key] of [['A','current'],['B、C','batch']]){
+ const row=put($('flow'),'div','','plan');put(row,'b',title);
+ D.plans[key].forEach((calls,i)=>{
+  if(i)put(row,'span','→');
+  const turn=put(row,'span','','turn');put(turn,'em','第'+(i+1)+'轮');put(turn,'span',calls.length?calls.map(x=>tasks[x]).join(' + '):'回答');
+ });
+}
+$('limits').textContent='每项执行 '+Object.values(D.profiles).reduce((n,p)=>n+p.current.length,0)+' 次正式测量。所有方案的最终回答、证据和引用一致。';
+$('local').onclick=()=>display('local');$('slow').onclick=()=>display('slow');display('local');
+</script></body></html>

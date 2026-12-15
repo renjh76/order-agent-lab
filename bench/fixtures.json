@@ -1,0 +1,50 @@
+{
+  "cancelled": {
+    "orders": [{"symbol":"DEMO","qty":100,"limit":"10.00","fills":[[40,"9.80"]],"cancel":true}],
+    "expected": {"order_id":"O-000001","status":"CANCELLED_PART","filled_quantity":40,"open_quantity":0,"cancelled_quantity":60,"spent":"392.00","reserved":"0.00","cancel_released":"600.00","price_improvement_released":"8.00","fees":"0.00"}
+  },
+  "waiting": {
+    "orders": [{"symbol":"WAIT","qty":100,"limit":"10.00"}],
+    "expected": {"order_id":"O-000001","status":"SUBMITTED","filled_quantity":0,"open_quantity":100,"cancelled_quantity":0,"spent":"0.00","reserved":"1000.00","cancel_released":"0.00","price_improvement_released":"0.00","fees":"0.00"}
+  },
+  "partial": {
+    "orders": [{"symbol":"PART","qty":100,"limit":"10.00","fills":[[40,"9.80"]]}],
+    "expected": {"order_id":"O-000001","status":"FILLED_PART","filled_quantity":40,"open_quantity":60,"cancelled_quantity":0,"spent":"392.00","reserved":"600.00","cancel_released":"0.00","price_improvement_released":"8.00","fees":"0.00"}
+  },
+  "full": {
+    "orders": [{"symbol":"FULL","qty":100,"limit":"10.00","fills":[[100,"9.90"]]}],
+    "expected": {"order_id":"O-000001","status":"FILLED_ALL","filled_quantity":100,"open_quantity":0,"cancelled_quantity":0,"spent":"990.00","reserved":"0.00","cancel_released":"0.00","price_improvement_released":"10.00","fees":"0.00"}
+  },
+  "empty_cancel": {
+    "orders": [{"symbol":"BACK","qty":80,"limit":"12.50","cancel":true}],
+    "expected": {"order_id":"O-000001","status":"CANCELLED_ALL","filled_quantity":0,"open_quantity":0,"cancelled_quantity":80,"spent":"0.00","reserved":"0.00","cancel_released":"1000.00","price_improvement_released":"0.00","fees":"0.00"}
+  },
+  "multi_fill": {
+    "orders": [{"symbol":"TWO","qty":100,"limit":"10.00","fills":[[10,"9.50"],[30,"9.90"]],"cancel":true}],
+    "expected": {"order_id":"O-000001","status":"CANCELLED_PART","filled_quantity":40,"open_quantity":0,"cancelled_quantity":60,"spent":"392.00","reserved":"0.00","cancel_released":"600.00","price_improvement_released":"8.00","fees":"0.00"}
+  },
+  "cents": {
+    "orders": [{"symbol":"TINY","qty":3,"limit":"0.30","fills":[[1,"0.10"],[2,"0.20"]]}],
+    "expected": {"order_id":"O-000001","status":"FILLED_ALL","filled_quantity":3,"open_quantity":0,"cancelled_quantity":0,"spent":"0.50","reserved":"0.00","cancel_released":"0.00","price_improvement_released":"0.40","fees":"0.00"}
+  },
+  "one_cent": {
+    "orders": [{"symbol":"EDGE","qty":2,"limit":"1.01","fills":[[1,"1.00"]],"cancel":true}],
+    "expected": {"order_id":"O-000001","status":"CANCELLED_PART","filled_quantity":1,"open_quantity":0,"cancelled_quantity":1,"spent":"1.00","reserved":"0.00","cancel_released":"1.01","price_improvement_released":"0.01","fees":"0.00"}
+  },
+  "mixed": {
+    "orders": [{"symbol":"MIX","qty":20,"limit":"12.50","fills":[[3,"10.00"],[4,"12.50"]]}],
+    "expected": {"order_id":"O-000001","status":"FILLED_PART","filled_quantity":7,"open_quantity":13,"cancelled_quantity":0,"spent":"80.00","reserved":"162.50","cancel_released":"0.00","price_improvement_released":"7.50","fees":"0.00"}
+  },
+  "second": {
+    "orders": [{"symbol":"FIRST","qty":100,"limit":"10.00","fills":[[40,"9.80"]],"cancel":true},{"symbol":"NEXT","qty":50,"limit":"20.00","fills":[[5,"19.30"]]}],
+    "expected": {"order_id":"O-000002","status":"FILLED_PART","filled_quantity":5,"open_quantity":45,"cancelled_quantity":0,"spent":"96.50","reserved":"900.00","cancel_released":"0.00","price_improvement_released":"3.50","fees":"0.00"}
+  },
+  "at_limit": {
+    "orders": [{"symbol":"FLAT","qty":5,"limit":"12.00","fills":[[3,"12.00"]],"cancel":true}],
+    "expected": {"order_id":"O-000001","status":"CANCELLED_PART","filled_quantity":3,"open_quantity":0,"cancelled_quantity":2,"spent":"36.00","reserved":"0.00","cancel_released":"24.00","price_improvement_released":"0.00","fees":"0.00"}
+  },
+  "all_cash": {
+    "orders": [{"symbol":"MAX","qty":1000,"limit":"10.00"}],
+    "expected": {"order_id":"O-000001","status":"SUBMITTED","filled_quantity":0,"open_quantity":1000,"cancelled_quantity":0,"spent":"0.00","reserved":"10000.00","cancel_released":"0.00","price_improvement_released":"0.00","fees":"0.00"}
+  }
+}

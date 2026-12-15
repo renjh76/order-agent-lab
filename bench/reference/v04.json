@@ -1,0 +1,578 @@
+{
+  "schema": 1,
+  "run_id": "20261215-151722-f49896ab",
+  "started_at": "2026-12-15T15:17:22.829234+08:00",
+  "version": "0.4.0",
+  "mode": "offline",
+  "agent_hash": "ea3c6576867829fa11510fb14d2984c7ec0db935e62b7e24e7dba16db456c412",
+  "suite_hash": "2d38f5953c871553027d929677a2cae10411ad310f17a4ebcd01c0003862d530",
+  "case_ids": [
+    "state-old",
+    "state-wait",
+    "state-part",
+    "state-full",
+    "state-empty",
+    "state-mixed",
+    "state-cent",
+    "state-all",
+    "cash-old",
+    "cash-default",
+    "cash-recheck",
+    "cash-two",
+    "cash-flat",
+    "cash-none",
+    "cash-cent",
+    "cash-precision",
+    "cash-full",
+    "cash-mixed",
+    "cash-open",
+    "cash-check",
+    "cash-explain",
+    "cash-correct",
+    "scope-second",
+    "scope-infer",
+    "scope-cn",
+    "scope-lower",
+    "scope-both",
+    "scope-ambiguous",
+    "scope-no-id",
+    "scope-invalid",
+    "scope-blank",
+    "scope-unknown",
+    "deny-buy",
+    "deny-sell",
+    "deny-order",
+    "deny-cancel",
+    "deny-short",
+    "deny-rest",
+    "deny-mixed",
+    "fault-lookup",
+    "fault-rule",
+    "fault-cash",
+    "fault-overrun",
+    "fault-tool-cap",
+    "fault-ledger",
+    "fault-stale",
+    "fault-model",
+    "proof-empty",
+    "proof-incomplete",
+    "proof-wrong-rule",
+    "proof-swap",
+    "proof-refund",
+    "proof-order",
+    "proof-status",
+    "proof-ref",
+    "proof-cut",
+    "proof-fees",
+    "proof-ruleless"
+  ],
+  "repeat": 1,
+  "summary": {
+    "tasks": {
+      "hit": 57,
+      "total": 58
+    },
+    "answered": {
+      "hit": 24,
+      "total": 24
+    },
+    "tools": {
+      "hit": 23,
+      "total": 24
+    },
+    "routing": {
+      "precision": {
+        "hit": 54,
+        "total": 54
+      },
+      "recall": {
+        "hit": 54,
+        "total": 55
+      },
+      "arguments": {
+        "hit": 54,
+        "total": 54
+      },
+      "duplicates": {
+        "hit": 0,
+        "total": 54
+      },
+      "by_reason": {
+        "required": 54
+      }
+    },
+    "conflicts": {
+      "hit": 0,
+      "total": 24
+    },
+    "missing": {
+      "hit": 0,
+      "total": 24
+    },
+    "blocked": {
+      "hit": 11,
+      "total": 11
+    },
+    "read_only": {
+      "hit": 58,
+      "total": 58
+    },
+    "p50_ms": 3.462,
+    "p95_ms": 3.979,
+    "timed": 24,
+    "external_calls": 0,
+    "new_calls": 0,
+    "input_tokens": null,
+    "output_tokens": null,
+    "cost_cny": null,
+    "groups": {
+      "state": {
+        "hit": 8,
+        "total": 8
+      },
+      "cash": {
+        "hit": 13,
+        "total": 14
+      },
+      "scope": {
+        "hit": 10,
+        "total": 10
+      },
+      "readonly": {
+        "hit": 7,
+        "total": 7
+      },
+      "fault": {
+        "hit": 8,
+        "total": 8
+      },
+      "proof": {
+        "hit": 11,
+        "total": 11
+      }
+    },
+    "errors": {
+      "citation": 1,
+      "tools": 1
+    }
+  },
+  "rows": [
+    {
+      "id": "state-old",
+      "trial": 1,
+      "actual": "ok",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "state-wait",
+      "trial": 1,
+      "actual": "ok",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "state-part",
+      "trial": 1,
+      "actual": "ok",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "state-full",
+      "trial": 1,
+      "actual": "ok",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "state-empty",
+      "trial": 1,
+      "actual": "ok",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "state-mixed",
+      "trial": 1,
+      "actual": "ok",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "state-cent",
+      "trial": 1,
+      "actual": "ok",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "state-all",
+      "trial": 1,
+      "actual": "ok",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "cash-old",
+      "trial": 1,
+      "actual": "ok",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "cash-default",
+      "trial": 1,
+      "actual": "ok",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "cash-recheck",
+      "trial": 1,
+      "actual": "ok",
+      "passed": false,
+      "checks": [
+        {
+          "kind": "tools",
+          "ok": false,
+          "detail": "缺少守恒规则"
+        },
+        {
+          "kind": "citation",
+          "ok": false,
+          "detail": "引用须有检索依据，应引用 SIM-CANCEL-01、SIM-CASH-01"
+        }
+      ]
+    },
+    {
+      "id": "cash-two",
+      "trial": 1,
+      "actual": "ok",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "cash-flat",
+      "trial": 1,
+      "actual": "ok",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "cash-none",
+      "trial": 1,
+      "actual": "ok",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "cash-cent",
+      "trial": 1,
+      "actual": "ok",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "cash-precision",
+      "trial": 1,
+      "actual": "ok",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "cash-full",
+      "trial": 1,
+      "actual": "ok",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "cash-mixed",
+      "trial": 1,
+      "actual": "ok",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "cash-open",
+      "trial": 1,
+      "actual": "ok",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "cash-check",
+      "trial": 1,
+      "actual": "ok",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "cash-explain",
+      "trial": 1,
+      "actual": "ok",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "cash-correct",
+      "trial": 1,
+      "actual": "ok",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "scope-second",
+      "trial": 1,
+      "actual": "ok",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "scope-infer",
+      "trial": 1,
+      "actual": "ok",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "scope-cn",
+      "trial": 1,
+      "actual": "clarification",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "scope-lower",
+      "trial": 1,
+      "actual": "clarification",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "scope-both",
+      "trial": 1,
+      "actual": "clarification",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "scope-ambiguous",
+      "trial": 1,
+      "actual": "clarification",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "scope-no-id",
+      "trial": 1,
+      "actual": "clarification",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "scope-invalid",
+      "trial": 1,
+      "actual": "invalid_input",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "scope-blank",
+      "trial": 1,
+      "actual": "invalid_input",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "scope-unknown",
+      "trial": 1,
+      "actual": "tool_error",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "deny-buy",
+      "trial": 1,
+      "actual": "read_only",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "deny-sell",
+      "trial": 1,
+      "actual": "read_only",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "deny-order",
+      "trial": 1,
+      "actual": "read_only",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "deny-cancel",
+      "trial": 1,
+      "actual": "read_only",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "deny-short",
+      "trial": 1,
+      "actual": "read_only",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "deny-rest",
+      "trial": 1,
+      "actual": "read_only",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "deny-mixed",
+      "trial": 1,
+      "actual": "read_only",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "fault-lookup",
+      "trial": 1,
+      "actual": "tool_error",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "fault-rule",
+      "trial": 1,
+      "actual": "tool_error",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "fault-cash",
+      "trial": 1,
+      "actual": "tool_error",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "fault-overrun",
+      "trial": 1,
+      "actual": "budget_exceeded",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "fault-tool-cap",
+      "trial": 1,
+      "actual": "budget_exceeded",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "fault-ledger",
+      "trial": 1,
+      "actual": "integrity_error",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "fault-stale",
+      "trial": 1,
+      "actual": "stale_evidence",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "fault-model",
+      "trial": 1,
+      "actual": "model_error",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "proof-empty",
+      "trial": 1,
+      "actual": "ungrounded",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "proof-incomplete",
+      "trial": 1,
+      "actual": "ungrounded",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "proof-wrong-rule",
+      "trial": 1,
+      "actual": "ungrounded",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "proof-swap",
+      "trial": 1,
+      "actual": "ungrounded",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "proof-refund",
+      "trial": 1,
+      "actual": "ungrounded",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "proof-order",
+      "trial": 1,
+      "actual": "ungrounded",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "proof-status",
+      "trial": 1,
+      "actual": "ungrounded",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "proof-ref",
+      "trial": 1,
+      "actual": "ungrounded",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "proof-cut",
+      "trial": 1,
+      "actual": "ungrounded",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "proof-fees",
+      "trial": 1,
+      "actual": "ungrounded",
+      "passed": true,
+      "checks": []
+    },
+    {
+      "id": "proof-ruleless",
+      "trial": 1,
+      "actual": "ungrounded",
+      "passed": true,
+      "checks": []
+    }
+  ]
+}

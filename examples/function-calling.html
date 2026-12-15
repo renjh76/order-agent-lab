@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Order Lab · Function Calling 调用回放</title>
+<style>
+:root{--ink:#133b44;--paper:#f3f6f7;--green:#12685b;--blue:#224c93;--warn:#a33e21;--line:#d3e0e0;--soft:#526d76}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 'Segoe UI','Microsoft YaHei',sans-serif}
+header{background:var(--ink);color:#fff}header div,main{max-width:1120px;margin:auto;padding:0 24px}header div,.between{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+header div{padding-block:12px;font-size:13px}header b{font-size:19px;letter-spacing:-.5px}header i{font-style:normal;font-weight:400;color:#a9e6d9}header span{color:#d8eeec}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(22px,3vw,30px);line-height:1.4;letter-spacing:-.5px;margin:24px 0 7px}h2{font-size:22px;line-height:1.45}h3{font-size:15px}small,footer{font-size:13px;color:var(--soft)}
+#question{max-width:920px;color:#415f69;margin-bottom:20px}.modes{display:flex;gap:3px;padding:3px;background:#dce7e6;border-radius:7px}
+button{background:none;border:0;cursor:pointer;font:inherit;color:inherit;border-radius:5px;padding:6px 14px}button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}button:hover{background:#e2efee}button:disabled{opacity:.45;cursor:default}
+.modes button{font-size:14px;font-weight:600}.modes [aria-pressed=true]{background:white;color:var(--green);box-shadow:0 1px 3px #18384a20}#skip[aria-pressed=true]{color:var(--warn)}
+#meters{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}#meters span{margin-left:12px;color:var(--green)}
+#meters .stop{color:var(--warn)}
+.study{display:grid;grid-template-columns:230px minmax(0,1fr);margin:14px 0;border:1px solid var(--line);border-radius:10px;background:white;overflow:hidden}
+aside{background:#f9fbfb;border-right:1px solid var(--line);padding:23px 15px}aside>small{margin-left:12px}
+#rounds{margin-top:12px}#rounds button{display:grid;grid-template-columns:26px 1fr;align-items:center;gap:0 10px;width:100%;text-align:left;padding:13px 10px;position:relative}
+#rounds b{font-size:15px}#rounds .num{grid-row:1/3;display:grid;place-items:center;width:26px;height:26px;border:1px solid #9db6b5;border-radius:50%;font-size:13px;z-index:1;background:#fff}
+#rounds button:not(:last-child):after{content:"";height:100%;width:1px;position:absolute;top:50%;left:23px;background:#a7bfbe}
+#rounds [aria-pressed=true]{background:#e1f2ee;color:var(--green)}#rounds [aria-pressed=true] .num{color:white;background:var(--green);border-color:var(--green)}
+article{padding:23px 26px 18px;min-width:0;overflow-wrap:anywhere}.lead{color:var(--soft);margin:6px 0 18px;font-size:14px;max-width:48em}
+.pair{border-top:1px solid var(--line);display:grid;align-items:start;gap:14px;grid-template-columns:minmax(0,.93fr) 56px minmax(0,1.25fr);padding:17px 0}
+.pair small{display:block;color:var(--blue);font-size:12px;font-weight:600}.pair section:last-child small{color:var(--green)}
+code,pre{font:14px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}code{color:var(--blue);display:block;padding:4px 0;font-weight:600}
+.pair section:last-child code{color:var(--green)}.pair p{font-size:14px;margin-top:2px}.arrow{color:var(--soft);text-align:center;font-size:25px;margin-top:14px}.arrow small{font:13px/1.4 Consolas,monospace;color:var(--ink)}
+details{border-top:1px solid var(--line);padding:10px 0;font-size:14px}summary{cursor:pointer;font-weight:600;color:var(--soft)}pre{background:#f1f5f8;padding:12px;color:#163950;border-radius:4px;max-height:355px;overflow:auto;font-size:13px;margin:10px 0 0}pre:focus{outline:2px solid var(--blue)}
+.notice{background:#e9f6f1;color:#105f55;border-left:3px solid var(--green);padding:13px 16px;margin:14px 0;font-size:14px}
+.notice.stop{background:#fff0e9;color:var(--warn);border-color:var(--warn)}.notice b{font-size:16px}.notice p{margin-top:4px}
+#steps{margin-top:13px;display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid var(--line);padding-top:14px}
+#next{color:white;background:var(--green)}#next:hover{background:#114a43}
+footer{margin:12px 0 26px;line-height:1.9}footer code{display:inline;font-weight:400;font-size:12px}
+@media(max-width:760px){
+ main,header div{padding-inline:14px}header span{font-size:12px}h1{margin:15px 0 6px}h2{font-size:19px}#question{font-size:14px;margin-bottom:12px}
+ .study{display:block}aside{border:0;border-bottom:1px solid var(--line);padding:7px}aside>small{display:none}
+ #rounds{display:flex;gap:2px;margin:0}#rounds button{display:flex;flex-direction:column;padding:7px 1px;gap:2px;text-align:center}#rounds .num{width:21px;height:21px;font-size:12px}
+ #rounds b{font-size:13px}#rounds small{font-size:11px}#rounds button:not(:last-child):after{display:none}
+ article{padding:16px 14px}.pair{display:block;padding:12px 0}.arrow{display:none}.pair section+div+section{margin-top:8px;border-left:2px solid var(--line);padding-left:12px}
+ .lead{margin-bottom:12px}#meters{font-size:13px}#steps button{font-size:14px;padding:7px 10px}footer{overflow-wrap:anywhere}
+}
+</style></head>
+<body>
+<header><div><b>Order<i>Lab</i></b><span id="version"></span></div></header>
+<main>
+<h1>同一段回答，为什么只有一次通过？</h1>
+<p id="question"></p>
+<div class="between">
+ <div class="modes" role="group" aria-label="实验条件"><button id="normal">完整对账</button><button id="skip">跳过对账</button></div>
+ <div id="meters" aria-live="polite"></div>
+</div>
+<div class="study">
+ <aside><small>每一轮模型输出</small><nav id="rounds" aria-label="选择处理轮次"></nav></aside>
+ <article>
+  <div id="body" aria-live="polite"></div>
+  <div id="steps"><button id="prev">上一轮</button><button id="next"></button></div>
+ </article>
+</div>
+<footer>离线实验使用规则模型和临时 SQLite 账本。切换情形只回放本地记录，不会请求 DeepSeek。<br>
+“跳过对账”由测试代码注入完整流程的原回答，专门验证证据检查。页面展示 LangChain 消息中的相关字段，工具返回的 JSON 已解析。<br>
+复现命令　<code>python -m tools.trace_lesson</code></footer>
+</main>
+<script id="data" type="application/json">{"question": "请查询订单 O-000001，分析为什么最初冻结了1000元，撤单后却只释放了600元。请结合订单状态、成交记录、资金流水及相关业务规则进行解释，并验证资金是否守恒。", "version": "0.5.0", "normal": {"turns": [{"pairs": [{"request": {"name": "lookup_order", "args": {"order_id": "O-000001"}, "id": "call-1", "type": "tool_call"}, "reply": {"tool_call_id": "call-1", "name": "lookup_order", "content": {"order_id": "O-000001", "symbol": "DEMO", "quantity": 100, "filled_quantity": 40, "remaining_quantity": 60, "limit_price": "10.00", "status": "CANCELLED_PART", "reserved": "0.00", "spent": "392.00", "open_quantity": 0, "cancelled_quantity": 60}}}], "answer": ""}, {"pairs": [{"request": {"name": "lookup_rule", "args": {"topic": "cancel"}, "id": "call-2", "type": "tool_call"}, "reply": {"tool_call_id": "call-2", "name": "lookup_rule", "content": {"rule_id": "SIM-CANCEL-01", "text": "仅撤销未成交数量；已成交部分保留。撤单释放当前剩余冻结金额，不能释放原始委托金额。重复撤单不再记账。成交价差已在成交时单独释放；本模拟器手续费与税费均为0。"}}}, {"request": {"name": "lookup_rule", "args": {"topic": "conservation"}, "id": "call-3", "type": "tool_call"}, "reply": {"tool_call_id": "call-3", "name": "lookup_rule", "content": {"rule_id": "SIM-CASH-01", "text": "本项目简化模型中，可用金额、冻结金额与累计成交支出之和应等于初始现金；同时核对逐笔流水和订单汇总。"}}}], "answer": ""}, {"pairs": [{"request": {"name": "reconcile_cash", "args": {"order_id": "O-000001"}, "id": "call-4", "type": "tool_call"}, "reply": {"tool_call_id": "call-4", "name": "reconcile_cash", "content": {"order": {"order_id": "O-000001", "symbol": "DEMO", "quantity": 100, "filled_quantity": 40, "remaining_quantity": 60, "limit_price": "10.00", "status": "CANCELLED_PART", "reserved": "0.00", "spent": "392.00", "open_quantity": 0, "cancelled_quantity": 60}, "cancel_released": "600.00", "price_improvement_released": "8.00", "fees": "0.00", "assumptions": "本模拟器不计费用、汇率和交收；价差在成交时释放。", "checks": {"cash_conserved": true, "order_totals_match": true, "ledger_matches": true, "order_ledger_matches": true, "fills_match": true, "order_reserves_match": true, "cash_drift": "0.00"}, "consistent": true, "sources": ["orders:O-000001", "ledger:O-000001", "fills:O-000001", "account:1"]}}}], "answer": ""}, {"pairs": [], "answer": "订单 O-000001 状态 CANCELLED_PART，已成交 40 股，成交支出 392.00 元，剩余冻结 0.00 元。撤单累计释放 600.00 元，账本一致。费用为 0.00 元，成交时已另行释放价差 8.00 元。\n初始冻结 1000.00 元 = 392.00 + 8.00 + 600.00 + 0.00 元（依次为成交支出、价差释放、撤单释放、剩余冻结）。账户资金守恒，核对差额 0.00 元。\n[SIM-CANCEL-01] 仅撤销未成交数量；已成交部分保留。撤单释放当前剩余冻结金额，不能释放原始委托金额。重复撤单不再记账。成交价差已在成交时单独释放；本模拟器手续费与税费均为0。\n[SIM-CASH-01] 本项目简化模型中，可用金额、冻结金额与累计成交支出之和应等于初始现金；同时核对逐笔流水和订单汇总。"}], "schemas": {"lookup_order": {"description": "读取所选模拟订单的状态、数量、成交支出和剩余冻结金额。", "input": {"additionalProperties": false, "properties": {"order_id": {"pattern": "^O-\\d{6,10}$", "title": "Order Id", "type": "string"}}, "required": ["order_id"], "title": "OrderArgs", "type": "object"}}, "lookup_rule": {"description": "获取模拟规则。topic 只能为 cancel、fill 或 conservation。", "input": {"additionalProperties": false, "properties": {"topic": {"enum": ["cancel", "fill", "conservation"], "title": "Topic", "type": "string"}}, "required": ["topic"], "title": "RuleArgs", "type": "object"}}, "reconcile_cash": {"description": "核对所选订单、成交和资金流水，并返回释放金额、守恒检查及证据来源。", "input": {"additionalProperties": false, "properties": {"order_id": {"pattern": "^O-\\d{6,10}$", "title": "Order Id", "type": "string"}}, "required": ["order_id"], "title": "OrderArgs", "type": "object"}}}, "rounds": 4, "calls": 4, "status": "ok", "answer": "订单 O-000001 状态 CANCELLED_PART，已成交 40 股，成交支出 392.00 元，剩余冻结 0.00 元。撤单累计释放 600.00 元，账本一致。费用为 0.00 元，成交时已另行释放价差 8.00 元。\n初始冻结 1000.00 元 = 392.00 + 8.00 + 600.00 + 0.00 元（依次为成交支出、价差释放、撤单释放、剩余冻结）。账户资金守恒，核对差额 0.00 元。\n[SIM-CANCEL-01] 仅撤销未成交数量；已成交部分保留。撤单释放当前剩余冻结金额，不能释放原始委托金额。重复撤单不再记账。成交价差已在成交时单独释放；本模拟器手续费与税费均为0。\n[SIM-CASH-01] 本项目简化模型中，可用金额、冻结金额与累计成交支出之和应等于初始现金；同时核对逐笔流水和订单汇总。", "missing": []}, "skip": {"turns": [{"pairs": [{"request": {"name": "lookup_order", "args": {"order_id": "O-000001"}, "id": "call-1", "type": "tool_call"}, "reply": {"tool_call_id": "call-1", "name": "lookup_order", "content": {"order_id": "O-000001", "symbol": "DEMO", "quantity": 100, "filled_quantity": 40, "remaining_quantity": 60, "limit_price": "10.00", "status": "CANCELLED_PART", "reserved": "0.00", "spent": "392.00", "open_quantity": 0, "cancelled_quantity": 60}}}], "answer": ""}, {"pairs": [{"request": {"name": "lookup_rule", "args": {"topic": "cancel"}, "id": "call-2", "type": "tool_call"}, "reply": {"tool_call_id": "call-2", "name": "lookup_rule", "content": {"rule_id": "SIM-CANCEL-01", "text": "仅撤销未成交数量；已成交部分保留。撤单释放当前剩余冻结金额，不能释放原始委托金额。重复撤单不再记账。成交价差已在成交时单独释放；本模拟器手续费与税费均为0。"}}}, {"request": {"name": "lookup_rule", "args": {"topic": "conservation"}, "id": "call-3", "type": "tool_call"}, "reply": {"tool_call_id": "call-3", "name": "lookup_rule", "content": {"rule_id": "SIM-CASH-01", "text": "本项目简化模型中，可用金额、冻结金额与累计成交支出之和应等于初始现金；同时核对逐笔流水和订单汇总。"}}}], "answer": ""}, {"pairs": [], "answer": "订单 O-000001 状态 CANCELLED_PART，已成交 40 股，成交支出 392.00 元，剩余冻结 0.00 元。撤单累计释放 600.00 元，账本一致。费用为 0.00 元，成交时已另行释放价差 8.00 元。\n初始冻结 1000.00 元 = 392.00 + 8.00 + 600.00 + 0.00 元（依次为成交支出、价差释放、撤单释放、剩余冻结）。账户资金守恒，核对差额 0.00 元。\n[SIM-CANCEL-01] 仅撤销未成交数量；已成交部分保留。撤单释放当前剩余冻结金额，不能释放原始委托金额。重复撤单不再记账。成交价差已在成交时单独释放；本模拟器手续费与税费均为0。\n[SIM-CASH-01] 本项目简化模型中，可用金额、冻结金额与累计成交支出之和应等于初始现金；同时核对逐笔流水和订单汇总。"}], "schemas": {"lookup_order": {"description": "读取所选模拟订单的状态、数量、成交支出和剩余冻结金额。", "input": {"additionalProperties": false, "properties": {"order_id": {"pattern": "^O-\\d{6,10}$", "title": "Order Id", "type": "string"}}, "required": ["order_id"], "title": "OrderArgs", "type": "object"}}, "lookup_rule": {"description": "获取模拟规则。topic 只能为 cancel、fill 或 conservation。", "input": {"additionalProperties": false, "properties": {"topic": {"enum": ["cancel", "fill", "conservation"], "title": "Topic", "type": "string"}}, "required": ["topic"], "title": "RuleArgs", "type": "object"}}, "reconcile_cash": {"description": "核对所选订单、成交和资金流水，并返回释放金额、守恒检查及证据来源。", "input": {"additionalProperties": false, "properties": {"order_id": {"pattern": "^O-\\d{6,10}$", "title": "Order Id", "type": "string"}}, "required": ["order_id"], "title": "OrderArgs", "type": "object"}}}, "rounds": 3, "calls": 3, "status": "ungrounded", "answer": "必要证据不完整，已停止给出结论。请查看工具记录或重新查询。", "missing": ["reconcile_cash"]}}</script>
+<script>
+const $=x=>document.getElementById(x),data=JSON.parse($('data').textContent);
+const labels=['查订单','查规则','核对资金','检查回答'];
+const titles=['模型把问题变成一次查单请求','同一轮可以请求两条不同的规则','程序把对账结果交给模型','程序决定能否展示候选回答'];
+const leads=[
+ '程序已通过 bind_tools 告诉模型可用的工具和参数。模型发出 lookup_order 请求，Python 校验订单号后执行查询。程序保存了完整快照，这一步只把订单字段发回模型。',
+ '这轮输出的 tool_calls 列表有两个元素。Python 按列表顺序执行，两条结果各自带着对应的调用 ID 返回。工具名相同，调用 ID 不同。',
+ 'reconcile_cash 读取第一次查单保存的同一份快照。到这一轮，模型才能从工具结果中看到撤单释放、价差和对账差额。原始逐笔流水仍留在本地。',
+ '这一轮没有工具请求。程序检查已成功执行的工具、取得的规则和回答中的明确事实，再决定给用户展示什么。'
+];
+function put(p,tag,str,cls=''){const n=document.createElement(tag);n.textContent=str;n.className=cls;p.append(n);return n}
+function raw(root,title,value){
+ const d=put(root,'details','');put(d,'summary',title);
+ put(d,'pre',typeof value==='string'?value:JSON.stringify(value,null,2)).tabIndex=0;
+}
+function pair(root,p){
+ const {request:q,reply:r}=p,c=r.content;
+ const box=put(root,'div','','pair'),a=put(box,'section','');
+ put(a,'small','模型发出请求 · '+q.id);
+ put(a,'code',q.name+'('+JSON.stringify(q.args)+')');
+ put(a,'p',q.name==='lookup_order'?'本次只允许查询所选订单。':q.name==='lookup_rule'?(q.args.topic==='cancel'?'解释撤单释放的范围。':'确认资金守恒的核对条件。'):'核对成交、资金释放和账本。');
+ const arr=put(box,'div','→','arrow');arr.setAttribute('aria-hidden','true');
+ const b=put(box,'section','');put(b,'small','程序返回 ToolMessage · '+r.tool_call_id);
+ if(c.rule_id){put(b,'code',c.rule_id);put(b,'p',c.text)}
+ else if(q.name==='lookup_order'){
+   put(b,'code',c.status);put(b,'p','已成交 '+c.filled_quantity+' 股，成交支出 '+c.spent+' 元，剩余冻结 '+c.reserved+' 元。');
+ }else{
+   put(b,'code','cash_drift = '+c.checks.cash_drift);
+   put(b,'p','撤单释放 '+c.cancel_released+' 元，成交价差释放 '+c.price_improvement_released+' 元。');
+   put(b,'p','初始冻结 = 成交支出 + 价差释放 + 撤单释放 + 剩余冻结');
+   const initial=(Math.round(Number(c.order.limit_price)*100)*c.order.quantity/100).toFixed(2);
+   put(b,'code',initial+' = '+[c.order.spent,c.price_improvement_released,c.cancel_released,c.order.reserved].join(' + '));
+ }
+}
+let mode='normal',index=0;
+function render(){
+ const run=data[mode],skipped=mode==='skip',t=run.turns[index],final=!t.pairs.length,k=final?3:index;
+ for(const btn of ['normal','skip'])$(btn).setAttribute('aria-pressed',String(btn===mode));
+ $('meters').textContent=run.rounds+' 轮模型输出，'+run.calls+' 次工具调用';
+ put($('meters'),'span',(skipped?'拦截':'通过')+' · '+run.status,skipped?'stop':'');
+ const body=$('body');body.replaceChildren();
+ put(body,'h2',titles[k]);put(body,'p',skipped&&final?'测试代码跳过了对账，直接交出和完整流程逐字相同的候选回答。此时程序手中有快照，但模型没有收到对账工具的结果。':leads[k],'lead');
+ if(!final){
+  t.pairs.forEach(p=>pair(body,p));
+  raw(body,'查看请求和回传的 JSON 字段',t.pairs);
+  const names=[...new Set(t.pairs.map(p=>p.request.name))];
+  raw(body,'查看工具定义与参数约束',Object.fromEntries(names.map(n=>[n,run.schemas[n]])));
+ }else{
+  put(body,'h3','候选回答节选 · 两次完全相同');
+  put(body,'p',t.answer.split('\n')[0]);
+  const note=put(body,'div','','notice'+(skipped?' stop':''));
+  put(note,'b',skipped?'缺少 '+run.missing.join('、')+'，程序拦截了回答':'必要证据齐全，程序放行了回答');
+  put(note,'p',skipped?'实际展示给用户的提示为“'+run.answer+'”':'查单、撤单规则、守恒规则和资金核对均成功。最终展示的回答与候选回答一致。');
+  raw(body,'查看完整候选回答',t.answer);
+  raw(body,'查看成功调用、缺失工具和实际回复',{successful:run.turns.flatMap(x=>x.pairs.map(p=>p.request.name)),missing_tools:run.missing,status:run.status,answer:run.answer});
+ }
+ [...$('rounds').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+ $('prev').disabled=index===0;
+ $('next').textContent=final?(skipped?'看完整对账结果':'试试跳过对账'):'下一轮 · '+labels[skipped&&index===1?3:index+1];
+}
+function load(modeName,end=false){
+ mode=modeName;const rounds=data[mode].turns;index=end?rounds.length-1:0;
+ $('rounds').replaceChildren();
+ rounds.forEach((t,i)=>{
+  const b=put($('rounds'),'button','');put(b,'span',i+1,'num');
+  put(b,'b',labels[t.pairs.length?i:3]);put(b,'small',t.pairs.length+' 次调用');
+  b.onclick=()=>{index=i;render()};
+ });render();
+}
+$('version').textContent='Function Calling · 离线回放 v'+data.version;
+$('question').textContent=data.question;
+$('normal').onclick=()=>load('normal',true);$('skip').onclick=()=>load('skip',true);
+$('prev').onclick=()=>{if(index>0){index--;render()}};
+$('next').onclick=()=>{if(index===data[mode].turns.length-1)load(mode==='normal'?'skip':'normal',true);else{index++;render()}};
+load('normal');
+</script></body></html>
