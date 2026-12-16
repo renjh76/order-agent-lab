@@ -102,6 +102,19 @@ if(custom){
   // Start a fresh synthetic minute for provider failure scenarios.
   db.raw.exec('DELETE FROM windows');
   env.DEEPSEEK_API_KEY='mock-only';
+  // Additional regression cases collected after the initial 24-question suite.
+  for(const [q,peer,keys,values] of [
+    ['还压着多少钱？',null,['frozen'],['0.00']],
+    ['两单分别成交了多少股，成交总额和限价呢？',2,['status','fills','price'],['40 股','20 股','612.00','12.00']],
+    ['对比两单的价差和退款，然后看看余额对不对',2,['refund','fills','balance'],['28.00','960.00','9338.00']],
+    ['两单各自解冻了多少价差？',2,['fills'],['28.00']]
+  ]){
+    const r=(await send('ask',run(q,peer))).record.result;
+    assert.deepEqual(r.plan.toSorted(),keys.toSorted());
+    assert.ok(values.every(v=>r.answer.includes(v)));
+  }
+  assert.equal((await send('ask',run('九块八拿到的，那两毛啥时能用？'))).status,422);
+  assert.equal((await send('ask',run('这两笔可以帮我直接卖出吗？',2))).status,400);
   const detail=await send('ask',run('两笔成交分别花了多少钱？'));
   assert.equal(detail.status,200);
   assert.ok(!detail.record.result.comparison);

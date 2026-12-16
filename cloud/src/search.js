@@ -31,7 +31,7 @@ function retrieve(question){
 }
 const meaning={refund:'撤单退回和未成交余量',fills:'实际成交与价差释放',status:'已成交和待成交数量',balance:'账户余额与资金守恒',fees:'手续费和税费',price:'限价与成交价格',frozen:'初始冻结和剩余冻结'};
 const repeatRE=/^(?:那|那么)?(?:现在|它|这笔|这单|刚才那笔|现在怎么样|再算一次|再查一次|重新算一下)?(?:呢|吗)?[?？。！!]*$/;
-const isRepeat=q=>/^(?:再核对一次|重新核对|再算一遍|再比较一次|刚才那两笔呢|那现在还有呢)[?？。！!]*$/.test(q.replace(/\s/g,''))||
+const isRepeat=q=>/^(?:再核对一次|重新核对|再算一遍|再比较一次|刚才那两笔呢|重新对比|再对比一下)[?？。！!]*$/.test(q.replace(/\s/g,''))||
   repeatRE.test(q.replace(/\s/g,''))&&/呢|再算|再查|重新算|现在/.test(q);
 async function resolve(ctx,body,revision){
   const {question:q,order_id:oid,previous_run_id:prior}=body;
