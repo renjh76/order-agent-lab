@@ -1,0 +1,157 @@
+{
+  "sha": "8e36883c7ce3bf851b35f8078ef87f12e4c0cfcc99b8eac60cf82b8125c5ba57",
+  "version": "1.6.0",
+  "node": "v24.19.0",
+  "measuredAt": "2026-12-16T09:07:44.655Z",
+  "rounds": 5,
+  "summary": [
+    {
+      "arm": "original",
+      "passed": 8,
+      "raw": 11,
+      "failed": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08"
+      ],
+      "p50": 2.603,
+      "p95": 4.381,
+      "calls": 0,
+      "tokens": 0,
+      "repairs": []
+    },
+    {
+      "arm": "single",
+      "passed": 24,
+      "raw": 24,
+      "failed": [],
+      "p50": 3.121,
+      "p95": 5.631,
+      "calls": 0,
+      "tokens": 0,
+      "repairs": []
+    },
+    {
+      "arm": "team",
+      "passed": 24,
+      "raw": 24,
+      "failed": [],
+      "p50": 3.071,
+      "p95": 4.58,
+      "calls": 0,
+      "tokens": 0,
+      "repairs": [
+        "R06",
+        "R07",
+        "R08"
+      ]
+    }
+  ],
+  "single": [
+    {
+      "key": "missingRule",
+      "status": 200,
+      "action": "unchecked"
+    },
+    {
+      "key": "missingFact",
+      "status": 200,
+      "action": "unchecked"
+    },
+    {
+      "key": "persistent",
+      "status": 200,
+      "action": "unchecked"
+    },
+    {
+      "key": "badTotal",
+      "status": 200,
+      "action": "unchecked"
+    },
+    {
+      "key": "badPrice",
+      "status": 200,
+      "action": "unchecked"
+    },
+    {
+      "key": "stale",
+      "status": 200,
+      "action": "unchecked"
+    },
+    {
+      "key": "wrongOrder",
+      "status": 200,
+      "action": "unchecked"
+    },
+    {
+      "key": "wrongSource",
+      "status": 200,
+      "action": "unchecked"
+    },
+    {
+      "key": "wrongLeader",
+      "status": 200,
+      "action": "unchecked"
+    }
+  ],
+  "team": [
+    {
+      "key": "missingRule",
+      "status": 200,
+      "action": "repair"
+    },
+    {
+      "key": "missingFact",
+      "status": 200,
+      "action": "repair"
+    },
+    {
+      "key": "persistent",
+      "status": 409,
+      "action": "stop"
+    },
+    {
+      "key": "badTotal",
+      "status": 409,
+      "action": "stop"
+    },
+    {
+      "key": "badPrice",
+      "status": 409,
+      "action": "stop"
+    },
+    {
+      "key": "stale",
+      "status": 409,
+      "action": "stop"
+    },
+    {
+      "key": "wrongOrder",
+      "status": 409,
+      "action": "stop"
+    },
+    {
+      "key": "wrongSource",
+      "status": 409,
+      "action": "stop"
+    },
+    {
+      "key": "wrongLeader",
+      "status": 409,
+      "action": "stop"
+    }
+  ]
+}

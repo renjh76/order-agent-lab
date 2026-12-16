@@ -43,12 +43,13 @@ async function resolve(ctx,body,revision){
     const row=await sql(ctx.db,'SELECT outcome FROM requests WHERE lab=? AND rid=? AND created>?',ctx.id,prior,ctx.now-300000).first();
     const old=row?.outcome&&JSON.parse(row.outcome);
     if(old?.status==='ok'&&old.order_id===oid&&(old.compare_order_id??null)===(body.compare_order_id??null)&&old.result?.plan?.length){
-      focus={sections:old.result.plan.filter(k=>Object.hasOwn(meaning,k)),revision:old.result.evidence.revision};
+      focus={sections:old.result.plan.filter(k=>Object.hasOwn(meaning,k)),revision:old.result.evidence.revision,
+        goals:Object.keys(old.result.derived||{}).filter(k=>objectives.includes(k))};
     }
   }
   requireThat(!historyNeeded||focus,'请先在相同的订单范围内提出具体问题。追问上下文保留 5 分钟。');
   const resolved=isRepeat(q)?focus.sections.map(k=>meaning[k]).join('，'):q;
-  return {resolved,previous:focus?.sections||[],inherited:!!focus,revision_changed:!!focus&&focus.revision!==revision};
+  return {resolved,previousGoals:focus?.goals||[],previous:focus?.sections||[],inherited:!!focus,revision_changed:!!focus&&focus.revision!==revision};
 }
 // Similarity is only a candidate signal. Verify the event and requested topic before citation.
 function applicable(q,hits,order){

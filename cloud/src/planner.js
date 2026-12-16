@@ -45,12 +45,17 @@ function inspectQuestion(body,lab,archive=false){
     requireThat(typeof other==='string'&&/^O-\d{6,10}$/.test(other)&&other!==oid,'请选择两笔不同的订单。');
     selectOrder(lab,other);
   }
-  if(focus?.excluded&&!scopePlan(expandQuestion(q)).length)
+  const calculations=archive?[]:requestedCalculations(q);
+  if((calculations.length&&focus?.suppressed.has('F2'))||
+      (calculations.includes('released')&&focus?.suppressed.has('C2'))||
+      (calculations.includes('allocation')&&focus?.suppressed.has('K2')))
+    clarify('所选计算需要刚才排除的依据，请确认核对范围。',['只看撤单退款','只看成交价差','核对全部冻结资金去向']);
+  if(focus?.excluded&&!scopePlan(expandQuestion(q)).length&&!calculations.length)
     clarify('请说明还需要核对哪一项。',['查看订单状态','查询成交支出','核对账户余额']);
   const scope=q.replace(/(?:两笔|第二笔|另一笔|哪一?笔)(?:成交|流水|退款|支出明细)/g,'明细');
   const wantsTwo=/两笔|两单|两个订单|这俩|对比|比较|另一笔|第二笔|上一单|哪一?笔|两张/.test(scope);
   if(wantsTwo&&!other)clarify('先在「对比订单」里选择另一笔，再查询两单。',['比较两单的成交支出和剩余冻结','比较两单的状态']);
-  if(!isRepeat(q)&&!(archive?decompose:scopePlan)(expandQuestion(q)).length){
+  if(!isRepeat(q)&&!calculations.length&&!(archive?decompose:scopePlan)(expandQuestion(q)).length){
     if(other&&/加起来|合计|一共|两笔|两单|比较|对比/.test(q))
       clarify('要比较两笔订单的哪一项？',['两单合计成交支出','两单合计冻结金额','两单合计成交股数']);
     if(/那笔钱|这笔钱|那部分|那点钱|那笔款|那笔金额|这笔款|那.{1,3}[毛角块元].{0,8}(能用|可用|退回)/.test(q))
@@ -107,10 +112,12 @@ function confirmReleases(order,rows){
 async function assistant(env,lab,body,ctx){
   const {order_id:oid,compare_order_id:other,question:q,request_id:rid}=body;
   const start=ctx.now,context=ctx.context,steps=ctx.steps,events=[];
-  const scope=env.OL_RAG_V14?null:topicScope(context.resolved);
-  const normalized=context.resolved.normalize('NFKC').replace(/\s/g,'');
-  const expanded=expandQuestion(scope?.positive??normalized);
-  const required=isRepeat(q)?context.previous:(scope?scopePlan:decompose)(expanded);
+  const task=plannerTask(q,context,env.OL_RAG_V14);
+  const {scope,normalized,expanded,required,goals}=task;
+  const handoffs=[];
+  const report=(agent,work,detail)=>handoffs.push({agent,work,detail});
+  report('supervisor','dispatch',other?'限定两笔订单':'限定当前订单');
+  report('planner','decompose',required.length+' 项核验，'+goals.length+' 项合并计算');
   const ids=other?[oid,other]:[oid];
   const call=(name,args,fn)=>{
     const output=fn();
@@ -120,48 +127,61 @@ async function assistant(env,lab,body,ctx){
   };
   steps.push({name:'decompose',state:'ok',sections:required});
   const orders=ids.map(order_id=>call('lookup_order',{order_id},()=>publicOrder(selectOrder(lab,order_id))));
-  const relevant=orders.find(o=>o.cancelled_quantity)||orders[0];
-  const result=scope?scopedSearch(normalized,relevant,scope):null;
-  const candidates=result?.candidates??hybrid(expanded);
-  const hits=result?.hits??applicable(expanded,candidates,relevant);
+  const {result,candidates,hits}=retrievalAgent(task,orders);
+  report('retrieval','select','命中 '+hits.length+' 条规则');
   steps.push({name:'retrieve',state:hits.length?'ok':'fallback',ids:hits.map(h=>h.id)});
-  // Check accounting before spending the single model allowance.
+  // Only this planner step can spend the model allowance. The worker already audited the snapshot.
   if(other)context.peerStatus=orders[1].status;
   const request=scope?.excluded?{...body,question:scope.positive}:body;
-  const {usage,mode,reason,calls,tokens,rawPlan}=await chooseSections(env,request,ctx,{order:orders[0]},hits);
-  const plan=planSections(q,context.previous,required,rawPlan,orders);
-  if(scope?.excluded&&scope.suppressed.has('F2')&&!required.includes('fills')&&plan.includes('fills'))
-    plan.splice(plan.indexOf('fills'),1);
+  const {usage,mode,reason,calls,tokens,rawPlan,plan}=await plannerAgent(task,q,context.previous,orders,
+    ()=>chooseSections(env,request,ctx,{order:orders[0]},hits));
+  report('planner','plan',mode==='deepseek'?'模型选择核验项':reason?'模型不可用，规则接管':'规则规划');
   const adjusted=!!rawPlan&&rawPlan.join()!==plan.join();
   steps.push({name:'plan',state:reason?'fallback':adjusted?'replan':'ok',sections:plan});
-  let refs=related(expanded,plan,hits,orders[0]);
-  if(other){
-    for(const ref of related(expanded,plan,hits,orders[1]))if(!refs.some(x=>x.id===ref.id))refs.push(ref);
-  }
-  if(scope?.excluded){
-    const direct=refs.filter(r=>!scope.suppressed.has(r.id));
-    if(direct.length)refs=direct;
-  }
-  call('lookup_rule',{ids:refs.map(r=>r.id)},()=>({
-    rule_id:refs[0].rule_id,text:refs.map(r=>'['+r.id+'] '+passages.find(p=>p.id===r.id).text).join(' ')
+  const lookup=refs=>call('lookup_rule',{ids:refs.map(r=>r.id)},()=>({
+    rule_id:refs[0].rule_id,text:refs.map(r=>'['+r.id+'] '+r.text).join(' ')
   }));
-  const snapshots=ids.map((order_id,i)=>{
-    const args={order_id},order=orders[i];
-    const e=evidence(lab,order_id);
-    if(plan.includes('fills'))call('list_fills',args,()=>confirmFills(order,e.audit.fills));
-    if(plan.includes('refund'))call('check_refund',args,()=>confirmReleases(order,e.audit.ledger));
-    call('reconcile_cash',args,()=>{
-      requireThat(e.revision===lab.ledger.length&&e.cash.consistent&&
-        order.quantity*price(order.limit_price)===cents(order.spent)+cents(order.reserved)+cents(order.cancel_released)+cents(order.price_improvement_released),
-        '资金分解不一致，已停止核验。',409);
-      return e.cash;
-    });
-    return e;
-  });
+  const mission=Object.freeze({revision:lab.ledger.length,ids:Object.freeze(ids),goals:Object.freeze(goals),
+    required:Object.freeze(required),plan:Object.freeze(plan)});
+  let refs=ruleAgent(task,orders,hits,plan);
+  lookup(refs);
+  const {snapshots,summary}=ledgerAgent(lab,ids,orders,plan,call);
+  report('ledger','read','读取 '+ids.length+' 笔订单 · 账本版本 '+mission.revision);
+  let claims=ledgerClaims(goals,snapshots);
+  // Test adapter is supplied only by the local runner. HTTP input cannot set this function.
+  const harness=typeof env.OL_TEAM_LAB==='function'?env.OL_TEAM_LAB:null;
+  let review,rounds=0;
+  for(;rounds<2;){
+    rounds++;
+    const draft={snapshots,summary,refs,claims};
+    if(harness){
+      const action=harness(draft,rounds);
+      if(action==='single')break;
+    }
+    review=criticAgent(mission,draft);
+    if(review.ok){
+      report('critic','approve','从 '+review.checked+' 条流水独立复算，通过');
+      break;
+    }
+    requireThat(rounds===1,'补查后证据仍不充分，已停止回答。',409);
+    report('critic','return','缺少规则 '+review.missingRules.length+' 条，计算 '+review.missingFacts.length+' 项');
+    report('supervisor','retry','仅补查缺项，不再次调用模型');
+    if(review.missingRules.length){
+      refs=ruleAgent(task,orders,hits,plan,review.missingRules);
+      lookup(refs);
+      report('retrieval','repair','补查规则 '+review.missingRules.join('、'));
+    }
+    if(review.missingFacts.length){
+      claims=ledgerClaims(goals,snapshots);
+      report('ledger','repair','重新计算 '+review.missingFacts.length+' 项');
+    }
+  }
+  requireThat(calls<=1&&(review?.ok===true||(harness&&review===undefined)),'协作流程未通过核验。',409);
+  report('supervisor','finish','复核 '+(review?rounds:0)+' 轮 · 模型请求 '+calls+' 次');
   const parts=[],each=other?plan.filter(k=>!['balance','fees'].includes(k)):plan;
+  if(goals.length)parts.push(renderClaims(claims,orders));
   let comparison;
   if(other){
-    const summary=call('compare_orders',{order_ids:ids},()=>compareOrders(...orders));
     comparison={order_id:other,evidence:snapshots[1],...summary};
     const summaryText=comparisonText(plan,summary);
     if(summaryText)parts.push(summaryText);
@@ -177,6 +197,7 @@ async function assistant(env,lab,body,ctx){
   return {run_id:rid,schema_version:2,simulation:true,status:'ok',order_id:oid,compare_order_id:other,question:q,
     started_at:new Date(start).toISOString(),completed_at:new Date().toISOString(),
     result:{status:'ok',answer:parts.join('\n\n'),mode,plan,raw_plan:rawPlan,usage,comparison,
+      derived:claims,collaboration:{handoffs,goals,rounds:review?rounds:0,approved:!!review?.ok,checked:review?.checked||0},
       context:{inherited:context.inherited,revision_changed:context.revision_changed},steps,
       rules:refs,retrieval:scope?{method:'scoped',expanded:expanded!==scope.positive,candidates,
         selected:hits.map(h=>h.id),limit:result.limit,excluded:scope.excluded,supplements:refs.filter(r=>r.score==null).map(r=>r.id)}:

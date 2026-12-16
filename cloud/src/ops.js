@@ -66,7 +66,7 @@ async function refresh(){
   }
 }
 function save(){
-  const data=tab==='mine'?sample:tab==='retrieval'?BENCH.coverage:tab==='load'?{runAt:BENCH.runAt,node:BENCH.node,load:BENCH.load,races:BENCH.races}:
+  const data=tab==='mine'?sample:tab==='team'?BENCH.collaboration:tab==='retrieval'?BENCH.coverage:tab==='load'?{runAt:BENCH.runAt,node:BENCH.node,load:BENCH.load,races:BENCH.races}:
     {started:BENCH.started,rateDate:BENCH.rateDate,arms:BENCH.arms,examples:BENCH.examples};
   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   const a=document.createElement('a');a.href=url;a.download='orderlab-'+tab+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
@@ -128,18 +128,52 @@ function retrievalPanel(){
   }
   $('cohort').onchange=cases;cases();
 }
+function teamPanel(){
+  const {summary:arms,team,tasks,rounds,node,measuredAt}=BENCH.collaboration;
+  const [old,once,full]=arms,labels={original:'v1.5 原版',single:'v1.6 单遍',team:'v1.6 协作'};
+  const fixed=team.filter(r=>r.action==='repair').length,stopped=team.filter(r=>r.action==='stop').length;
+  const faultName={missingRule:'遗漏退款依据',missingFact:'漏算成交均价',persistent:'补查后仍缺金额',badTotal:'总额偏差一分',
+    badPrice:'把两单均价简单平均',stale:'账本版本过期',wrongOrder:'流水混入第三笔订单',wrongSource:'规则原文不匹配',wrongLeader:'金额较高的订单标错'};
+  const total=tasks.cases.length;
+  write('team','<div class="numbers4">'+cards([['正常任务',full.passed+' / '+total],['缺项补齐',fixed+' 类'],['冲突或缺证拦截',stopped+' 类'],['新增模型调用',full.calls+' 次']])+'</div>'+
+    '<section class="card"><h2>两笔订单，成交均价为什么是 10.20 元？</h2>'+
+    '<p>第一笔成交 40 股，支出 392 元。第二笔成交 20 股，支出 220 元。合并后，612 元除以 60 股，得到每股 10.20 元。直接平均两笔的成交均价会得到 10.40 元。</p>'+
+    '<div class="teamNote">规划器拆分问题，检索器找规则，账本模块按订单汇总。复核器另从成交和流水重算。调度器只允许补查一次，数值冲突时停止回答。</div>'+
+    '<p><a href="/">去工作台运行双单示例，再选「资金去向与均价」 →</a></p></section>'+
+    '<section class="card"><h2>新计算能力和独立复核分别带来什么？</h2>'+
+    table(['运行方式','任务通过','P50 (ms)','P95 (ms)','模型请求','Tokens'],arms.map(a=>[labels[a.arm],a.passed+' / '+total,a.p50,a.p95,a.calls,a.tokens]))+
+    '<p>单遍和协作使用相同的计算方法。两组都答对 '+once.passed+' 题，协作组另有 '+full.repairs.length+' 题补查了依据。正常题上的提升来自新增计算。全部采用免费规则模式，不能由此估算在线模型耗时。</p></section>'+
+    '<section class="card"><h2>故障注入 · '+team.length+' 种异常</h2>'+
+    table(['注入的错误','单遍流程','协作流程'],team.map(v=>[faultName[v.key],'未独立复核',v.action==='repair'?'补查后通过':'停止回答 · 409']))+
+    '<p>在账本工具返回后人为修改中间结果。单遍流程缺少第二次检查。错误只在隔离测试中注入，不计入正常题得分。</p></section>'+
+    '<section class="card"><div class="line"><h2>逐题对照</h2><select id="teamGroup" aria-label="协作题组"><option value="all">全部任务</option><option value="R">资金去向</option><option value="A">加权均价</option><option value="C">常规与边界</option></select></div><div id="teamCases"></div></section>'+
+    '<p class="foot">'+measuredAt.slice(0,10)+' UTC · Node '+node+' · 本地 Worker 和内存 SQLite。每组预热后轮换执行 '+rounds+' 轮，每题各轮均通过才记为通过。开发者自拟题，不能推断真实用户准确率。</p>');
+  function drawCases(){
+    const filter=$('teamGroup').value;
+    write('teamCases',tasks.cases.filter(([id])=>filter==='all'||id[0]===filter).map(([id,a,b,q,expected],i)=>{
+      const inputs=[a,b].filter(Boolean).map(k=>{
+        const [sym,n,p,fills,cancel]=tasks.fixtures[k-1];
+        return sym+' · '+n+' 股 × '+p+' 元 · '+(fills.map(([qty,price])=>qty+' 股按 '+price+' 元成交').join('，')||'未成交')+(cancel?'，余量撤销':'');
+      });
+      return '<details class="case" '+(i===0?'open':'')+'><summary>'+esc(id+'　'+q)+'</summary>'+
+        inputs.map(s=>'<small>'+esc(s)+'</small>').join('')+'<p>'+esc(Array.isArray(expected)?'核验关键值　'+expected.join('、'):expected===422?'需要澄清':'应拒绝请求')+'</p>'+
+        '<p>'+esc(arms.map(arm=>labels[arm.arm]+' '+(arm.failed.includes(id)?'未通过':arm.repairs.includes(id)?'补查后通过':'通过')).join('　'))+'</p></details>';
+    }).join(''));
+  }
+  $('teamGroup').onchange=drawCases;drawCases();
+}
 function change(){
-  tab=['load','models','retrieval'].includes(location.hash.slice(1))?location.hash.slice(1):'mine';
-  for(const name of ['mine','load','models','retrieval'])$(name).hidden=tab!==name;
+  tab=['load','models','retrieval','team'].includes(location.hash.slice(1))?location.hash.slice(1):'mine';
+  for(const name of ['mine','load','models','retrieval','team'])$(name).hidden=tab!==name;
   for(const link of document.querySelectorAll('.switch a'))link.setAttribute('aria-current',link.hash==='#'+tab?'page':'false');
-  $('scope').textContent={retrieval:'规则检索实验 · 观察模型接收了哪些依据',mine:'当前模拟账户 · 最近 24 小时的操作记录',load:'本地隔离压测 · 独立模拟账户，不含公网流量',models:'真实 API 实验 · 固定样本，浏览报告不消耗额度'}[tab];
+  $('scope').textContent={team:'五个角色协作 · 合并核算、补查与异常拦截',retrieval:'规则检索实验 · 观察模型接收了哪些依据',mine:'当前模拟账户 · 最近 24 小时的操作记录',load:'本地隔离压测 · 独立模拟账户，不含公网流量',models:'真实 API 实验 · 固定样本，浏览报告不消耗额度'}[tab];
   $('notice').hidden=true;$('refresh').hidden=tab!=='mine';
   document.querySelector('footer a[href*="/docs/"]').href='https://github.com/renjh76/order-agent-lab/blob/main/docs/'+
-    (tab==='retrieval'?'Retrieval-v1.5.md':'Operations-v1.4.md');
+    (tab==='team'?'Team-v1.6.md':tab==='retrieval'?'Retrieval-v1.5.md':'Operations-v1.4.md');
   if(tab==='mine')refresh();else{serial++;$('save').disabled=false}
 }
 for(const btn of document.querySelectorAll('[data-op]'))btn.onclick=()=>{filter=btn.dataset.op;draw()};
 $('unusual').onchange=draw;$('refresh').onclick=refresh;$('save').onclick=save;
 window.addEventListener('hashchange',()=>{change();window.scrollTo(0,0)});
 window.addEventListener('load',()=>window.scrollTo(0,0));
-panels();retrievalPanel();change();
+panels();retrievalPanel();teamPanel();change();

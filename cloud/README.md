@@ -2,6 +2,10 @@
 
 [访问工作台](https://order-lab-replay.fanghao378077.chatgpt.site/)　·　[回放 v0.6.0 的固定样例](https://order-lab-replay.fanghao378077.chatgpt.site/replay)
 
+### v1.6 协作核算
+
+[协作评测](https://order-lab-replay.fanghao378077.chatgpt.site/ops#team)展示常规任务和交接故障两组结果。构建后使用 `node bench/team.mjs` 验证，默认不会请求真实模型。[实验说明](../docs/Team-v1.6.md)
+
 ### v1.5 按需检索
 
 [检索对照](https://order-lab-replay.fanghao378077.chatgpt.site/ops#retrieval)对比三种检索配置。执行 `node build.mjs` 后运行 `node bench/scope.mjs --inspect` 可以查看检索选项、计划与补充依据。此项使用独立内存账本与模拟接口。[方法及局限](../docs/Retrieval-v1.5.md)

@@ -69,6 +69,27 @@ def test_pair_workbench(cloud, browser, tmp_path, width):
                 comparison["evidence"]["audit"]["fills"][0]["price"] = "9.50"
             with pytest.raises(ValueError):
                 verify(tampered)
+        page.locator("#teamPrompt").click()
+        page.locator("#ask").click()
+        expect(page.locator("#reply")).to_contain_text("成交均价 10.20 元")
+        expect(page.locator("#reply")).to_contain_text("合计释放 628.00 元")
+        expect(page.locator("#reply")).to_contain_text("初始冻结 1600.00 元")
+        expect(page.locator("#path")).to_contain_text("补查后通过")
+        expect(page.locator("#evidence .teamTrail")).to_contain_text("从 5 条流水独立复算")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        with page.expect_download() as team_download:
+            page.locator("#export").click()
+        team = json.loads(team_download.value.path().read_text(encoding="utf8"))
+        assert "两单合计支出 612.00" in verify(team)
+        for name, field in [("average", "price"), ("allocation", "initial"), ("released", "total")]:
+            edited = copy.deepcopy(team)
+            edited["result"]["derived"][name][field] = "0.01"
+            with pytest.raises(ValueError):
+                verify(edited)
+        edited = copy.deepcopy(team)
+        edited["result"]["answer"] = edited["result"]["answer"].replace("10.20", "10.40")
+        with pytest.raises(ValueError):
+            verify(edited)
         page.locator("#question").fill("两笔加起来多少？")
         page.locator("#ask").click()
         expect(page.locator("#clarify")).to_contain_text("哪一项")
@@ -130,6 +151,17 @@ def test_pair_workbench(cloud, browser, tmp_path, width):
             page.locator("#save").click()
         report = json.loads(retrieval_download.value.path().read_text(encoding="utf8"))
         assert [r["correct"] for r in report["overall"]] == [20, 29, 40]
+        page.locator('.switch [href="#team"]').click()
+        expect(page.locator("#team")).to_contain_text("24 / 24")
+        expect(page.locator("#teamCases details")).to_have_count(24)
+        page.locator("#teamGroup").select_option("A")
+        expect(page.locator("#teamCases details")).to_have_count(8)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        with page.expect_download() as team_metrics:
+            page.locator("#save").click()
+        stats = json.loads(team_metrics.value.path().read_text(encoding="utf8"))
+        assert [r["passed"] for r in stats["summary"]] == [8, 24, 24]
+        assert len(stats["team"]) == 9
         page.locator('.switch [href="#mine"]').click()
         expect(page.locator("#refresh")).to_be_enabled()
         assert not errors

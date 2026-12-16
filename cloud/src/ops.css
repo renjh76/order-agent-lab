@@ -30,4 +30,10 @@ dt,dd{border-bottom:1px solid #eef2f4;padding:8px 0}dt{color:var(--sub)}dd{text-
 #retrieval .case td{white-space:normal;line-height:1.6}
 #retrieval .case td:first-child{min-width:92px}
 #retrieval .case table{min-width:0;width:100%}
-#retrieval a{color:var(--teal);font-weight:600}
+#retrieval a,#team a{color:var(--teal);font-weight:600}
+#team .teamNote{background:#eaf5f1;border-radius:10px;padding:12px 16px;color:#15574c;line-height:1.7;margin-top:16px}
+#team .case small{color:var(--sub);display:block;margin-top:8px}
+#team .line{flex-wrap:wrap}
+#team select{max-width:100%;padding:7px;font-size:14px}
+@media(max-width:460px){.switch{gap:4px}.switch a{font-size:clamp(11px,3.34vw,14px)}}
+@media(max-width:340px){.switch{flex-wrap:wrap;justify-content:flex-start;column-gap:15px}}

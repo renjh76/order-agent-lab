@@ -29,5 +29,8 @@ const examples=tests.map(([id,q,target])=>({id,q,target,choices:arms.map(a=>{
   assert.ok(x&&x.http===200);
   return {raw:x.raw,plan:x.plan,correct:x.rawOK,passed:x.pass};
 })}));
-export const publicBench={coverage,load,arms,examples,runAt:performanceRun.runAt,started:matrix.start,
+const collaboration=get('team-results'),tasks=get('team-cases');
+assert.equal(collaboration.sha,createHash('sha256').update(JSON.stringify(tasks)).digest('hex'));
+assert.ok(collaboration.summary.length===3&&collaboration.rounds===5&&tasks.cases.length===24);
+export const publicBench={collaboration:{...collaboration,tasks},coverage,load,arms,examples,runAt:performanceRun.runAt,started:matrix.start,
   rateDate:matrix.rates.asOf,node:performanceRun.node,races:performanceRun.races};

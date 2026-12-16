@@ -34,6 +34,19 @@ function timeline(r,list){
   if(correction)path.append(mk('span','已修正计划'));
   if(r.metrics.retries)path.append(mk('span','已重试 '+r.metrics.retries+' 次'));
   if(correction)list.append(mk('p','模型初选 · '+describe(r.raw_plan)+'。按提问范围调整为 '+describe(r.plan)+'。'));
+  const t=r.collaboration;
+  if(t?.approved){
+    path.append(mk('span',t.rounds>1?'补查后通过':'独立复核通过'));
+    const panel=mk('section');panel.className='teamTrail';
+    panel.append(mk('b','协作记录 · 复核 '+t.rounds+' 轮'));
+    const labels={planner:'规划',ledger:'账本',retrieval:'检索',critic:'复核',supervisor:'调度'};
+    for(const h of t.handoffs){
+      const row=mk('div');row.className=h.work==='repair'||h.work==='return'?'repair':'';
+      row.append(mk('strong',labels[h.agent]),mk('span',h.detail));panel.append(row);
+    }
+    const link=mk('a','查看单遍与协作的对照实验 →');link.href='/ops#team';panel.append(link);
+    list.append(panel);
+  }
   list.append(info);
 }
 function toast(s){clearTimeout(timer);txt('toast',s);$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,3300)}

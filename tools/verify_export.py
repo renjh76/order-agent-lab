@@ -34,6 +34,45 @@ def ordered(rows, oid):
     return rows
 
 
+def verify_derived(result, snapshots):
+    """Rebuild cooperative outputs from verified ledger deltas. Legacy exports have neither field."""
+    if 'derived' not in result and 'collaboration' not in result:
+        return
+    team, facts = result.get('collaboration'), result.get('derived')
+    require(isinstance(team, dict) and isinstance(facts, dict), '协作记录不完整')
+    rows = [r for snapshot in snapshots for r in snapshot['audit']['ledger']]
+    require(team.get('approved') is True and team.get('rounds') in (1, 2) and
+            team.get('checked') == len(rows), '独立复核状态或流水条数不一致')
+    goals = team.get('goals')
+    require(isinstance(goals, list) and all(k in ('released', 'average', 'allocation') for k in goals)
+            and len(goals) == len(set(goals)) and set(goals) == set(facts), '协作目标和计算项不一致')
+    require('allocation' not in goals or 'released' in goals, '资金分解缺少释放金额')
+    def fmt(n):
+        return f'{Decimal(n) / 100:.2f}'
+    total = lambda event: sum(amount(r['available_delta']) for r in rows if r['event'] == event)
+    improved, refund, initial = total('FILL'), total('CANCEL'), -total('RESERVE')
+    held = sum(amount(r['frozen_delta']) for r in rows)
+    spent = sum(amount(r['spent_delta']) for r in rows)
+    quantity = sum(f['quantity'] for s in snapshots for f in s['audit']['fills'])
+    mean = fmt((spent * 2 + quantity) // (quantity * 2)) if quantity else None
+    expected = {
+        'released': dict(improved=fmt(improved), refund=fmt(refund), total=fmt(improved + refund)),
+        'allocation': dict(initial=fmt(initial), spent=fmt(spent), reserved=fmt(held), released=fmt(initial - held - spent)),
+        'average': dict(spent=fmt(spent), quantity=quantity, price=mean)
+    }
+    require(all(facts[k] == expected[k] for k in goals), '合计释放、资金分解或成交均价与流水不符')
+    if 'average' in goals:
+        require(type(facts['average']['quantity']) is int, '成交数量格式不正确')
+    answer = result.get('answer', '')
+    if 'released' in goals:
+        require(f'合计释放 {fmt(improved + refund)} 元' in answer, '正文释放总额与流水不符')
+    if 'average' in goals:
+        require((f'成交均价 {mean} 元/股' if quantity else '暂无成交均价') in answer, '正文均价与流水不符')
+    if 'allocation' in goals:
+        require((f'初始冻结 {fmt(initial)} 元 ＝ 成交支出 {fmt(spent)} 元 ＋ 剩余冻结 {fmt(held)} 元'
+                 f' ＋ 已释放 {fmt(initial-held-spent)} 元。') in answer, '正文资金分解与流水不符')
+
+
 def verify(record):
     """Verify every selected order, and recompute comparison data from both snapshots."""
     result = record['result'] or {}
@@ -43,7 +82,9 @@ def verify(record):
     pairs = [event for event in events if event.get('name') == 'compare_orders']
     if comparison is None and secondary is None:
         require(not pairs, '缺少第二笔订单的快照')
-        return verify_single(record)
+        summary = verify_single(record)
+        verify_derived(result, [result['evidence']])
+        return summary
     primary = record['order_id']
     require(secondary and secondary != primary and comparison and
             comparison['order_id'] == secondary, '对比订单号不一致')
@@ -80,6 +121,7 @@ def verify(record):
     for field, money_key in [('frozen', 'reserved'), ('spent', 'spent')]:
         require(amount(a['audit']['account'][field]) >= amount(totals[money_key]),
                 '账户快照小于所选两单总额')
+    verify_derived(result, [a, b])
     return '\n'.join(summaries + [f"两单合计支出 {totals['spent']} 元，冻结 {totals['reserved']} 元。"])
 
 
