@@ -1,0 +1,1449 @@
+{
+  "code": "9ea5a623cdd98f0d5972819c0e4e256e4eb78ee750f0cd745e159d270cb27502",
+  "sealed": "d3c65c80ea92fd68f3445a62ada7399d7bab3f5473f8325ab90dd794537887d0",
+  "started": "2026-12-16T07:08:39.023Z",
+  "ended": "2026-12-16T07:08:57.872Z",
+  "mode": "--live",
+  "count": 48,
+  "rows": [
+    {
+      "id": "Q01",
+      "method": "tfidf",
+      "status": 200,
+      "ms": 689,
+      "usage": {
+        "input": 241,
+        "hit": 0,
+        "output": 9,
+        "model": "deepseek-flash"
+      },
+      "identical": null,
+      "raw": [
+        "frozen"
+      ],
+      "plan": [
+        "frozen",
+        "refund",
+        "fills"
+      ],
+      "rawPass": false,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [],
+      "answer": "本单初始冻结 457.71 元，当前剩余冻结 0.00 元。\n撤单只释放未成交部分的冻结款。33 股 × 限价 8.03 元 = 264.99 元。\n实际成交 24 股 × 7.98 元（支出 191.52 元），支出 191.52 元。成交时已释放价差 1.20 元。"
+    },
+    {
+      "id": "Q01",
+      "method": "hybrid",
+      "status": 200,
+      "ms": 385,
+      "usage": {
+        "input": 256,
+        "hit": 0,
+        "output": 9,
+        "model": "deepseek-flash"
+      },
+      "identical": false,
+      "raw": [
+        "frozen"
+      ],
+      "plan": [
+        "frozen",
+        "refund",
+        "fills"
+      ],
+      "rawPass": false,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "C2"
+      ],
+      "answer": "本单初始冻结 457.71 元，当前剩余冻结 0.00 元。\n撤单只释放未成交部分的冻结款。33 股 × 限价 8.03 元 = 264.99 元。\n实际成交 24 股 × 7.98 元（支出 191.52 元），支出 191.52 元。成交时已释放价差 1.20 元。"
+    },
+    {
+      "id": "Q02",
+      "method": "hybrid",
+      "status": 200,
+      "ms": 327,
+      "usage": {
+        "input": 278,
+        "hit": 128,
+        "output": 11,
+        "model": "deepseek-flash"
+      },
+      "identical": null,
+      "raw": [
+        "fills",
+        "fees"
+      ],
+      "plan": [
+        "fills",
+        "fees"
+      ],
+      "rawPass": false,
+      "pass": false,
+      "reason": "extra",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "F2",
+        "C4"
+      ],
+      "answer": "实际成交 12 股 × 7.75 元（支出 93.00 元）、19 股 × 7.93 元（支出 150.67 元），支出 243.67 元。成交时已释放价差 9.29 元。\n本模拟不计手续费、汇率和交收，费用为 0.00 元。"
+    },
+    {
+      "id": "Q02",
+      "method": "tfidf",
+      "status": 200,
+      "ms": 407,
+      "usage": {
+        "input": 268,
+        "hit": 128,
+        "output": 11,
+        "model": "deepseek-flash"
+      },
+      "identical": false,
+      "raw": [
+        "fees",
+        "fills"
+      ],
+      "plan": [
+        "fees",
+        "fills"
+      ],
+      "rawPass": false,
+      "pass": false,
+      "reason": "extra",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "F2"
+      ],
+      "answer": "本模拟不计手续费、汇率和交收，费用为 0.00 元。\n实际成交 12 股 × 7.75 元（支出 93.00 元）、19 股 × 7.93 元（支出 150.67 元），支出 243.67 元。成交时已释放价差 9.29 元。"
+    },
+    {
+      "id": "Q03",
+      "method": "tfidf",
+      "status": 200,
+      "ms": 285,
+      "usage": {
+        "input": 239,
+        "hit": 0,
+        "output": 9,
+        "model": "deepseek-flash"
+      },
+      "identical": null,
+      "raw": [
+        "fees"
+      ],
+      "plan": [
+        "fees"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [],
+      "answer": "本模拟不计手续费、汇率和交收，费用为 0.00 元。"
+    },
+    {
+      "id": "Q03",
+      "method": "hybrid",
+      "status": 200,
+      "ms": 310,
+      "usage": {
+        "input": 249,
+        "hit": 0,
+        "output": 9,
+        "model": "deepseek-flash"
+      },
+      "identical": false,
+      "raw": [
+        "fees"
+      ],
+      "plan": [
+        "fees"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "C4"
+      ],
+      "answer": "本模拟不计手续费、汇率和交收，费用为 0.00 元。"
+    },
+    {
+      "id": "Q04",
+      "method": "hybrid",
+      "status": 200,
+      "ms": 396,
+      "usage": {
+        "input": 249,
+        "hit": 0,
+        "output": 8,
+        "model": "deepseek-flash"
+      },
+      "identical": null,
+      "raw": [
+        "price"
+      ],
+      "plan": [
+        "price"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "F1"
+      ],
+      "answer": "限价 8.42 元是买入的价格上限。实际成交按成交明细计算，低于限价的差额当场解冻。"
+    },
+    {
+      "id": "Q04",
+      "method": "tfidf",
+      "status": 200,
+      "ms": 324,
+      "usage": {
+        "input": 249,
+        "hit": 0,
+        "output": 8,
+        "model": "deepseek-flash"
+      },
+      "identical": true,
+      "raw": [
+        "price"
+      ],
+      "plan": [
+        "price"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "F1"
+      ],
+      "answer": "限价 8.42 元是买入的价格上限。实际成交按成交明细计算，低于限价的差额当场解冻。"
+    },
+    {
+      "id": "Q05",
+      "method": "tfidf",
+      "status": 200,
+      "ms": 370,
+      "usage": {
+        "input": 239,
+        "hit": 0,
+        "output": 11,
+        "model": "deepseek-flash"
+      },
+      "identical": null,
+      "raw": [
+        "status",
+        "frozen"
+      ],
+      "plan": [
+        "status",
+        "frozen"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [],
+      "answer": "订单部分成交。委托 85 股，已成交 17 股，待成交 68 股，已撤销 0 股。\n本单初始冻结 726.75 元，当前剩余冻结 581.40 元。"
+    },
+    {
+      "id": "Q05",
+      "method": "hybrid",
+      "status": 200,
+      "ms": 486,
+      "usage": {
+        "input": 239,
+        "hit": 0,
+        "output": 11,
+        "model": "deepseek-flash"
+      },
+      "identical": true,
+      "raw": [
+        "status",
+        "frozen"
+      ],
+      "plan": [
+        "status",
+        "frozen"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [],
+      "answer": "订单部分成交。委托 85 股，已成交 17 股，待成交 68 股，已撤销 0 股。\n本单初始冻结 726.75 元，当前剩余冻结 581.40 元。"
+    },
+    {
+      "id": "Q06",
+      "method": "hybrid",
+      "status": 200,
+      "ms": 429,
+      "usage": {
+        "input": 262,
+        "hit": 128,
+        "output": 11,
+        "model": "deepseek-flash"
+      },
+      "identical": null,
+      "raw": [
+        "balance",
+        "frozen"
+      ],
+      "plan": [
+        "balance",
+        "frozen"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "K1"
+      ],
+      "answer": "账户可用 9740.21 元 ＋ 冻结 0.00 元 ＋ 累计支出 259.79 元 ＝ 初始资金 10000.00 元。逐笔流水核对一致。\n本单初始冻结 798.56 元，当前剩余冻结 0.00 元。"
+    },
+    {
+      "id": "Q06",
+      "method": "tfidf",
+      "status": 200,
+      "ms": 412,
+      "usage": {
+        "input": 262,
+        "hit": 128,
+        "output": 11,
+        "model": "deepseek-flash"
+      },
+      "identical": true,
+      "raw": [
+        "balance",
+        "frozen"
+      ],
+      "plan": [
+        "balance",
+        "frozen"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "K1"
+      ],
+      "answer": "账户可用 9740.21 元 ＋ 冻结 0.00 元 ＋ 累计支出 259.79 元 ＝ 初始资金 10000.00 元。逐笔流水核对一致。\n本单初始冻结 798.56 元，当前剩余冻结 0.00 元。"
+    },
+    {
+      "id": "Q07",
+      "method": "tfidf",
+      "status": 200,
+      "ms": 371,
+      "usage": {
+        "input": 235,
+        "hit": 0,
+        "output": 11,
+        "model": "deepseek-flash"
+      },
+      "identical": null,
+      "raw": [
+        "status",
+        "frozen"
+      ],
+      "plan": [
+        "status",
+        "frozen"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [],
+      "answer": "订单部分成交。委托 99 股，已成交 17 股，待成交 82 股，已撤销 0 股。\n本单初始冻结 872.19 元，当前剩余冻结 722.42 元。"
+    },
+    {
+      "id": "Q07",
+      "method": "hybrid",
+      "status": 200,
+      "ms": 365,
+      "usage": {
+        "input": 235,
+        "hit": 0,
+        "output": 11,
+        "model": "deepseek-flash"
+      },
+      "identical": true,
+      "raw": [
+        "status",
+        "frozen"
+      ],
+      "plan": [
+        "status",
+        "frozen"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [],
+      "answer": "订单部分成交。委托 99 股，已成交 17 股，待成交 82 股，已撤销 0 股。\n本单初始冻结 872.19 元，当前剩余冻结 722.42 元。"
+    },
+    {
+      "id": "Q08",
+      "method": "hybrid",
+      "status": 200,
+      "ms": 533,
+      "usage": {
+        "input": 277,
+        "hit": 128,
+        "output": 14,
+        "model": "deepseek-flash"
+      },
+      "identical": null,
+      "raw": [
+        "refund",
+        "fills",
+        "fees"
+      ],
+      "plan": [
+        "refund",
+        "fills",
+        "fees"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "F2",
+        "C4"
+      ],
+      "answer": "撤单只释放未成交部分的冻结款。82 股 × 限价 8.94 元 = 733.08 元。\n实际成交 24 股 × 8.89 元（支出 213.36 元），支出 213.36 元。成交时已释放价差 1.20 元。\n本模拟不计手续费、汇率和交收，费用为 0.00 元。"
+    },
+    {
+      "id": "Q08",
+      "method": "tfidf",
+      "status": 200,
+      "ms": 394,
+      "usage": {
+        "input": 282,
+        "hit": 128,
+        "output": 14,
+        "model": "deepseek-flash"
+      },
+      "identical": false,
+      "raw": [
+        "refund",
+        "fills",
+        "fees"
+      ],
+      "plan": [
+        "refund",
+        "fills",
+        "fees"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "F2",
+        "C2"
+      ],
+      "answer": "撤单只释放未成交部分的冻结款。82 股 × 限价 8.94 元 = 733.08 元。\n实际成交 24 股 × 8.89 元（支出 213.36 元），支出 213.36 元。成交时已释放价差 1.20 元。\n本模拟不计手续费、汇率和交收，费用为 0.00 元。"
+    },
+    {
+      "id": "Q09",
+      "method": "tfidf",
+      "status": 200,
+      "ms": 712,
+      "usage": {
+        "input": 237,
+        "hit": 0,
+        "output": 8,
+        "model": "deepseek-flash"
+      },
+      "identical": null,
+      "raw": [
+        "status"
+      ],
+      "plan": [
+        "status"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [],
+      "answer": "订单已委托。委托 113 股，已成交 0 股，待成交 113 股，已撤销 0 股。"
+    },
+    {
+      "id": "Q09",
+      "method": "hybrid",
+      "status": 200,
+      "ms": 436,
+      "usage": {
+        "input": 237,
+        "hit": 0,
+        "output": 8,
+        "model": "deepseek-flash"
+      },
+      "identical": true,
+      "raw": [
+        "status"
+      ],
+      "plan": [
+        "status"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [],
+      "answer": "订单已委托。委托 113 股，已成交 0 股，待成交 113 股，已撤销 0 股。"
+    },
+    {
+      "id": "Q10",
+      "method": "hybrid",
+      "status": 200,
+      "ms": 313,
+      "usage": {
+        "input": 266,
+        "hit": 128,
+        "output": 10,
+        "model": "deepseek-flash"
+      },
+      "identical": null,
+      "raw": [
+        "fills",
+        "price"
+      ],
+      "plan": [
+        "fills",
+        "price"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "F2"
+      ],
+      "answer": "实际成交 120 股 × 9.20 元（支出 1104.00 元），支出 1104.00 元。成交时已释放价差 0.00 元。\n限价 9.20 元是买入的价格上限。实际成交按成交明细计算，低于限价的差额当场解冻。"
+    },
+    {
+      "id": "Q10",
+      "method": "tfidf",
+      "status": 200,
+      "ms": 396,
+      "usage": {
+        "input": 266,
+        "hit": 128,
+        "output": 10,
+        "model": "deepseek-flash"
+      },
+      "identical": true,
+      "raw": [
+        "fills",
+        "price"
+      ],
+      "plan": [
+        "fills",
+        "price"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "F2"
+      ],
+      "answer": "实际成交 120 股 × 9.20 元（支出 1104.00 元），支出 1104.00 元。成交时已释放价差 0.00 元。\n限价 9.20 元是买入的价格上限。实际成交按成交明细计算，低于限价的差额当场解冻。"
+    },
+    {
+      "id": "Q11",
+      "method": "tfidf",
+      "status": 200,
+      "ms": 416,
+      "usage": {
+        "input": 267,
+        "hit": 128,
+        "output": 11,
+        "model": "deepseek-flash"
+      },
+      "identical": null,
+      "raw": [
+        "fees",
+        "fills"
+      ],
+      "plan": [
+        "fees",
+        "fills"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "F2"
+      ],
+      "answer": "本模拟不计手续费、汇率和交收，费用为 0.00 元。\n实际成交 17 股 × 9.16 元（支出 155.72 元），支出 155.72 元。成交时已释放价差 2.89 元。"
+    },
+    {
+      "id": "Q11",
+      "method": "hybrid",
+      "status": 200,
+      "ms": 417,
+      "usage": {
+        "input": 277,
+        "hit": 128,
+        "output": 11,
+        "model": "deepseek-flash"
+      },
+      "identical": false,
+      "raw": [
+        "fees",
+        "fills"
+      ],
+      "plan": [
+        "fees",
+        "fills"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "C4",
+        "F2"
+      ],
+      "answer": "本模拟不计手续费、汇率和交收，费用为 0.00 元。\n实际成交 17 股 × 9.16 元（支出 155.72 元），支出 155.72 元。成交时已释放价差 2.89 元。"
+    },
+    {
+      "id": "Q12",
+      "method": "hybrid",
+      "status": 200,
+      "ms": 350,
+      "usage": {
+        "input": 255,
+        "hit": 0,
+        "output": 12,
+        "model": "deepseek-flash"
+      },
+      "identical": null,
+      "raw": [
+        "frozen",
+        "refund"
+      ],
+      "plan": [
+        "frozen",
+        "refund"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "C2"
+      ],
+      "answer": "本单初始冻结 1267.64 元，当前剩余冻结 0.00 元。\n撤单只释放未成交部分的冻结款。134 股 × 限价 9.46 元 = 1267.64 元。"
+    },
+    {
+      "id": "Q12",
+      "method": "tfidf",
+      "status": 200,
+      "ms": 362,
+      "usage": {
+        "input": 255,
+        "hit": 0,
+        "output": 12,
+        "model": "deepseek-flash"
+      },
+      "identical": true,
+      "raw": [
+        "frozen",
+        "refund"
+      ],
+      "plan": [
+        "frozen",
+        "refund"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "C2"
+      ],
+      "answer": "本单初始冻结 1267.64 元，当前剩余冻结 0.00 元。\n撤单只释放未成交部分的冻结款。134 股 × 限价 9.46 元 = 1267.64 元。"
+    },
+    {
+      "id": "Q13",
+      "method": "tfidf",
+      "status": 200,
+      "ms": 303,
+      "usage": {
+        "input": 236,
+        "hit": 0,
+        "output": 9,
+        "model": "deepseek-flash"
+      },
+      "identical": null,
+      "raw": [
+        "refund"
+      ],
+      "plan": [
+        "refund"
+      ],
+      "rawPass": false,
+      "pass": false,
+      "reason": "missing",
+      "cash": true,
+      "tools": true,
+      "answerOk": false,
+      "retrieved": [],
+      "answer": "撤单只释放未成交部分的冻结款。110 股 × 限价 9.59 元 = 1054.90 元。"
+    },
+    {
+      "id": "Q13",
+      "method": "hybrid",
+      "status": 200,
+      "ms": 370,
+      "usage": {
+        "input": 251,
+        "hit": 0,
+        "output": 12,
+        "model": "deepseek-flash"
+      },
+      "identical": false,
+      "raw": [
+        "refund",
+        "frozen"
+      ],
+      "plan": [
+        "refund",
+        "frozen"
+      ],
+      "rawPass": false,
+      "pass": false,
+      "reason": "missing",
+      "cash": true,
+      "tools": true,
+      "answerOk": false,
+      "retrieved": [
+        "C2"
+      ],
+      "answer": "撤单只释放未成交部分的冻结款。110 股 × 限价 9.59 元 = 1054.90 元。\n本单初始冻结 1352.19 元，当前剩余冻结 0.00 元。"
+    },
+    {
+      "id": "Q14",
+      "method": "hybrid",
+      "status": 200,
+      "ms": 318,
+      "usage": {
+        "input": 254,
+        "hit": 0,
+        "output": 11,
+        "model": "deepseek-flash"
+      },
+      "identical": null,
+      "raw": [
+        "price",
+        "fees"
+      ],
+      "plan": [
+        "price",
+        "fees"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "C4",
+        "F1"
+      ],
+      "answer": "限价 9.72 元是买入的价格上限。实际成交按成交明细计算，低于限价的差额当场解冻。\n本模拟不计手续费、汇率和交收，费用为 0.00 元。"
+    },
+    {
+      "id": "Q14",
+      "method": "tfidf",
+      "status": 200,
+      "ms": 337,
+      "usage": {
+        "input": 244,
+        "hit": 0,
+        "output": 11,
+        "model": "deepseek-flash"
+      },
+      "identical": false,
+      "raw": [
+        "price",
+        "fees"
+      ],
+      "plan": [
+        "price",
+        "fees"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "F1"
+      ],
+      "answer": "限价 9.72 元是买入的价格上限。实际成交按成交明细计算，低于限价的差额当场解冻。\n本模拟不计手续费、汇率和交收，费用为 0.00 元。"
+    },
+    {
+      "id": "Q15",
+      "method": "tfidf",
+      "status": 200,
+      "ms": 376,
+      "usage": {
+        "input": 258,
+        "hit": 0,
+        "output": 8,
+        "model": "deepseek-flash"
+      },
+      "identical": null,
+      "raw": [
+        "balance"
+      ],
+      "plan": [
+        "balance"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "K1"
+      ],
+      "answer": "账户可用 8476.14 元 ＋ 冻结 1359.30 元 ＋ 累计支出 164.56 元 ＝ 初始资金 10000.00 元。逐笔流水核对一致。"
+    },
+    {
+      "id": "Q15",
+      "method": "hybrid",
+      "status": 200,
+      "ms": 271,
+      "usage": {
+        "input": 258,
+        "hit": 124,
+        "output": 8,
+        "model": "deepseek-flash"
+      },
+      "identical": true,
+      "raw": [
+        "balance"
+      ],
+      "plan": [
+        "balance"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "K1"
+      ],
+      "answer": "账户可用 8476.14 元 ＋ 冻结 1359.30 元 ＋ 累计支出 164.56 元 ＝ 初始资金 10000.00 元。逐笔流水核对一致。"
+    },
+    {
+      "id": "Q16",
+      "method": "hybrid",
+      "status": 200,
+      "ms": 437,
+      "usage": {
+        "input": 234,
+        "hit": 0,
+        "output": 9,
+        "model": "deepseek-flash"
+      },
+      "identical": null,
+      "raw": [
+        "frozen"
+      ],
+      "plan": [
+        "frozen"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [],
+      "answer": "本单初始冻结 1616.76 元，当前剩余冻结 1616.76 元。"
+    },
+    {
+      "id": "Q16",
+      "method": "tfidf",
+      "status": 200,
+      "ms": 334,
+      "usage": {
+        "input": 234,
+        "hit": 0,
+        "output": 9,
+        "model": "deepseek-flash"
+      },
+      "identical": true,
+      "raw": [
+        "frozen"
+      ],
+      "plan": [
+        "frozen"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [],
+      "answer": "本单初始冻结 1616.76 元，当前剩余冻结 1616.76 元。"
+    },
+    {
+      "id": "Q17",
+      "method": "tfidf",
+      "status": 200,
+      "ms": 415,
+      "usage": {
+        "input": 240,
+        "hit": 0,
+        "output": 13,
+        "model": "deepseek-flash"
+      },
+      "identical": null,
+      "raw": [
+        "status",
+        "fills",
+        "refund"
+      ],
+      "plan": [
+        "status",
+        "fills",
+        "refund"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [],
+      "answer": "订单部分成交后撤单。委托 169 股，已成交 24 股，待成交 0 股，已撤销 145 股。\n实际成交 24 股 × 10.06 元（支出 241.44 元），支出 241.44 元。成交时已释放价差 1.20 元。\n撤单只释放未成交部分的冻结款。145 股 × 限价 10.11 元 = 1465.95 元。"
+    },
+    {
+      "id": "Q17",
+      "method": "hybrid",
+      "status": 200,
+      "ms": 318,
+      "usage": {
+        "input": 252,
+        "hit": 0,
+        "output": 13,
+        "model": "deepseek-flash"
+      },
+      "identical": false,
+      "raw": [
+        "status",
+        "fills",
+        "refund"
+      ],
+      "plan": [
+        "status",
+        "fills",
+        "refund"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "C1"
+      ],
+      "answer": "订单部分成交后撤单。委托 169 股，已成交 24 股，待成交 0 股，已撤销 145 股。\n实际成交 24 股 × 10.06 元（支出 241.44 元），支出 241.44 元。成交时已释放价差 1.20 元。\n撤单只释放未成交部分的冻结款。145 股 × 限价 10.11 元 = 1465.95 元。"
+    },
+    {
+      "id": "Q18",
+      "method": "hybrid",
+      "status": 200,
+      "ms": 300,
+      "usage": {
+        "input": 237,
+        "hit": 0,
+        "output": 11,
+        "model": "deepseek-flash"
+      },
+      "identical": null,
+      "raw": [
+        "status",
+        "frozen"
+      ],
+      "plan": [
+        "status",
+        "frozen"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [],
+      "answer": "订单全部成交。委托 176 股，已成交 176 股，待成交 0 股，已撤销 0 股。\n本单初始冻结 1802.24 元，当前剩余冻结 0.00 元。"
+    },
+    {
+      "id": "Q18",
+      "method": "tfidf",
+      "status": 200,
+      "ms": 416,
+      "usage": {
+        "input": 237,
+        "hit": 0,
+        "output": 11,
+        "model": "deepseek-flash"
+      },
+      "identical": true,
+      "raw": [
+        "status",
+        "frozen"
+      ],
+      "plan": [
+        "status",
+        "frozen"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [],
+      "answer": "订单全部成交。委托 176 股，已成交 176 股，待成交 0 股，已撤销 0 股。\n本单初始冻结 1802.24 元，当前剩余冻结 0.00 元。"
+    },
+    {
+      "id": "Q19",
+      "method": "tfidf",
+      "status": 200,
+      "ms": 568,
+      "usage": {
+        "input": 252,
+        "hit": 0,
+        "output": 8,
+        "model": "deepseek-flash"
+      },
+      "identical": null,
+      "raw": [
+        "balance"
+      ],
+      "plan": [
+        "balance"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "K1"
+      ],
+      "answer": "账户可用 9687.82 元 ＋ 冻结 0.00 元 ＋ 累计支出 312.18 元 ＝ 初始资金 10000.00 元。逐笔流水核对一致。"
+    },
+    {
+      "id": "Q19",
+      "method": "hybrid",
+      "status": 200,
+      "ms": 412,
+      "usage": {
+        "input": 252,
+        "hit": 0,
+        "output": 8,
+        "model": "deepseek-flash"
+      },
+      "identical": true,
+      "raw": [
+        "balance"
+      ],
+      "plan": [
+        "balance"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "K1"
+      ],
+      "answer": "账户可用 9687.82 元 ＋ 冻结 0.00 元 ＋ 累计支出 312.18 元 ＝ 初始资金 10000.00 元。逐笔流水核对一致。"
+    },
+    {
+      "id": "Q20",
+      "method": "hybrid",
+      "status": 200,
+      "ms": 364,
+      "usage": {
+        "input": 269,
+        "hit": 128,
+        "output": 12,
+        "model": "deepseek-flash"
+      },
+      "identical": null,
+      "raw": [
+        "price",
+        "fills",
+        "balance"
+      ],
+      "plan": [
+        "price",
+        "fills",
+        "balance"
+      ],
+      "rawPass": false,
+      "pass": false,
+      "reason": "extra",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "F2"
+      ],
+      "answer": "限价 10.50 元是买入的价格上限。实际成交按成交明细计算，低于限价的差额当场解冻。\n实际成交 24 股 × 10.45 元（支出 250.80 元），支出 250.80 元。成交时已释放价差 1.20 元。\n账户可用 9749.20 元 ＋ 冻结 0.00 元 ＋ 累计支出 250.80 元 ＝ 初始资金 10000.00 元。逐笔流水核对一致。"
+    },
+    {
+      "id": "Q20",
+      "method": "tfidf",
+      "status": 200,
+      "ms": 358,
+      "usage": {
+        "input": 269,
+        "hit": 128,
+        "output": 12,
+        "model": "deepseek-flash"
+      },
+      "identical": true,
+      "raw": [
+        "price",
+        "fills",
+        "balance"
+      ],
+      "plan": [
+        "price",
+        "fills",
+        "balance"
+      ],
+      "rawPass": false,
+      "pass": false,
+      "reason": "extra",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "F2"
+      ],
+      "answer": "限价 10.50 元是买入的价格上限。实际成交按成交明细计算，低于限价的差额当场解冻。\n实际成交 24 股 × 10.45 元（支出 250.80 元），支出 250.80 元。成交时已释放价差 1.20 元。\n账户可用 9749.20 元 ＋ 冻结 0.00 元 ＋ 累计支出 250.80 元 ＝ 初始资金 10000.00 元。逐笔流水核对一致。"
+    },
+    {
+      "id": "Q21",
+      "method": "tfidf",
+      "status": 200,
+      "ms": 347,
+      "usage": {
+        "input": 236,
+        "hit": 0,
+        "output": 8,
+        "model": "deepseek-flash"
+      },
+      "identical": null,
+      "raw": [
+        "status"
+      ],
+      "plan": [
+        "status"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [],
+      "answer": "订单部分成交。委托 197 股，已成交 17 股，待成交 180 股，已撤销 0 股。"
+    },
+    {
+      "id": "Q21",
+      "method": "hybrid",
+      "status": 200,
+      "ms": 346,
+      "usage": {
+        "input": 236,
+        "hit": 0,
+        "output": 8,
+        "model": "deepseek-flash"
+      },
+      "identical": true,
+      "raw": [
+        "status"
+      ],
+      "plan": [
+        "status"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [],
+      "answer": "订单部分成交。委托 197 股，已成交 17 股，待成交 180 股，已撤销 0 股。"
+    },
+    {
+      "id": "Q22",
+      "method": "hybrid",
+      "status": 200,
+      "ms": 369,
+      "usage": {
+        "input": 248,
+        "hit": 0,
+        "output": 9,
+        "model": "deepseek-flash"
+      },
+      "identical": null,
+      "raw": [
+        "fees"
+      ],
+      "plan": [
+        "fees"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "C4"
+      ],
+      "answer": "本模拟不计手续费、汇率和交收，费用为 0.00 元。"
+    },
+    {
+      "id": "Q22",
+      "method": "tfidf",
+      "status": 200,
+      "ms": 273,
+      "usage": {
+        "input": 248,
+        "hit": 0,
+        "output": 9,
+        "model": "deepseek-flash"
+      },
+      "identical": true,
+      "raw": [
+        "fees"
+      ],
+      "plan": [
+        "fees"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "C4"
+      ],
+      "answer": "本模拟不计手续费、汇率和交收，费用为 0.00 元。"
+    },
+    {
+      "id": "Q23",
+      "method": "tfidf",
+      "status": 200,
+      "ms": 302,
+      "usage": {
+        "input": 263,
+        "hit": 128,
+        "output": 8,
+        "model": "deepseek-flash"
+      },
+      "identical": null,
+      "raw": [
+        "balance"
+      ],
+      "plan": [
+        "balance"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "K1"
+      ],
+      "answer": "账户可用 10000.00 元 ＋ 冻结 0.00 元 ＋ 累计支出 0.00 元 ＝ 初始资金 10000.00 元。逐笔流水核对一致。"
+    },
+    {
+      "id": "Q23",
+      "method": "hybrid",
+      "status": 200,
+      "ms": 332,
+      "usage": {
+        "input": 278,
+        "hit": 128,
+        "output": 11,
+        "model": "deepseek-flash"
+      },
+      "identical": false,
+      "raw": [
+        "balance",
+        "frozen"
+      ],
+      "plan": [
+        "balance",
+        "frozen"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "K1",
+        "C2"
+      ],
+      "answer": "账户可用 10000.00 元 ＋ 冻结 0.00 元 ＋ 累计支出 0.00 元 ＝ 初始资金 10000.00 元。逐笔流水核对一致。\n本单初始冻结 2297.79 元，当前剩余冻结 0.00 元。"
+    },
+    {
+      "id": "Q24",
+      "method": "hybrid",
+      "status": 200,
+      "ms": 397,
+      "usage": {
+        "input": 277,
+        "hit": 128,
+        "output": 11,
+        "model": "deepseek-flash"
+      },
+      "identical": null,
+      "raw": [
+        "refund",
+        "fills"
+      ],
+      "plan": [
+        "refund",
+        "fills"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "F2",
+        "C2"
+      ],
+      "answer": "撤单只释放未成交部分的冻结款。194 股 × 限价 11.02 元 = 2137.88 元。\n实际成交 24 股 × 10.97 元（支出 263.28 元），支出 263.28 元。成交时已释放价差 1.20 元。"
+    },
+    {
+      "id": "Q24",
+      "method": "tfidf",
+      "status": 200,
+      "ms": 403,
+      "usage": {
+        "input": 262,
+        "hit": 128,
+        "output": 11,
+        "model": "deepseek-flash"
+      },
+      "identical": false,
+      "raw": [
+        "refund",
+        "fills"
+      ],
+      "plan": [
+        "refund",
+        "fills"
+      ],
+      "rawPass": true,
+      "pass": true,
+      "reason": "",
+      "cash": true,
+      "tools": true,
+      "answerOk": true,
+      "retrieved": [
+        "F2"
+      ],
+      "answer": "撤单只释放未成交部分的冻结款。194 股 × 限价 11.02 元 = 2137.88 元。\n实际成交 24 股 × 10.97 元（支出 263.28 元），支出 263.28 元。成交时已释放价差 1.20 元。"
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
 export function localDB(){
  const raw=new DatabaseSync(':memory:');
- raw.exec(readFileSync('drizzle/0000_sandbox.sql','utf8'));
+ raw.exec(readFileSync(new URL('./drizzle/0000_sandbox.sql',import.meta.url),'utf8'));
  const prepare=s=>{
    const q=raw.prepare(s);
    function bind(...args){

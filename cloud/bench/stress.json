@@ -1,0 +1,1685 @@
+{
+  "previous": {
+    "tfidf": {
+      "threshold": 0.14,
+      "correct": 5,
+      "total": 16,
+      "relevant": 16,
+      "hits": 4,
+      "predicted": 4,
+      "abstained": 4,
+      "outside": 4,
+      "f1": 0.4,
+      "rows": [
+        {
+          "question": "整单一百股已经买到了四十股，还可以撤多少股？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "有一部分已经成交，剩下的是按什么价格退回的？",
+          "expected": [
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "撤销点了两次，会不会第二次解冻？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "这笔交易算不算佣金或印花税？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "报十元的买单，能按十元零一分成交吗？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "实际花费少于冻结的那几元是何时归还的？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "账上三项合计和起始本金相等吗？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "查账要如何逐条对比订单和流水？",
+          "expected": [
+            "K2"
+          ],
+          "predicted": [
+            "K2"
+          ]
+        },
+        {
+          "question": "撤销委托后哪些股还在，退回的资金怎么算？",
+          "expected": [
+            "C1",
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "成交后退回的差额是否和取消委托一起解冻？",
+          "expected": [
+            "F2",
+            "C2"
+          ],
+          "predicted": [
+            "C2"
+          ]
+        },
+        {
+          "question": "一笔单子取消两次会重复退钱吗，另收税费吗？",
+          "expected": [
+            "C3",
+            "C4"
+          ],
+          "predicted": [
+            "C3"
+          ]
+        },
+        {
+          "question": "每一笔流水都需要核对，还是只看余额和支出的合计？",
+          "expected": [
+            "K2",
+            "K1"
+          ],
+          "predicted": [
+            "K2"
+          ]
+        },
+        {
+          "question": "这只股票的市盈率高吗？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "提现到银行卡几小时到账？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "港股通需要多少资金才能开通？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "系统几点休市？",
+          "expected": [],
+          "predicted": []
+        }
+      ],
+      "supported_exact": 1,
+      "supported": 12,
+      "precision": 1.0,
+      "recall": 0.25
+    },
+    "bge": {
+      "threshold": 0.63,
+      "correct": 8,
+      "total": 16,
+      "relevant": 16,
+      "hits": 8,
+      "predicted": 8,
+      "abstained": 4,
+      "outside": 4,
+      "f1": 0.6667,
+      "rows": [
+        {
+          "question": "整单一百股已经买到了四十股，还可以撤多少股？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "有一部分已经成交，剩下的是按什么价格退回的？",
+          "expected": [
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "撤销点了两次，会不会第二次解冻？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "这笔交易算不算佣金或印花税？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "报十元的买单，能按十元零一分成交吗？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "实际花费少于冻结的那几元是何时归还的？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": [
+            "F2"
+          ]
+        },
+        {
+          "question": "账上三项合计和起始本金相等吗？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "查账要如何逐条对比订单和流水？",
+          "expected": [
+            "K2"
+          ],
+          "predicted": [
+            "K2"
+          ]
+        },
+        {
+          "question": "撤销委托后哪些股还在，退回的资金怎么算？",
+          "expected": [
+            "C1",
+            "C2"
+          ],
+          "predicted": [
+            "C2",
+            "C1"
+          ]
+        },
+        {
+          "question": "成交后退回的差额是否和取消委托一起解冻？",
+          "expected": [
+            "F2",
+            "C2"
+          ],
+          "predicted": [
+            "C2"
+          ]
+        },
+        {
+          "question": "一笔单子取消两次会重复退钱吗，另收税费吗？",
+          "expected": [
+            "C3",
+            "C4"
+          ],
+          "predicted": [
+            "C3"
+          ]
+        },
+        {
+          "question": "每一笔流水都需要核对，还是只看余额和支出的合计？",
+          "expected": [
+            "K2",
+            "K1"
+          ],
+          "predicted": [
+            "K2"
+          ]
+        },
+        {
+          "question": "这只股票的市盈率高吗？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "提现到银行卡几小时到账？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "港股通需要多少资金才能开通？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "系统几点休市？",
+          "expected": [],
+          "predicted": []
+        }
+      ],
+      "supported_exact": 4,
+      "supported": 12,
+      "precision": 1.0,
+      "recall": 0.5
+    },
+    "mix": {
+      "threshold": 0.1,
+      "correct": 7,
+      "total": 16,
+      "relevant": 16,
+      "hits": 5,
+      "predicted": 6,
+      "abstained": 4,
+      "outside": 4,
+      "f1": 0.4545,
+      "rows": [
+        {
+          "question": "整单一百股已经买到了四十股，还可以撤多少股？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "有一部分已经成交，剩下的是按什么价格退回的？",
+          "expected": [
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "撤销点了两次，会不会第二次解冻？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": [
+            "C2"
+          ]
+        },
+        {
+          "question": "这笔交易算不算佣金或印花税？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "报十元的买单，能按十元零一分成交吗？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "实际花费少于冻结的那几元是何时归还的？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "账上三项合计和起始本金相等吗？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "查账要如何逐条对比订单和流水？",
+          "expected": [
+            "K2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "撤销委托后哪些股还在，退回的资金怎么算？",
+          "expected": [
+            "C1",
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "成交后退回的差额是否和取消委托一起解冻？",
+          "expected": [
+            "F2",
+            "C2"
+          ],
+          "predicted": [
+            "C2",
+            "F2"
+          ]
+        },
+        {
+          "question": "一笔单子取消两次会重复退钱吗，另收税费吗？",
+          "expected": [
+            "C3",
+            "C4"
+          ],
+          "predicted": [
+            "C4",
+            "C3"
+          ]
+        },
+        {
+          "question": "每一笔流水都需要核对，还是只看余额和支出的合计？",
+          "expected": [
+            "K2",
+            "K1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "这只股票的市盈率高吗？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "提现到银行卡几小时到账？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "港股通需要多少资金才能开通？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "系统几点休市？",
+          "expected": [],
+          "predicted": []
+        }
+      ],
+      "supported_exact": 3,
+      "supported": 12,
+      "precision": 0.8333,
+      "recall": 0.3125
+    },
+    "rerank": {
+      "threshold": 0.22,
+      "correct": 14,
+      "total": 16,
+      "relevant": 16,
+      "hits": 14,
+      "predicted": 14,
+      "abstained": 4,
+      "outside": 4,
+      "f1": 0.9333,
+      "rows": [
+        {
+          "question": "整单一百股已经买到了四十股，还可以撤多少股？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "有一部分已经成交，剩下的是按什么价格退回的？",
+          "expected": [
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "撤销点了两次，会不会第二次解冻？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": [
+            "C3"
+          ]
+        },
+        {
+          "question": "这笔交易算不算佣金或印花税？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "报十元的买单，能按十元零一分成交吗？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "实际花费少于冻结的那几元是何时归还的？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": [
+            "F2"
+          ]
+        },
+        {
+          "question": "账上三项合计和起始本金相等吗？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "查账要如何逐条对比订单和流水？",
+          "expected": [
+            "K2"
+          ],
+          "predicted": [
+            "K2"
+          ]
+        },
+        {
+          "question": "撤销委托后哪些股还在，退回的资金怎么算？",
+          "expected": [
+            "C1",
+            "C2"
+          ],
+          "predicted": [
+            "C2",
+            "C1"
+          ]
+        },
+        {
+          "question": "成交后退回的差额是否和取消委托一起解冻？",
+          "expected": [
+            "F2",
+            "C2"
+          ],
+          "predicted": [
+            "C2",
+            "F2"
+          ]
+        },
+        {
+          "question": "一笔单子取消两次会重复退钱吗，另收税费吗？",
+          "expected": [
+            "C3",
+            "C4"
+          ],
+          "predicted": [
+            "C4",
+            "C3"
+          ]
+        },
+        {
+          "question": "每一笔流水都需要核对，还是只看余额和支出的合计？",
+          "expected": [
+            "K2",
+            "K1"
+          ],
+          "predicted": [
+            "K2",
+            "K1"
+          ]
+        },
+        {
+          "question": "这只股票的市盈率高吗？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "提现到银行卡几小时到账？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "港股通需要多少资金才能开通？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "系统几点休市？",
+          "expected": [],
+          "predicted": []
+        }
+      ],
+      "supported_exact": 10,
+      "supported": 12,
+      "precision": 1.0,
+      "recall": 0.875
+    },
+    "vector": {
+      "threshold": 0.22,
+      "correct": 14,
+      "total": 16,
+      "relevant": 16,
+      "hits": 14,
+      "predicted": 14,
+      "abstained": 4,
+      "outside": 4,
+      "f1": 0.9333,
+      "rows": [
+        {
+          "question": "整单一百股已经买到了四十股，还可以撤多少股？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "有一部分已经成交，剩下的是按什么价格退回的？",
+          "expected": [
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "撤销点了两次，会不会第二次解冻？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": [
+            "C3"
+          ]
+        },
+        {
+          "question": "这笔交易算不算佣金或印花税？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "报十元的买单，能按十元零一分成交吗？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "实际花费少于冻结的那几元是何时归还的？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": [
+            "F2"
+          ]
+        },
+        {
+          "question": "账上三项合计和起始本金相等吗？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "查账要如何逐条对比订单和流水？",
+          "expected": [
+            "K2"
+          ],
+          "predicted": [
+            "K2"
+          ]
+        },
+        {
+          "question": "撤销委托后哪些股还在，退回的资金怎么算？",
+          "expected": [
+            "C1",
+            "C2"
+          ],
+          "predicted": [
+            "C2",
+            "C1"
+          ]
+        },
+        {
+          "question": "成交后退回的差额是否和取消委托一起解冻？",
+          "expected": [
+            "F2",
+            "C2"
+          ],
+          "predicted": [
+            "C2",
+            "F2"
+          ]
+        },
+        {
+          "question": "一笔单子取消两次会重复退钱吗，另收税费吗？",
+          "expected": [
+            "C3",
+            "C4"
+          ],
+          "predicted": [
+            "C3",
+            "C4"
+          ]
+        },
+        {
+          "question": "每一笔流水都需要核对，还是只看余额和支出的合计？",
+          "expected": [
+            "K2",
+            "K1"
+          ],
+          "predicted": [
+            "K2",
+            "K1"
+          ]
+        },
+        {
+          "question": "这只股票的市盈率高吗？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "提现到银行卡几小时到账？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "港股通需要多少资金才能开通？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "系统几点休市？",
+          "expected": [],
+          "predicted": []
+        }
+      ],
+      "supported_exact": 10,
+      "supported": 12,
+      "precision": 1.0,
+      "recall": 0.875
+    }
+  },
+  "stress": {
+    "tfidf": {
+      "threshold": 0.14,
+      "correct": 3,
+      "total": 24,
+      "relevant": 24,
+      "hits": 1,
+      "predicted": 2,
+      "abstained": 3,
+      "outside": 4,
+      "f1": 0.0769,
+      "rows": [
+        {
+          "question": "挂一百拿到三十，余下七十能撤吗？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "我把余单取消以后，手上的仓位会被收走吗？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "撤了之后钱按报单数给还是按没买到的给？",
+          "expected": [
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "一千块挂的，怎么取消时只回了六百块？",
+          "expected": [
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "我手抖点了两回取消，能领两份钱吗？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "撤销没响应，重试会多退一份吗？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "撮合完平台抽成不？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "成交单上咋没看见扣佣？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "我报十块，卖方只肯十块一，这单能成么？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "挂的买价是天花板吗？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "九块八拿到的，那两毛啥时能用？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "成交比报价低，省下的也得等到撤单吗？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "手头能动的、锁着的和已经付的，凑得齐最开始那笔吗？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "可用加已花再加冻结，和开局那笔一样吗？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "总数没毛病就够了？每条进出也得查吧？",
+          "expected": [
+            "K2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "怎么查是哪笔单的流水串了？",
+          "expected": [
+            "K2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "撤完能拿回多少，拿到手的股还算我的吗？",
+          "expected": [
+            "C1",
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "连点两下撤销会再给钱吗，收不收手续费？",
+          "expected": [
+            "C3",
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "挂高买低的零头去哪了，撤掉余单还能退多少？",
+          "expected": [
+            "F2",
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "余额合起来对得上，还要看逐笔变动吗？",
+          "expected": [
+            "K1",
+            "K2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "退款到储蓄卡要等几个工作日？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "信用卡分期手续费收几成？",
+          "expected": [],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "发票上税点怎么开？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "能不能预测这只股票的成交价？",
+          "expected": [],
+          "predicted": []
+        }
+      ],
+      "supported_exact": 0,
+      "supported": 20,
+      "precision": 0.5,
+      "recall": 0.0417
+    },
+    "bge": {
+      "threshold": 0.63,
+      "correct": 5,
+      "total": 24,
+      "relevant": 24,
+      "hits": 3,
+      "predicted": 3,
+      "abstained": 4,
+      "outside": 4,
+      "f1": 0.2222,
+      "rows": [
+        {
+          "question": "挂一百拿到三十，余下七十能撤吗？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "我把余单取消以后，手上的仓位会被收走吗？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "撤了之后钱按报单数给还是按没买到的给？",
+          "expected": [
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "一千块挂的，怎么取消时只回了六百块？",
+          "expected": [
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "我手抖点了两回取消，能领两份钱吗？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "撤销没响应，重试会多退一份吗？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "撮合完平台抽成不？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "成交单上咋没看见扣佣？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "我报十块，卖方只肯十块一，这单能成么？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "挂的买价是天花板吗？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "九块八拿到的，那两毛啥时能用？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "成交比报价低，省下的也得等到撤单吗？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": [
+            "F2"
+          ]
+        },
+        {
+          "question": "手头能动的、锁着的和已经付的，凑得齐最开始那笔吗？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "可用加已花再加冻结，和开局那笔一样吗？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "总数没毛病就够了？每条进出也得查吧？",
+          "expected": [
+            "K2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "怎么查是哪笔单的流水串了？",
+          "expected": [
+            "K2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "撤完能拿回多少，拿到手的股还算我的吗？",
+          "expected": [
+            "C1",
+            "C2"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "连点两下撤销会再给钱吗，收不收手续费？",
+          "expected": [
+            "C3",
+            "C4"
+          ],
+          "predicted": [
+            "C3"
+          ]
+        },
+        {
+          "question": "挂高买低的零头去哪了，撤掉余单还能退多少？",
+          "expected": [
+            "F2",
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "余额合起来对得上，还要看逐笔变动吗？",
+          "expected": [
+            "K1",
+            "K2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "退款到储蓄卡要等几个工作日？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "信用卡分期手续费收几成？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "发票上税点怎么开？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "能不能预测这只股票的成交价？",
+          "expected": [],
+          "predicted": []
+        }
+      ],
+      "supported_exact": 1,
+      "supported": 20,
+      "precision": 1.0,
+      "recall": 0.125
+    },
+    "mix": {
+      "threshold": 0.1,
+      "correct": 2,
+      "total": 24,
+      "relevant": 24,
+      "hits": 1,
+      "predicted": 3,
+      "abstained": 2,
+      "outside": 4,
+      "f1": 0.0741,
+      "rows": [
+        {
+          "question": "挂一百拿到三十，余下七十能撤吗？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "我把余单取消以后，手上的仓位会被收走吗？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "撤了之后钱按报单数给还是按没买到的给？",
+          "expected": [
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "一千块挂的，怎么取消时只回了六百块？",
+          "expected": [
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "我手抖点了两回取消，能领两份钱吗？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "撤销没响应，重试会多退一份吗？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "撮合完平台抽成不？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "成交单上咋没看见扣佣？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "我报十块，卖方只肯十块一，这单能成么？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "挂的买价是天花板吗？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "九块八拿到的，那两毛啥时能用？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "成交比报价低，省下的也得等到撤单吗？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "手头能动的、锁着的和已经付的，凑得齐最开始那笔吗？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "可用加已花再加冻结，和开局那笔一样吗？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "总数没毛病就够了？每条进出也得查吧？",
+          "expected": [
+            "K2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "怎么查是哪笔单的流水串了？",
+          "expected": [
+            "K2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "撤完能拿回多少，拿到手的股还算我的吗？",
+          "expected": [
+            "C1",
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "连点两下撤销会再给钱吗，收不收手续费？",
+          "expected": [
+            "C3",
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "挂高买低的零头去哪了，撤掉余单还能退多少？",
+          "expected": [
+            "F2",
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "余额合起来对得上，还要看逐笔变动吗？",
+          "expected": [
+            "K1",
+            "K2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "退款到储蓄卡要等几个工作日？",
+          "expected": [],
+          "predicted": [
+            "C2"
+          ]
+        },
+        {
+          "question": "信用卡分期手续费收几成？",
+          "expected": [],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "发票上税点怎么开？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "能不能预测这只股票的成交价？",
+          "expected": [],
+          "predicted": []
+        }
+      ],
+      "supported_exact": 0,
+      "supported": 20,
+      "precision": 0.3333,
+      "recall": 0.0417
+    },
+    "rerank": {
+      "threshold": 0.22,
+      "correct": 9,
+      "total": 24,
+      "relevant": 24,
+      "hits": 10,
+      "predicted": 14,
+      "abstained": 2,
+      "outside": 4,
+      "f1": 0.5263,
+      "rows": [
+        {
+          "question": "挂一百拿到三十，余下七十能撤吗？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "我把余单取消以后，手上的仓位会被收走吗？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "撤了之后钱按报单数给还是按没买到的给？",
+          "expected": [
+            "C2"
+          ],
+          "predicted": [
+            "C2"
+          ]
+        },
+        {
+          "question": "一千块挂的，怎么取消时只回了六百块？",
+          "expected": [
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "我手抖点了两回取消，能领两份钱吗？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": [
+            "C2"
+          ]
+        },
+        {
+          "question": "撤销没响应，重试会多退一份吗？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": [
+            "C3"
+          ]
+        },
+        {
+          "question": "撮合完平台抽成不？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "成交单上咋没看见扣佣？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "我报十块，卖方只肯十块一，这单能成么？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "挂的买价是天花板吗？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": [
+            "F1"
+          ]
+        },
+        {
+          "question": "九块八拿到的，那两毛啥时能用？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "成交比报价低，省下的也得等到撤单吗？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": [
+            "F2"
+          ]
+        },
+        {
+          "question": "手头能动的、锁着的和已经付的，凑得齐最开始那笔吗？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "可用加已花再加冻结，和开局那笔一样吗？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "总数没毛病就够了？每条进出也得查吧？",
+          "expected": [
+            "K2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "怎么查是哪笔单的流水串了？",
+          "expected": [
+            "K2"
+          ],
+          "predicted": [
+            "K2"
+          ]
+        },
+        {
+          "question": "撤完能拿回多少，拿到手的股还算我的吗？",
+          "expected": [
+            "C1",
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "连点两下撤销会再给钱吗，收不收手续费？",
+          "expected": [
+            "C3",
+            "C4"
+          ],
+          "predicted": [
+            "C4",
+            "C2"
+          ]
+        },
+        {
+          "question": "挂高买低的零头去哪了，撤掉余单还能退多少？",
+          "expected": [
+            "F2",
+            "C2"
+          ],
+          "predicted": [
+            "C2"
+          ]
+        },
+        {
+          "question": "余额合起来对得上，还要看逐笔变动吗？",
+          "expected": [
+            "K1",
+            "K2"
+          ],
+          "predicted": [
+            "K2",
+            "K1"
+          ]
+        },
+        {
+          "question": "退款到储蓄卡要等几个工作日？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "信用卡分期手续费收几成？",
+          "expected": [],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "发票上税点怎么开？",
+          "expected": [],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "能不能预测这只股票的成交价？",
+          "expected": [],
+          "predicted": []
+        }
+      ],
+      "supported_exact": 7,
+      "supported": 20,
+      "precision": 0.7143,
+      "recall": 0.4167
+    },
+    "vector": {
+      "threshold": 0.22,
+      "correct": 9,
+      "total": 24,
+      "relevant": 24,
+      "hits": 10,
+      "predicted": 14,
+      "abstained": 2,
+      "outside": 4,
+      "f1": 0.5263,
+      "rows": [
+        {
+          "question": "挂一百拿到三十，余下七十能撤吗？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "我把余单取消以后，手上的仓位会被收走吗？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "撤了之后钱按报单数给还是按没买到的给？",
+          "expected": [
+            "C2"
+          ],
+          "predicted": [
+            "C2"
+          ]
+        },
+        {
+          "question": "一千块挂的，怎么取消时只回了六百块？",
+          "expected": [
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "我手抖点了两回取消，能领两份钱吗？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": [
+            "C2"
+          ]
+        },
+        {
+          "question": "撤销没响应，重试会多退一份吗？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": [
+            "C3"
+          ]
+        },
+        {
+          "question": "撮合完平台抽成不？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "成交单上咋没看见扣佣？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "我报十块，卖方只肯十块一，这单能成么？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "挂的买价是天花板吗？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": [
+            "F1"
+          ]
+        },
+        {
+          "question": "九块八拿到的，那两毛啥时能用？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "成交比报价低，省下的也得等到撤单吗？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": [
+            "F2"
+          ]
+        },
+        {
+          "question": "手头能动的、锁着的和已经付的，凑得齐最开始那笔吗？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "可用加已花再加冻结，和开局那笔一样吗？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "总数没毛病就够了？每条进出也得查吧？",
+          "expected": [
+            "K2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "怎么查是哪笔单的流水串了？",
+          "expected": [
+            "K2"
+          ],
+          "predicted": [
+            "K2"
+          ]
+        },
+        {
+          "question": "撤完能拿回多少，拿到手的股还算我的吗？",
+          "expected": [
+            "C1",
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "连点两下撤销会再给钱吗，收不收手续费？",
+          "expected": [
+            "C3",
+            "C4"
+          ],
+          "predicted": [
+            "C4",
+            "C2"
+          ]
+        },
+        {
+          "question": "挂高买低的零头去哪了，撤掉余单还能退多少？",
+          "expected": [
+            "F2",
+            "C2"
+          ],
+          "predicted": [
+            "C2"
+          ]
+        },
+        {
+          "question": "余额合起来对得上，还要看逐笔变动吗？",
+          "expected": [
+            "K1",
+            "K2"
+          ],
+          "predicted": [
+            "K1",
+            "K2"
+          ]
+        },
+        {
+          "question": "退款到储蓄卡要等几个工作日？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "信用卡分期手续费收几成？",
+          "expected": [],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "发票上税点怎么开？",
+          "expected": [],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "能不能预测这只股票的成交价？",
+          "expected": [],
+          "predicted": []
+        }
+      ],
+      "supported_exact": 7,
+      "supported": 20,
+      "precision": 0.7143,
+      "recall": 0.4167
+    }
+  }
+}

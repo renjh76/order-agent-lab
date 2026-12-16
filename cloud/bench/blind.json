@@ -1,0 +1,2512 @@
+{
+  "sealed": "d3c65c80ea92fd68f3445a62ada7399d7bab3f5473f8325ab90dd794537887d0",
+  "rules": "4e4dd3895d661fa0ae5001c38bd9dd57b4564f81711ea0d6aa63f5f7445982ad",
+  "methods": {
+    "keyword": {
+      "threshold": 1,
+      "correct": 19,
+      "total": 48,
+      "relevant": 48,
+      "hits": 19,
+      "predicted": 22,
+      "abstained": 6,
+      "outside": 8,
+      "f1": 0.5429,
+      "rows": [
+        {
+          "question": "部分成交后，还没成交的那部分还能不能撤掉，已经买到的股票会不会保留？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "取消订单时，之前冻结的钱怎么算回来，不用告诉我具体多少股。",
+          "expected": [
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "反复取消同一笔委托，会不会每次都重复退钱？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "模拟交易里有没有佣金、手续费或者税这些费用？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "限价下单后，实际买到的价格会不会超过我设的上限？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "低价成交省下的钱什么时候释放，或者成交支出怎么算？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "初始资产和可用资金、冻结资金、累计支出之间是什么加总关系？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "怎么逐条核对资金流水和订单汇总，不用讲余额公式。",
+          "expected": [
+            "K2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "部分成交后，没成交的部分还能不能撤，已成交的股票留不留，取消时冻结的钱又怎么算？",
+          "expected": [
+            "C1",
+            "C2"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "反复取消同一笔委托会不会重复返钱，模拟交易里有没有佣金、手续费或税？",
+          "expected": [
+            "C3",
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "提现到账大概要多久？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "用真实银行卡转账会不会收费？",
+          "expected": [],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "部分成交之后，还能撤的股数有几多，已经成交的股票会不会保留？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "取消订单的时候，释放出来的冻结款怎么算呀，别问我股数。",
+          "expected": [
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "反复取消同一笔委托，会不会重复返钱啊？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "模拟交易里到底有没有佣金、手续费或者税呀？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "限价下单之后，实际买入价会不会超过我设的上限？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "低价成交省下的钱什么时候释放，或者成交支出怎么算啊？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "初始资产跟可用、冻结、累计支出之间是怎么加总对应的？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "一条条核对资金流水和订单汇总该怎么做，别问余额公式。",
+          "expected": [
+            "K2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "限价下单的实际买入价会不会超过上限，低价成交省下的钱何时释放或成交支出怎么算？",
+          "expected": [
+            "F1",
+            "F2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "初始资产与可用、冻结、累计支出怎么加总，逐条核验资金流水和订单汇总的方法是什么，别问余额公式。",
+          "expected": [
+            "K1",
+            "K2"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "真实股票交易所的休市时间是什么时候呀？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "税收优惠政策有哪些呀？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "部分成交后，还能撤的股数是多少，已成交的股票是否会保留呢？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "取消订单时释放的冻结款到底怎么算，能帮我弄清楚吗？",
+          "expected": [
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "反复取消同一笔委托，会不会出现重复返钱的情况呀？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "模拟交易里是否包含佣金、手续费或者税费呢？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "限价下单后，实际买入价有没有可能超过我设的上限？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "低价成交省下的钱何时释放，成交支出又该怎么算呢？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "初始资产和可用、冻结、累计支出之间的加总关系是怎样的？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "逐条核验资金流水和订单汇总该怎么做，有点担心对不上？",
+          "expected": [
+            "K2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "取消订单释放的冻结款怎么算，低价成交省下的钱何时释放或支出怎么算？",
+          "expected": [
+            "C2",
+            "F2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "逐条核验资金流水和订单汇总的方法，以及模拟交易有没有佣金手续费或税？",
+          "expected": [
+            "K2",
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "账户登录时总出问题，是不是哪里设置不对呀？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "明天涨跌真能预测准吗，我有点担心会判断错？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "部分成交后，剩余可撤数量与已成交股票各自如何保留，测试时要看哪些字段？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "取消订单时释放的冻结款按什么口径计算，测试中该核对哪个记录项？",
+          "expected": [
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "反复取消同一笔委托会不会导致同一笔资金被重复返还，如何验证？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": [
+            "F2"
+          ]
+        },
+        {
+          "question": "模拟交易中是否存在佣金、手续费或税费等扣减项，从哪里核验？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "限价买单成交后的实际买入价是否可能高于指定上限，测试如何判断？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "低于限价的成交省下的款项何时释放，成交支出又按什么口径计算？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": [
+            "F2"
+          ]
+        },
+        {
+          "question": "初始资产与可用、冻结、累计支出之间的加总关系应如何核对才完整？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "逐条核验资金流水与订单汇总时，应采用什么方法且不依赖余额公式？",
+          "expected": [
+            "K2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "部分成交后剩余可撤数量与已成交股票如何保留，反复取消同一委托会否重复返钱？",
+          "expected": [
+            "C1",
+            "C3"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "低价成交省下的钱何时释放或成交支出怎么算，初始资产与可用冻结累计支出如何加总？",
+          "expected": [
+            "F2",
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "模拟场景中派息日期按什么规则确定，测试应核对哪个日期字段？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "取消机票后的退款进度按什么状态流转，测试时应查看哪个进度字段？",
+          "expected": [],
+          "predicted": [
+            "C2"
+          ]
+        }
+      ],
+      "supported_exact": 13,
+      "supported": 40,
+      "precision": 0.8636,
+      "recall": 0.3958
+    },
+    "tfidf": {
+      "threshold": 0.14,
+      "correct": 34,
+      "total": 48,
+      "relevant": 48,
+      "hits": 33,
+      "predicted": 33,
+      "abstained": 8,
+      "outside": 8,
+      "f1": 0.8148,
+      "rows": [
+        {
+          "question": "部分成交后，还没成交的那部分还能不能撤掉，已经买到的股票会不会保留？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "取消订单时，之前冻结的钱怎么算回来，不用告诉我具体多少股。",
+          "expected": [
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "反复取消同一笔委托，会不会每次都重复退钱？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": [
+            "C3"
+          ]
+        },
+        {
+          "question": "模拟交易里有没有佣金、手续费或者税这些费用？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "限价下单后，实际买到的价格会不会超过我设的上限？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": [
+            "F1"
+          ]
+        },
+        {
+          "question": "低价成交省下的钱什么时候释放，或者成交支出怎么算？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "初始资产和可用资金、冻结资金、累计支出之间是什么加总关系？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "怎么逐条核对资金流水和订单汇总，不用讲余额公式。",
+          "expected": [
+            "K2"
+          ],
+          "predicted": [
+            "K2"
+          ]
+        },
+        {
+          "question": "部分成交后，没成交的部分还能不能撤，已成交的股票留不留，取消时冻结的钱又怎么算？",
+          "expected": [
+            "C1",
+            "C2"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "反复取消同一笔委托会不会重复返钱，模拟交易里有没有佣金、手续费或税？",
+          "expected": [
+            "C3",
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "提现到账大概要多久？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "用真实银行卡转账会不会收费？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "部分成交之后，还能撤的股数有几多，已经成交的股票会不会保留？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "取消订单的时候，释放出来的冻结款怎么算呀，别问我股数。",
+          "expected": [
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "反复取消同一笔委托，会不会重复返钱啊？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": [
+            "C3"
+          ]
+        },
+        {
+          "question": "模拟交易里到底有没有佣金、手续费或者税呀？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "限价下单之后，实际买入价会不会超过我设的上限？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": [
+            "F1"
+          ]
+        },
+        {
+          "question": "低价成交省下的钱什么时候释放，或者成交支出怎么算啊？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "初始资产跟可用、冻结、累计支出之间是怎么加总对应的？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "一条条核对资金流水和订单汇总该怎么做，别问余额公式。",
+          "expected": [
+            "K2"
+          ],
+          "predicted": [
+            "K2"
+          ]
+        },
+        {
+          "question": "限价下单的实际买入价会不会超过上限，低价成交省下的钱何时释放或成交支出怎么算？",
+          "expected": [
+            "F1",
+            "F2"
+          ],
+          "predicted": [
+            "F1",
+            "F2"
+          ]
+        },
+        {
+          "question": "初始资产与可用、冻结、累计支出怎么加总，逐条核验资金流水和订单汇总的方法是什么，别问余额公式。",
+          "expected": [
+            "K1",
+            "K2"
+          ],
+          "predicted": [
+            "K1",
+            "K2"
+          ]
+        },
+        {
+          "question": "真实股票交易所的休市时间是什么时候呀？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "税收优惠政策有哪些呀？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "部分成交后，还能撤的股数是多少，已成交的股票是否会保留呢？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "取消订单时释放的冻结款到底怎么算，能帮我弄清楚吗？",
+          "expected": [
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "反复取消同一笔委托，会不会出现重复返钱的情况呀？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "模拟交易里是否包含佣金、手续费或者税费呢？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "限价下单后，实际买入价有没有可能超过我设的上限？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": [
+            "F1"
+          ]
+        },
+        {
+          "question": "低价成交省下的钱何时释放，成交支出又该怎么算呢？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "初始资产和可用、冻结、累计支出之间的加总关系是怎样的？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "逐条核验资金流水和订单汇总该怎么做，有点担心对不上？",
+          "expected": [
+            "K2"
+          ],
+          "predicted": [
+            "K2"
+          ]
+        },
+        {
+          "question": "取消订单释放的冻结款怎么算，低价成交省下的钱何时释放或支出怎么算？",
+          "expected": [
+            "C2",
+            "F2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "逐条核验资金流水和订单汇总的方法，以及模拟交易有没有佣金手续费或税？",
+          "expected": [
+            "K2",
+            "C4"
+          ],
+          "predicted": [
+            "C4",
+            "K2"
+          ]
+        },
+        {
+          "question": "账户登录时总出问题，是不是哪里设置不对呀？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "明天涨跌真能预测准吗，我有点担心会判断错？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "部分成交后，剩余可撤数量与已成交股票各自如何保留，测试时要看哪些字段？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "取消订单时释放的冻结款按什么口径计算，测试中该核对哪个记录项？",
+          "expected": [
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "反复取消同一笔委托会不会导致同一笔资金被重复返还，如何验证？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "模拟交易中是否存在佣金、手续费或税费等扣减项，从哪里核验？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "限价买单成交后的实际买入价是否可能高于指定上限，测试如何判断？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": [
+            "F1"
+          ]
+        },
+        {
+          "question": "低于限价的成交省下的款项何时释放，成交支出又按什么口径计算？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": [
+            "F2"
+          ]
+        },
+        {
+          "question": "初始资产与可用、冻结、累计支出之间的加总关系应如何核对才完整？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "逐条核验资金流水与订单汇总时，应采用什么方法且不依赖余额公式？",
+          "expected": [
+            "K2"
+          ],
+          "predicted": [
+            "K2"
+          ]
+        },
+        {
+          "question": "部分成交后剩余可撤数量与已成交股票如何保留，反复取消同一委托会否重复返钱？",
+          "expected": [
+            "C1",
+            "C3"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "低价成交省下的钱何时释放或成交支出怎么算，初始资产与可用冻结累计支出如何加总？",
+          "expected": [
+            "F2",
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "模拟场景中派息日期按什么规则确定，测试应核对哪个日期字段？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "取消机票后的退款进度按什么状态流转，测试时应查看哪个进度字段？",
+          "expected": [],
+          "predicted": []
+        }
+      ],
+      "supported_exact": 26,
+      "supported": 40,
+      "precision": 1.0,
+      "recall": 0.6875
+    },
+    "bge": {
+      "threshold": 0.63,
+      "correct": 39,
+      "total": 48,
+      "relevant": 48,
+      "hits": 45,
+      "predicted": 52,
+      "abstained": 8,
+      "outside": 8,
+      "f1": 0.9,
+      "rows": [
+        {
+          "question": "部分成交后，还没成交的那部分还能不能撤掉，已经买到的股票会不会保留？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "取消订单时，之前冻结的钱怎么算回来，不用告诉我具体多少股。",
+          "expected": [
+            "C2"
+          ],
+          "predicted": [
+            "C2",
+            "F2"
+          ]
+        },
+        {
+          "question": "反复取消同一笔委托，会不会每次都重复退钱？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": [
+            "C3"
+          ]
+        },
+        {
+          "question": "模拟交易里有没有佣金、手续费或者税这些费用？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "限价下单后，实际买到的价格会不会超过我设的上限？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": [
+            "F1"
+          ]
+        },
+        {
+          "question": "低价成交省下的钱什么时候释放，或者成交支出怎么算？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": [
+            "F2"
+          ]
+        },
+        {
+          "question": "初始资产和可用资金、冻结资金、累计支出之间是什么加总关系？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "怎么逐条核对资金流水和订单汇总，不用讲余额公式。",
+          "expected": [
+            "K2"
+          ],
+          "predicted": [
+            "K2",
+            "K1"
+          ]
+        },
+        {
+          "question": "部分成交后，没成交的部分还能不能撤，已成交的股票留不留，取消时冻结的钱又怎么算？",
+          "expected": [
+            "C1",
+            "C2"
+          ],
+          "predicted": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "question": "反复取消同一笔委托会不会重复返钱，模拟交易里有没有佣金、手续费或税？",
+          "expected": [
+            "C3",
+            "C4"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "提现到账大概要多久？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "用真实银行卡转账会不会收费？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "部分成交之后，还能撤的股数有几多，已经成交的股票会不会保留？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "取消订单的时候，释放出来的冻结款怎么算呀，别问我股数。",
+          "expected": [
+            "C2"
+          ],
+          "predicted": [
+            "C2",
+            "F2"
+          ]
+        },
+        {
+          "question": "反复取消同一笔委托，会不会重复返钱啊？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": [
+            "C3"
+          ]
+        },
+        {
+          "question": "模拟交易里到底有没有佣金、手续费或者税呀？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "限价下单之后，实际买入价会不会超过我设的上限？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": [
+            "F1"
+          ]
+        },
+        {
+          "question": "低价成交省下的钱什么时候释放，或者成交支出怎么算啊？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": [
+            "F2"
+          ]
+        },
+        {
+          "question": "初始资产跟可用、冻结、累计支出之间是怎么加总对应的？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "一条条核对资金流水和订单汇总该怎么做，别问余额公式。",
+          "expected": [
+            "K2"
+          ],
+          "predicted": [
+            "K2",
+            "K1"
+          ]
+        },
+        {
+          "question": "限价下单的实际买入价会不会超过上限，低价成交省下的钱何时释放或成交支出怎么算？",
+          "expected": [
+            "F1",
+            "F2"
+          ],
+          "predicted": [
+            "F2",
+            "F1"
+          ]
+        },
+        {
+          "question": "初始资产与可用、冻结、累计支出怎么加总，逐条核验资金流水和订单汇总的方法是什么，别问余额公式。",
+          "expected": [
+            "K1",
+            "K2"
+          ],
+          "predicted": [
+            "K1",
+            "K2"
+          ]
+        },
+        {
+          "question": "真实股票交易所的休市时间是什么时候呀？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "税收优惠政策有哪些呀？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "部分成交后，还能撤的股数是多少，已成交的股票是否会保留呢？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "取消订单时释放的冻结款到底怎么算，能帮我弄清楚吗？",
+          "expected": [
+            "C2"
+          ],
+          "predicted": [
+            "C2",
+            "F2"
+          ]
+        },
+        {
+          "question": "反复取消同一笔委托，会不会出现重复返钱的情况呀？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": [
+            "C3"
+          ]
+        },
+        {
+          "question": "模拟交易里是否包含佣金、手续费或者税费呢？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "限价下单后，实际买入价有没有可能超过我设的上限？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": [
+            "F1"
+          ]
+        },
+        {
+          "question": "低价成交省下的钱何时释放，成交支出又该怎么算呢？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": [
+            "F2"
+          ]
+        },
+        {
+          "question": "初始资产和可用、冻结、累计支出之间的加总关系是怎样的？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "逐条核验资金流水和订单汇总该怎么做，有点担心对不上？",
+          "expected": [
+            "K2"
+          ],
+          "predicted": [
+            "K2"
+          ]
+        },
+        {
+          "question": "取消订单释放的冻结款怎么算，低价成交省下的钱何时释放或支出怎么算？",
+          "expected": [
+            "C2",
+            "F2"
+          ],
+          "predicted": [
+            "F2",
+            "C2"
+          ]
+        },
+        {
+          "question": "逐条核验资金流水和订单汇总的方法，以及模拟交易有没有佣金手续费或税？",
+          "expected": [
+            "K2",
+            "C4"
+          ],
+          "predicted": [
+            "K2",
+            "C4"
+          ]
+        },
+        {
+          "question": "账户登录时总出问题，是不是哪里设置不对呀？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "明天涨跌真能预测准吗，我有点担心会判断错？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "部分成交后，剩余可撤数量与已成交股票各自如何保留，测试时要看哪些字段？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "取消订单时释放的冻结款按什么口径计算，测试中该核对哪个记录项？",
+          "expected": [
+            "C2"
+          ],
+          "predicted": [
+            "C2"
+          ]
+        },
+        {
+          "question": "反复取消同一笔委托会不会导致同一笔资金被重复返还，如何验证？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": [
+            "C3"
+          ]
+        },
+        {
+          "question": "模拟交易中是否存在佣金、手续费或税费等扣减项，从哪里核验？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "限价买单成交后的实际买入价是否可能高于指定上限，测试如何判断？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": [
+            "F1"
+          ]
+        },
+        {
+          "question": "低于限价的成交省下的款项何时释放，成交支出又按什么口径计算？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": [
+            "F2",
+            "F1"
+          ]
+        },
+        {
+          "question": "初始资产与可用、冻结、累计支出之间的加总关系应如何核对才完整？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "逐条核验资金流水与订单汇总时，应采用什么方法且不依赖余额公式？",
+          "expected": [
+            "K2"
+          ],
+          "predicted": [
+            "K2",
+            "K1"
+          ]
+        },
+        {
+          "question": "部分成交后剩余可撤数量与已成交股票如何保留，反复取消同一委托会否重复返钱？",
+          "expected": [
+            "C1",
+            "C3"
+          ],
+          "predicted": [
+            "C1",
+            "C3"
+          ]
+        },
+        {
+          "question": "低价成交省下的钱何时释放或成交支出怎么算，初始资产与可用冻结累计支出如何加总？",
+          "expected": [
+            "F2",
+            "K1"
+          ],
+          "predicted": [
+            "F2",
+            "K1"
+          ]
+        },
+        {
+          "question": "模拟场景中派息日期按什么规则确定，测试应核对哪个日期字段？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "取消机票后的退款进度按什么状态流转，测试时应查看哪个进度字段？",
+          "expected": [],
+          "predicted": []
+        }
+      ],
+      "supported_exact": 31,
+      "supported": 40,
+      "precision": 0.8654,
+      "recall": 0.9375
+    },
+    "mix": {
+      "threshold": 0.1,
+      "correct": 33,
+      "total": 48,
+      "relevant": 48,
+      "hits": 32,
+      "predicted": 33,
+      "abstained": 8,
+      "outside": 8,
+      "f1": 0.7901,
+      "rows": [
+        {
+          "question": "部分成交后，还没成交的那部分还能不能撤掉，已经买到的股票会不会保留？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "取消订单时，之前冻结的钱怎么算回来，不用告诉我具体多少股。",
+          "expected": [
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "反复取消同一笔委托，会不会每次都重复退钱？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": [
+            "C3"
+          ]
+        },
+        {
+          "question": "模拟交易里有没有佣金、手续费或者税这些费用？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "限价下单后，实际买到的价格会不会超过我设的上限？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": [
+            "F1"
+          ]
+        },
+        {
+          "question": "低价成交省下的钱什么时候释放，或者成交支出怎么算？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "初始资产和可用资金、冻结资金、累计支出之间是什么加总关系？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "怎么逐条核对资金流水和订单汇总，不用讲余额公式。",
+          "expected": [
+            "K2"
+          ],
+          "predicted": [
+            "K2"
+          ]
+        },
+        {
+          "question": "部分成交后，没成交的部分还能不能撤，已成交的股票留不留，取消时冻结的钱又怎么算？",
+          "expected": [
+            "C1",
+            "C2"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "反复取消同一笔委托会不会重复返钱，模拟交易里有没有佣金、手续费或税？",
+          "expected": [
+            "C3",
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "提现到账大概要多久？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "用真实银行卡转账会不会收费？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "部分成交之后，还能撤的股数有几多，已经成交的股票会不会保留？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "取消订单的时候，释放出来的冻结款怎么算呀，别问我股数。",
+          "expected": [
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "反复取消同一笔委托，会不会重复返钱啊？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "模拟交易里到底有没有佣金、手续费或者税呀？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "限价下单之后，实际买入价会不会超过我设的上限？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": [
+            "F1"
+          ]
+        },
+        {
+          "question": "低价成交省下的钱什么时候释放，或者成交支出怎么算啊？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "初始资产跟可用、冻结、累计支出之间是怎么加总对应的？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "一条条核对资金流水和订单汇总该怎么做，别问余额公式。",
+          "expected": [
+            "K2"
+          ],
+          "predicted": [
+            "K2"
+          ]
+        },
+        {
+          "question": "限价下单的实际买入价会不会超过上限，低价成交省下的钱何时释放或成交支出怎么算？",
+          "expected": [
+            "F1",
+            "F2"
+          ],
+          "predicted": [
+            "F1",
+            "F2"
+          ]
+        },
+        {
+          "question": "初始资产与可用、冻结、累计支出怎么加总，逐条核验资金流水和订单汇总的方法是什么，别问余额公式。",
+          "expected": [
+            "K1",
+            "K2"
+          ],
+          "predicted": [
+            "K1",
+            "K2"
+          ]
+        },
+        {
+          "question": "真实股票交易所的休市时间是什么时候呀？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "税收优惠政策有哪些呀？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "部分成交后，还能撤的股数是多少，已成交的股票是否会保留呢？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "取消订单时释放的冻结款到底怎么算，能帮我弄清楚吗？",
+          "expected": [
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "反复取消同一笔委托，会不会出现重复返钱的情况呀？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "模拟交易里是否包含佣金、手续费或者税费呢？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "限价下单后，实际买入价有没有可能超过我设的上限？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": [
+            "F1"
+          ]
+        },
+        {
+          "question": "低价成交省下的钱何时释放，成交支出又该怎么算呢？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "初始资产和可用、冻结、累计支出之间的加总关系是怎样的？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "逐条核验资金流水和订单汇总该怎么做，有点担心对不上？",
+          "expected": [
+            "K2"
+          ],
+          "predicted": [
+            "K2"
+          ]
+        },
+        {
+          "question": "取消订单释放的冻结款怎么算，低价成交省下的钱何时释放或支出怎么算？",
+          "expected": [
+            "C2",
+            "F2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "逐条核验资金流水和订单汇总的方法，以及模拟交易有没有佣金手续费或税？",
+          "expected": [
+            "K2",
+            "C4"
+          ],
+          "predicted": [
+            "C4",
+            "K2"
+          ]
+        },
+        {
+          "question": "账户登录时总出问题，是不是哪里设置不对呀？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "明天涨跌真能预测准吗，我有点担心会判断错？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "部分成交后，剩余可撤数量与已成交股票各自如何保留，测试时要看哪些字段？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "取消订单时释放的冻结款按什么口径计算，测试中该核对哪个记录项？",
+          "expected": [
+            "C2"
+          ],
+          "predicted": []
+        },
+        {
+          "question": "反复取消同一笔委托会不会导致同一笔资金被重复返还，如何验证？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": [
+            "F2"
+          ]
+        },
+        {
+          "question": "模拟交易中是否存在佣金、手续费或税费等扣减项，从哪里核验？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "限价买单成交后的实际买入价是否可能高于指定上限，测试如何判断？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": [
+            "F1"
+          ]
+        },
+        {
+          "question": "低于限价的成交省下的款项何时释放，成交支出又按什么口径计算？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": [
+            "F2"
+          ]
+        },
+        {
+          "question": "初始资产与可用、冻结、累计支出之间的加总关系应如何核对才完整？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "逐条核验资金流水与订单汇总时，应采用什么方法且不依赖余额公式？",
+          "expected": [
+            "K2"
+          ],
+          "predicted": [
+            "K2"
+          ]
+        },
+        {
+          "question": "部分成交后剩余可撤数量与已成交股票如何保留，反复取消同一委托会否重复返钱？",
+          "expected": [
+            "C1",
+            "C3"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "低价成交省下的钱何时释放或成交支出怎么算，初始资产与可用冻结累计支出如何加总？",
+          "expected": [
+            "F2",
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "模拟场景中派息日期按什么规则确定，测试应核对哪个日期字段？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "取消机票后的退款进度按什么状态流转，测试时应查看哪个进度字段？",
+          "expected": [],
+          "predicted": []
+        }
+      ],
+      "supported_exact": 25,
+      "supported": 40,
+      "precision": 0.9697,
+      "recall": 0.6667
+    },
+    "rerank": {
+      "threshold": 0.22,
+      "correct": 48,
+      "total": 48,
+      "relevant": 48,
+      "hits": 48,
+      "predicted": 48,
+      "abstained": 8,
+      "outside": 8,
+      "f1": 1.0,
+      "rows": [
+        {
+          "question": "部分成交后，还没成交的那部分还能不能撤掉，已经买到的股票会不会保留？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "取消订单时，之前冻结的钱怎么算回来，不用告诉我具体多少股。",
+          "expected": [
+            "C2"
+          ],
+          "predicted": [
+            "C2"
+          ]
+        },
+        {
+          "question": "反复取消同一笔委托，会不会每次都重复退钱？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": [
+            "C3"
+          ]
+        },
+        {
+          "question": "模拟交易里有没有佣金、手续费或者税这些费用？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "限价下单后，实际买到的价格会不会超过我设的上限？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": [
+            "F1"
+          ]
+        },
+        {
+          "question": "低价成交省下的钱什么时候释放，或者成交支出怎么算？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": [
+            "F2"
+          ]
+        },
+        {
+          "question": "初始资产和可用资金、冻结资金、累计支出之间是什么加总关系？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "怎么逐条核对资金流水和订单汇总，不用讲余额公式。",
+          "expected": [
+            "K2"
+          ],
+          "predicted": [
+            "K2"
+          ]
+        },
+        {
+          "question": "部分成交后，没成交的部分还能不能撤，已成交的股票留不留，取消时冻结的钱又怎么算？",
+          "expected": [
+            "C1",
+            "C2"
+          ],
+          "predicted": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "question": "反复取消同一笔委托会不会重复返钱，模拟交易里有没有佣金、手续费或税？",
+          "expected": [
+            "C3",
+            "C4"
+          ],
+          "predicted": [
+            "C4",
+            "C3"
+          ]
+        },
+        {
+          "question": "提现到账大概要多久？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "用真实银行卡转账会不会收费？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "部分成交之后，还能撤的股数有几多，已经成交的股票会不会保留？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "取消订单的时候，释放出来的冻结款怎么算呀，别问我股数。",
+          "expected": [
+            "C2"
+          ],
+          "predicted": [
+            "C2"
+          ]
+        },
+        {
+          "question": "反复取消同一笔委托，会不会重复返钱啊？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": [
+            "C3"
+          ]
+        },
+        {
+          "question": "模拟交易里到底有没有佣金、手续费或者税呀？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "限价下单之后，实际买入价会不会超过我设的上限？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": [
+            "F1"
+          ]
+        },
+        {
+          "question": "低价成交省下的钱什么时候释放，或者成交支出怎么算啊？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": [
+            "F2"
+          ]
+        },
+        {
+          "question": "初始资产跟可用、冻结、累计支出之间是怎么加总对应的？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "一条条核对资金流水和订单汇总该怎么做，别问余额公式。",
+          "expected": [
+            "K2"
+          ],
+          "predicted": [
+            "K2"
+          ]
+        },
+        {
+          "question": "限价下单的实际买入价会不会超过上限，低价成交省下的钱何时释放或成交支出怎么算？",
+          "expected": [
+            "F1",
+            "F2"
+          ],
+          "predicted": [
+            "F1",
+            "F2"
+          ]
+        },
+        {
+          "question": "初始资产与可用、冻结、累计支出怎么加总，逐条核验资金流水和订单汇总的方法是什么，别问余额公式。",
+          "expected": [
+            "K1",
+            "K2"
+          ],
+          "predicted": [
+            "K1",
+            "K2"
+          ]
+        },
+        {
+          "question": "真实股票交易所的休市时间是什么时候呀？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "税收优惠政策有哪些呀？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "部分成交后，还能撤的股数是多少，已成交的股票是否会保留呢？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "取消订单时释放的冻结款到底怎么算，能帮我弄清楚吗？",
+          "expected": [
+            "C2"
+          ],
+          "predicted": [
+            "C2"
+          ]
+        },
+        {
+          "question": "反复取消同一笔委托，会不会出现重复返钱的情况呀？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": [
+            "C3"
+          ]
+        },
+        {
+          "question": "模拟交易里是否包含佣金、手续费或者税费呢？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "限价下单后，实际买入价有没有可能超过我设的上限？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": [
+            "F1"
+          ]
+        },
+        {
+          "question": "低价成交省下的钱何时释放，成交支出又该怎么算呢？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": [
+            "F2"
+          ]
+        },
+        {
+          "question": "初始资产和可用、冻结、累计支出之间的加总关系是怎样的？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "逐条核验资金流水和订单汇总该怎么做，有点担心对不上？",
+          "expected": [
+            "K2"
+          ],
+          "predicted": [
+            "K2"
+          ]
+        },
+        {
+          "question": "取消订单释放的冻结款怎么算，低价成交省下的钱何时释放或支出怎么算？",
+          "expected": [
+            "C2",
+            "F2"
+          ],
+          "predicted": [
+            "C2",
+            "F2"
+          ]
+        },
+        {
+          "question": "逐条核验资金流水和订单汇总的方法，以及模拟交易有没有佣金手续费或税？",
+          "expected": [
+            "K2",
+            "C4"
+          ],
+          "predicted": [
+            "C4",
+            "K2"
+          ]
+        },
+        {
+          "question": "账户登录时总出问题，是不是哪里设置不对呀？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "明天涨跌真能预测准吗，我有点担心会判断错？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "部分成交后，剩余可撤数量与已成交股票各自如何保留，测试时要看哪些字段？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "取消订单时释放的冻结款按什么口径计算，测试中该核对哪个记录项？",
+          "expected": [
+            "C2"
+          ],
+          "predicted": [
+            "C2"
+          ]
+        },
+        {
+          "question": "反复取消同一笔委托会不会导致同一笔资金被重复返还，如何验证？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": [
+            "C3"
+          ]
+        },
+        {
+          "question": "模拟交易中是否存在佣金、手续费或税费等扣减项，从哪里核验？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "限价买单成交后的实际买入价是否可能高于指定上限，测试如何判断？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": [
+            "F1"
+          ]
+        },
+        {
+          "question": "低于限价的成交省下的款项何时释放，成交支出又按什么口径计算？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": [
+            "F2"
+          ]
+        },
+        {
+          "question": "初始资产与可用、冻结、累计支出之间的加总关系应如何核对才完整？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "逐条核验资金流水与订单汇总时，应采用什么方法且不依赖余额公式？",
+          "expected": [
+            "K2"
+          ],
+          "predicted": [
+            "K2"
+          ]
+        },
+        {
+          "question": "部分成交后剩余可撤数量与已成交股票如何保留，反复取消同一委托会否重复返钱？",
+          "expected": [
+            "C1",
+            "C3"
+          ],
+          "predicted": [
+            "C1",
+            "C3"
+          ]
+        },
+        {
+          "question": "低价成交省下的钱何时释放或成交支出怎么算，初始资产与可用冻结累计支出如何加总？",
+          "expected": [
+            "F2",
+            "K1"
+          ],
+          "predicted": [
+            "K1",
+            "F2"
+          ]
+        },
+        {
+          "question": "模拟场景中派息日期按什么规则确定，测试应核对哪个日期字段？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "取消机票后的退款进度按什么状态流转，测试时应查看哪个进度字段？",
+          "expected": [],
+          "predicted": []
+        }
+      ],
+      "supported_exact": 40,
+      "supported": 40,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "vector": {
+      "threshold": 0.22,
+      "correct": 48,
+      "total": 48,
+      "relevant": 48,
+      "hits": 48,
+      "predicted": 48,
+      "abstained": 8,
+      "outside": 8,
+      "f1": 1.0,
+      "rows": [
+        {
+          "question": "部分成交后，还没成交的那部分还能不能撤掉，已经买到的股票会不会保留？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "取消订单时，之前冻结的钱怎么算回来，不用告诉我具体多少股。",
+          "expected": [
+            "C2"
+          ],
+          "predicted": [
+            "C2"
+          ]
+        },
+        {
+          "question": "反复取消同一笔委托，会不会每次都重复退钱？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": [
+            "C3"
+          ]
+        },
+        {
+          "question": "模拟交易里有没有佣金、手续费或者税这些费用？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "限价下单后，实际买到的价格会不会超过我设的上限？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": [
+            "F1"
+          ]
+        },
+        {
+          "question": "低价成交省下的钱什么时候释放，或者成交支出怎么算？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": [
+            "F2"
+          ]
+        },
+        {
+          "question": "初始资产和可用资金、冻结资金、累计支出之间是什么加总关系？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "怎么逐条核对资金流水和订单汇总，不用讲余额公式。",
+          "expected": [
+            "K2"
+          ],
+          "predicted": [
+            "K2"
+          ]
+        },
+        {
+          "question": "部分成交后，没成交的部分还能不能撤，已成交的股票留不留，取消时冻结的钱又怎么算？",
+          "expected": [
+            "C1",
+            "C2"
+          ],
+          "predicted": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "question": "反复取消同一笔委托会不会重复返钱，模拟交易里有没有佣金、手续费或税？",
+          "expected": [
+            "C3",
+            "C4"
+          ],
+          "predicted": [
+            "C4",
+            "C3"
+          ]
+        },
+        {
+          "question": "提现到账大概要多久？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "用真实银行卡转账会不会收费？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "部分成交之后，还能撤的股数有几多，已经成交的股票会不会保留？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "取消订单的时候，释放出来的冻结款怎么算呀，别问我股数。",
+          "expected": [
+            "C2"
+          ],
+          "predicted": [
+            "C2"
+          ]
+        },
+        {
+          "question": "反复取消同一笔委托，会不会重复返钱啊？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": [
+            "C3"
+          ]
+        },
+        {
+          "question": "模拟交易里到底有没有佣金、手续费或者税呀？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "限价下单之后，实际买入价会不会超过我设的上限？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": [
+            "F1"
+          ]
+        },
+        {
+          "question": "低价成交省下的钱什么时候释放，或者成交支出怎么算啊？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": [
+            "F2"
+          ]
+        },
+        {
+          "question": "初始资产跟可用、冻结、累计支出之间是怎么加总对应的？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "一条条核对资金流水和订单汇总该怎么做，别问余额公式。",
+          "expected": [
+            "K2"
+          ],
+          "predicted": [
+            "K2"
+          ]
+        },
+        {
+          "question": "限价下单的实际买入价会不会超过上限，低价成交省下的钱何时释放或成交支出怎么算？",
+          "expected": [
+            "F1",
+            "F2"
+          ],
+          "predicted": [
+            "F2",
+            "F1"
+          ]
+        },
+        {
+          "question": "初始资产与可用、冻结、累计支出怎么加总，逐条核验资金流水和订单汇总的方法是什么，别问余额公式。",
+          "expected": [
+            "K1",
+            "K2"
+          ],
+          "predicted": [
+            "K1",
+            "K2"
+          ]
+        },
+        {
+          "question": "真实股票交易所的休市时间是什么时候呀？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "税收优惠政策有哪些呀？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "部分成交后，还能撤的股数是多少，已成交的股票是否会保留呢？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "取消订单时释放的冻结款到底怎么算，能帮我弄清楚吗？",
+          "expected": [
+            "C2"
+          ],
+          "predicted": [
+            "C2"
+          ]
+        },
+        {
+          "question": "反复取消同一笔委托，会不会出现重复返钱的情况呀？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": [
+            "C3"
+          ]
+        },
+        {
+          "question": "模拟交易里是否包含佣金、手续费或者税费呢？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "限价下单后，实际买入价有没有可能超过我设的上限？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": [
+            "F1"
+          ]
+        },
+        {
+          "question": "低价成交省下的钱何时释放，成交支出又该怎么算呢？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": [
+            "F2"
+          ]
+        },
+        {
+          "question": "初始资产和可用、冻结、累计支出之间的加总关系是怎样的？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "逐条核验资金流水和订单汇总该怎么做，有点担心对不上？",
+          "expected": [
+            "K2"
+          ],
+          "predicted": [
+            "K2"
+          ]
+        },
+        {
+          "question": "取消订单释放的冻结款怎么算，低价成交省下的钱何时释放或支出怎么算？",
+          "expected": [
+            "C2",
+            "F2"
+          ],
+          "predicted": [
+            "C2",
+            "F2"
+          ]
+        },
+        {
+          "question": "逐条核验资金流水和订单汇总的方法，以及模拟交易有没有佣金手续费或税？",
+          "expected": [
+            "K2",
+            "C4"
+          ],
+          "predicted": [
+            "C4",
+            "K2"
+          ]
+        },
+        {
+          "question": "账户登录时总出问题，是不是哪里设置不对呀？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "明天涨跌真能预测准吗，我有点担心会判断错？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "部分成交后，剩余可撤数量与已成交股票各自如何保留，测试时要看哪些字段？",
+          "expected": [
+            "C1"
+          ],
+          "predicted": [
+            "C1"
+          ]
+        },
+        {
+          "question": "取消订单时释放的冻结款按什么口径计算，测试中该核对哪个记录项？",
+          "expected": [
+            "C2"
+          ],
+          "predicted": [
+            "C2"
+          ]
+        },
+        {
+          "question": "反复取消同一笔委托会不会导致同一笔资金被重复返还，如何验证？",
+          "expected": [
+            "C3"
+          ],
+          "predicted": [
+            "C3"
+          ]
+        },
+        {
+          "question": "模拟交易中是否存在佣金、手续费或税费等扣减项，从哪里核验？",
+          "expected": [
+            "C4"
+          ],
+          "predicted": [
+            "C4"
+          ]
+        },
+        {
+          "question": "限价买单成交后的实际买入价是否可能高于指定上限，测试如何判断？",
+          "expected": [
+            "F1"
+          ],
+          "predicted": [
+            "F1"
+          ]
+        },
+        {
+          "question": "低于限价的成交省下的款项何时释放，成交支出又按什么口径计算？",
+          "expected": [
+            "F2"
+          ],
+          "predicted": [
+            "F2"
+          ]
+        },
+        {
+          "question": "初始资产与可用、冻结、累计支出之间的加总关系应如何核对才完整？",
+          "expected": [
+            "K1"
+          ],
+          "predicted": [
+            "K1"
+          ]
+        },
+        {
+          "question": "逐条核验资金流水与订单汇总时，应采用什么方法且不依赖余额公式？",
+          "expected": [
+            "K2"
+          ],
+          "predicted": [
+            "K2"
+          ]
+        },
+        {
+          "question": "部分成交后剩余可撤数量与已成交股票如何保留，反复取消同一委托会否重复返钱？",
+          "expected": [
+            "C1",
+            "C3"
+          ],
+          "predicted": [
+            "C1",
+            "C3"
+          ]
+        },
+        {
+          "question": "低价成交省下的钱何时释放或成交支出怎么算，初始资产与可用冻结累计支出如何加总？",
+          "expected": [
+            "F2",
+            "K1"
+          ],
+          "predicted": [
+            "K1",
+            "F2"
+          ]
+        },
+        {
+          "question": "模拟场景中派息日期按什么规则确定，测试应核对哪个日期字段？",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "question": "取消机票后的退款进度按什么状态流转，测试时应查看哪个进度字段？",
+          "expected": [],
+          "predicted": []
+        }
+      ],
+      "supported_exact": 40,
+      "supported": 40,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  }
+}
