@@ -52,12 +52,12 @@ async function resolve(ctx,body,revision){
 // Similarity is only a candidate signal. Verify the event and requested topic before citation.
 function applicable(q,hits,order){
   return hits.filter(({id})=>{
-    if(id==='C4')return /费用|手续费|税|佣金/.test(q);
-    if(id==='C3')return /重复|两次|多次/.test(q)&&/撤|取消|退款/.test(q);
+    if(id==='C4')return /费|税|佣金/.test(q);
+    if(id==='C3')return /重复|两次|多次|反复|连续|再次|重试|再点/.test(q)&&/撤|取消|退款/.test(q);
     if(id==='C1'||id==='C2')return /撤|取消|退款|退钱|只回|只退/.test(q)||
         (order.cancelled_quantity>0&&/剩余冻结|还冻结/.test(q));
-    if(id==='K1'||id==='K2')return /守恒|账户|核对|账|流水|余额|合计/.test(q);
-    return /成交|限价|买入|支出|冻结|差价|差额|价差|释放/.test(q);
+    if(id==='K1'||id==='K2')return /守恒|账户|核对|账|流水|余额|合计|本金|明细|汇总|逐笔|初始/.test(q);
+    return /成交|限价|买入|委托价|最高价|支出|冻结|差价|差额|价差|释放|少花|便宜|省下|返还/.test(q);
   });
 }
 function related(q,plan,hits,order){

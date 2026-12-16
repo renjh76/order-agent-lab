@@ -40,6 +40,10 @@ function show(record){
   txt('reply',(stale?'历史快照，账本已更新。\n':'')+(r.reason?r.reason+'，已改用规则核验。\n':'')+r.answer);
   const list=$('evidence');list.replaceChildren();
   if(r.context?.inherited)list.append(mk('p',r.context.revision_changed?'沿用上一轮话题，已重新读取变化后的账本。':'沿用同一订单最近五分钟内的话题。'));
+  if(r.retrieval?.method==='hybrid'){
+    const hits=r.retrieval.candidates;
+    list.append(mk('p','混合检索 · '+(hits.length?'候选 '+hits.map(v=>v.id+(v.signal?'（意图匹配）':'')).join('、')+'。按订单事件筛选后引用。':'未达到阈值，本次使用核验项对应的规则。')));
+  }
   if(r.rules)list.append(mk('p','依据 · '+r.rules.map(h=>h.id+(h.score==null?'（规则校验）':'（检索 '+h.score.toFixed(2)+'）')).join('、')));
   if(r.plan)list.append(mk('p','核验顺序 · '+r.plan.map(k=>({refund:'撤单',fills:'成交',status:'状态',balance:'账户守恒',fees:'费用',price:'限价',frozen:'冻结'}[k])).join(' / ')));
   for(const item of r.events){

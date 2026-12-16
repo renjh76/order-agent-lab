@@ -4,8 +4,6 @@ from __future__ import annotations
 import os
 import re
 from pathlib import Path
-import sqlite3
-from contextlib import closing
 from datetime import datetime, timezone
 from typing import TypedDict
 
@@ -14,7 +12,7 @@ from langgraph.graph import END, START, StateGraph
 from .agent import Assistant, referenced_orders, requests_trade
 from .conversation import COMMAND, OTHER_ORDER, ORDERLIKE, QUESTIONS, topic_of
 from .domain import DomainError
-from .retrieval import RuleIndex, select
+from .hybrid import is_outside, search
 from .rulebook import CHUNKS, SOURCE_HASH
 
 FOLLOW = re.compile(r"^(?:那|那么)?(?:现在|这笔|这笔订单|这单|它|刚才那笔|再查一次|重新算一下|再算一次|现在怎么样)?(?:呢|吗)?[?？。！!]*$")
@@ -61,7 +59,7 @@ def build_graph(store, runs, mode="offline", *, clock=lambda: datetime.now(timez
             stop = refused("clarification", "一次只能查询当前选中的一笔订单。")
         elif any(token.upper() not in ids for token in ORDERLIKE.findall(q)):
             stop = refused("clarification", "请检查订单号后重试。")
-        elif OUTSIDE.search(text):
+        elif OUTSIDE.search(text) or is_outside(text):
             stop = refused("clarification", "模拟规则没有这项信息。可查成交、撤单、费用或资金流水。")
         elif not selected and not ids:
             stop = refused("clarification", "请先选定订单。")
@@ -93,13 +91,8 @@ def build_graph(store, runs, mode="offline", *, clock=lambda: datetime.now(timez
                     focus=dict(order_id=oid,topic=topic,prior_revision=old.get("revision") if follow else None), trace=trace)
 
     def retrieve(t):
-        if dense:
-            ranks = dense.rank(t["resolved"][:300])
-        else:
-            with closing(sqlite3.connect(":memory:")) as conn:
-                ranks = RuleIndex(conn).rank(t["resolved"][:300])
         hits = [dict(id=h["id"], rule_id=CHUNKS[h["id"]]["rule_id"], text=CHUNKS[h["id"]]["text"],
-                     score=round(h["score"],5)) for h in select(ranks,k=2,threshold=.63 if dense else .14)]
+                     score=round(h["score"],5)) for h in search(t["resolved"][:300], dense)]
         return dict(hits=hits,trace=t["trace"]+["retrieve"])
 
     def execute(t):
@@ -124,7 +117,7 @@ def build_graph(store, runs, mode="offline", *, clock=lambda: datetime.now(timez
             if mode=="offline":
                 r["answer"]+="\n相关模拟规则\n"+"\n".join(f'[{h["id"]}] {h["text"]}' for h in t["hits"])
         r.update(trace=trace,inherited=t["inherited"],retrieved=t["hits"],rule_hash=SOURCE_HASH,
-                 retrieval="bge" if dense else "tfidf",
+                 retrieval="hybrid-bge" if dense else "hybrid",
                  revision_changed=t["inherited"] and t["focus"]["prior_revision"]!=revision)
         return dict(reply=r,trace=trace)
 
