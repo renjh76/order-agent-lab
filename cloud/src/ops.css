@@ -80,3 +80,33 @@ dt,dd{border-bottom:1px solid #eef2f4;padding:8px 0}dt{color:var(--sub)}dd{text-
   #routing .numbers4 div:nth-child(3){border-left:0}
   #routing .case summary{font-size:15px}
 }
+
+/* Agent traces */
+.liveHead,.liveTools,.signal,.traceRow{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.liveHead,.traceRow{justify-content:space-between}
+.liveHead small,#tracePanel small,.traceRow small,#paths small{display:block;color:#516b7d;font-size:13px}
+.liveHead strong{font-size:15px;color:var(--teal)}
+#live select,#live button:not(.traceRow){font-size:14px;color:var(--teal);background:white;padding:7px 10px;border:1px solid #abc9c3;border-radius:8px;width:auto;max-width:100%}
+#live #practice{background:#12655c;color:white;border-color:#12655c}
+#live .numbers4 small{font-size:13px}
+.signal,#feedWarning,.traceNote{background:#e5f3ef;color:#18584d;border-radius:10px;padding:12px 16px;font-size:14px;margin:0 0 18px;line-height:1.7}
+.signal span{flex:1 1 210px}
+.signal.attention,#feedWarning,.traceNote{background:#fff1db;color:#7f4d0e}
+#feedWarning{margin:14px 0 0}
+.investigate{display:grid;grid-template-columns:minmax(305px,.9fr) minmax(0,1.6fr);gap:17px;align-items:start}
+#traceList{max-height:524px;overflow:auto;margin-top:12px}
+#live .traceRow{width:100%;border-radius:0;border:0;border-top:1px solid var(--line);padding:12px 10px;text-align:left;background:white;font-size:14px;color:#24475f;line-height:1.6;font-variant-numeric:tabular-nums}
+.traceRow span:last-child{text-align:right}
+#live .traceRow[aria-pressed=true],#live .traceRow:hover{background:#ebf6f4;box-shadow:inset 3px 0 var(--teal)}
+#tracePanel{scroll-margin-top:20px}#tracePanel code{font-size:12px;overflow-wrap:anywhere;color:#577186}
+#tracePanel .line{margin-bottom:5px}
+#tracePanel dl{font-size:14px;grid-template-columns:auto minmax(0,1fr)}
+#tracePanel dd{overflow-wrap:anywhere;padding-left:9px}
+#tracePanel summary{font-weight:600;margin:14px 0}
+.spanRow{display:grid;grid-template-columns:108px 1fr 42px 72px;gap:10px;align-items:center;line-height:1.6;margin:7px 0;font-size:13px}
+.spanRow i{background:#e9eff3;border-radius:3px;overflow:hidden;height:7px}
+.spanRow em{display:block;height:7px;background:#148978}
+.spanRow b,.spanRow small{text-align:right;font-variant-numeric:tabular-nums}
+.spanRow.flag em{background:#c37b25}.spanRow.flag,#tracePanel .flag small{color:#915512}
+@media(max-width:860px){.switch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px 4px;text-align:center}.investigate{display:block}#traceList{max-height:245px}}
+@media(max-width:500px){.liveTools{gap:6px}#live select,#live button:not(.traceRow){font-size:13px;padding:6px}.spanRow{grid-template-columns:86px 1fr 40px 61px;gap:4px;font-size:12px}.spanRow small{font-size:12px}#live .numbers4 strong{font-size:clamp(17px,5.2vw,22px)}#tracePanel dl{font-size:13px}#live .numbers4 div{padding:0 10px}}

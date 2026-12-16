@@ -12,7 +12,7 @@ const table=(cols,rows)=>'<div class="scroll"><table><thead><tr>'+cols.map(h=>'<
   rows.map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 const band=(name,num,peak,display)=>'<div class="band"><span>'+esc(name)+'</span><i><em style="width:'+100*num/peak+'%"></em></i><b>'+esc(display)+'</b></div>';
 const labels={ask:'问答',submit:'提交委托',fill:'模拟成交',cancel:'撤单'};
-const reasons={conflict:'版本或状态冲突',invalid:'输入或范围不符',missing:'订单不存在',service:'服务异常',
+const reasons={verification:'核验失败',conflict:'版本或状态冲突',invalid:'输入或范围不符',missing:'订单不存在',service:'服务异常',
   clarify:'需要澄清',quota:'额度限制',disabled:'模型未启用',evidence:'模型格式不符',timeout:'模型超时',size:'内容过长',network:'模型连接失败',format:'模型响应无法解析',unavailable:'模型不可用',rejected:'请求被拒绝'};
 const describe=reason=>reasons[reason]||(/^provider_\d+_/.test(reason)?'模型服务异常 '+reason.split('_')[1]:'请求异常');
 const outcome=r=>r.replay?'复用原结果':r.reason?(r.fallback?'规则接管 · ':'')+describe(r.reason):'完成';
@@ -59,6 +59,7 @@ async function refresh(){
     sample=result;
     $('asof').textContent='更新于 '+at(result.now)+(result.truncated?' · 仅展示最近 120 条':' · 仅当前账户');
   }catch{
+    if(n!==serial)return;
     sample=null;$('asof').textContent='未获取数据';
     $('notice').textContent='无法读取监控记录，请稍后刷新。';$('notice').hidden=tab!=='mine';
   }finally{
@@ -66,7 +67,7 @@ async function refresh(){
   }
 }
 function save(){
-  const data=tab==='mine'?sample:tab==='routing'?BENCH.routing:tab==='reliability'?BENCH.reliability:tab==='team'?BENCH.collaboration:tab==='retrieval'?BENCH.coverage:tab==='load'?{runAt:BENCH.runAt,node:BENCH.node,load:BENCH.load,races:BENCH.races}:
+  const data=tab==='live'?liveExport():tab==='mine'?sample:tab==='routing'?BENCH.routing:tab==='reliability'?BENCH.reliability:tab==='team'?BENCH.collaboration:tab==='retrieval'?BENCH.coverage:tab==='load'?{runAt:BENCH.runAt,node:BENCH.node,load:BENCH.load,races:BENCH.races}:
     {started:BENCH.started,rateDate:BENCH.rateDate,arms:BENCH.arms,examples:BENCH.examples};
   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   const a=document.createElement('a');a.href=url;a.download='orderlab-'+tab+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
@@ -275,17 +276,18 @@ function routingPanel(){
   $('routeChoice').onchange=update;$('routeGroup').onchange=update;update();
 }
 function change(){
-  tab=['load','models','retrieval','team','reliability','routing'].includes(location.hash.slice(1))?location.hash.slice(1):'mine';
-  for(const name of ['mine','load','models','retrieval','team','reliability','routing'])$(name).hidden=tab!==name;
+  stopFeed();
+  tab=/^#live(?:\/|$)/.test(location.hash)?'live':['load','models','retrieval','team','reliability','routing'].includes(location.hash.slice(1))?location.hash.slice(1):'mine';
+  for(const name of ['live','mine','load','models','retrieval','team','reliability','routing'])$(name).hidden=tab!==name;
   for(const link of document.querySelectorAll('.switch a'))link.setAttribute('aria-current',link.hash==='#'+tab?'page':'false');
-  $('scope').textContent={routing:'按需规划 · 费用估算与逐题对照',reliability:'DeepSeek 双模型对照 · 查看和导出免费',team:'五个角色协作 · 合并核算、补查与异常拦截',retrieval:'规则检索实验 · 观察模型接收了哪些依据',mine:'当前模拟账户 · 最近 24 小时的操作记录',load:'本地隔离压测 · 独立模拟账户，不含公网流量',models:'真实 API 实验 · 固定样本，浏览报告不消耗额度'}[tab];
-  $('notice').hidden=true;$('refresh').hidden=tab!=='mine';
+  $('scope').textContent={live:'Agent 追踪 · 模型调用、独立复核与异常定位',routing:'按需规划 · 费用估算与逐题对照',reliability:'DeepSeek 双模型对照 · 查看和导出免费',team:'五个角色协作 · 合并核算、补查与异常拦截',retrieval:'规则检索实验 · 观察模型接收了哪些依据',mine:'当前模拟账户 · 最近 24 小时的操作记录',load:'本地隔离压测 · 独立模拟账户，不含公网流量',models:'真实 API 实验 · 固定样本，浏览报告不消耗额度'}[tab];
+  $('notice').hidden=true;$('refresh').hidden=!['mine','live'].includes(tab);
   document.querySelector('footer a[href*="/docs/"]').href='https://github.com/renjh76/order-agent-lab/blob/main/docs/'+
-    (tab==='routing'?'Routing-v1.8.md':tab==='reliability'?'Reliability-v1.7.md':tab==='team'?'Team-v1.6.md':tab==='retrieval'?'Retrieval-v1.5.md':'Operations-v1.4.md');
-  if(tab==='mine')refresh();else{serial++;$('save').disabled=false}
+    (tab==='live'||tab==='mine'?'Observability-v1.9.md':tab==='routing'?'Routing-v1.8.md':tab==='reliability'?'Reliability-v1.7.md':tab==='team'?'Team-v1.6.md':tab==='retrieval'?'Retrieval-v1.5.md':'Operations-v1.4.md');
+  if(tab==='mine')refresh();else{serial++;$('save').disabled=false;if(tab==='live')startFeed()}
 }
 for(const btn of document.querySelectorAll('[data-op]'))btn.onclick=()=>{filter=btn.dataset.op;draw()};
-$('unusual').onchange=draw;$('refresh').onclick=refresh;$('save').onclick=save;
+$('unusual').onchange=draw;$('refresh').onclick=()=>tab==='live'?updateFeed():refresh;$('save').onclick=save;
 window.addEventListener('hashchange',()=>{change();window.scrollTo(0,0)});
 window.addEventListener('load',()=>requestAnimationFrame(()=>window.scrollTo(0,0)));
-panels();retrievalPanel();teamPanel();reliabilityPanel();routingPanel();change();
+bindFeed();panels();retrievalPanel();teamPanel();reliabilityPanel();routingPanel();change();

@@ -8,8 +8,29 @@
 <main class="wrap">
 <section class="heading"><div><h1>运行监控</h1><p id="scope">仅显示当前模拟账户最近 24 小时内的操作。</p></div>
 <div class="actions"><button class="outline" id="refresh">刷新数据</button><button id="save" disabled>导出指标</button></div></section>
-<div class="switch" aria-label="查看数据"><a href="#mine">我的操作</a><a href="#load">并发测试</a><a href="#models">模型对照</a><a href="#retrieval">检索对照</a><a href="#team">协作评测</a><a href="#reliability">可靠性实测</a><a href="#routing">智能路由</a></div>
+<div class="switch" aria-label="查看数据"><a href="#live">Agent 追踪</a><a href="#mine">我的操作</a><a href="#load">并发测试</a><a href="#models">模型对照</a><a href="#retrieval">检索对照</a><a href="#team">协作评测</a><a href="#reliability">可靠性实测</a><a href="#routing">智能路由</a></div>
 <p role="status" id="notice" hidden></p>
+<section id="live" hidden>
+<div class="liveHead">
+  <div><strong id="feedState" role="status"></strong><small id="feedDate"></small></div>
+  <div class="liveTools">
+    <select id="range" aria-label="问答统计区间"><option value="15">最近 15 分钟</option><option value="60">最近 1 小时</option><option value="1440" selected>最近 24 小时</option></select>
+    <button id="pauseLive" type="button">暂停刷新</button>
+    <button id="practice" type="button">查看故障演练</button>
+  </div>
+</div>
+<p id="feedWarning" role="status" hidden></p>
+<div id="liveStats" class="numbers4"></div>
+<div id="healthNotes"></div>
+<div class="investigate">
+  <section class="card"><div class="line"><h2>问答记录</h2>
+    <select id="traceFilter" aria-label="筛选问答"><option value="all">全部问答</option><option value="alert">告警</option><option value="fallback">规则接管</option><option value="external">调用模型</option><option value="blocked">拦截与澄清</option><option value="retry">重试与补查</option></select>
+  </div><div id="traceList"></div></section>
+  <section class="card" id="tracePanel" tabindex="-1"></section>
+</div>
+<section class="card" id="paths"></section>
+<p class="foot">每 15 秒读取一次当前账户的指标，切到后台即暂停。最多从最近 120 条操作中筛选，早期无追踪编号的记录不计入。每条告警都可查到对应请求，同一请求可能触发多类告警。费用按已知用量及峰时单价估算。复核只检查已选项目，无法证明答案完整。</p>
+</section>
 <section id="mine">
 <div class="line"><span class="caption" id="asof"></span>
 <div class="filter"><button data-op="all">全部</button><button data-op="ask">问答</button><button data-op="trade">模拟委托</button></div></div>

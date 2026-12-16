@@ -1,0 +1,1103 @@
+{
+  "version": "1.9.0",
+  "now": 1797402859257,
+  "source": "synthetic",
+  "rates_as_of": "2026-12-16",
+  "records": [
+    {
+      "at": 1797402842234,
+      "op": "ask",
+      "schema": 2,
+      "trace_id": "demo-10",
+      "spans": [
+        {
+          "name": "input",
+          "state": "ok",
+          "ms": 2
+        },
+        {
+          "name": "snapshot",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "guard",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "dedup",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "resolve",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "audit",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "reserve",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "decompose",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "orders",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "retrieve",
+          "state": "fallback",
+          "ms": 1
+        },
+        {
+          "name": "route",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "budget",
+          "state": "fallback",
+          "ms": 1
+        },
+        {
+          "name": "plan",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "rules",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "ledger",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "critic",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "compose",
+          "state": "ok",
+          "ms": 2
+        },
+        {
+          "name": "persist",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "respond",
+          "state": "ok",
+          "ms": 1
+        }
+      ],
+      "outcome": "degraded",
+      "provider": "none",
+      "provider_reason": "quota",
+      "approved": true,
+      "rounds": 1,
+      "actual": "rules",
+      "route": {
+        "policy": "auto",
+        "selected": "deepseek-flash",
+        "code": "implicit"
+      },
+      "http": 200,
+      "ms": 21,
+      "reason": "quota",
+      "fallback": true,
+      "replay": false,
+      "external": 0,
+      "tools": 4,
+      "retries": 0,
+      "adjusted": false,
+      "usage": null
+    },
+    {
+      "at": 1797402810211,
+      "op": "ask",
+      "schema": 2,
+      "trace_id": "demo-09",
+      "spans": [
+        {
+          "name": "input",
+          "state": "ok",
+          "ms": 2
+        },
+        {
+          "name": "snapshot",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "guard",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "dedup",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "resolve",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "audit",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "reserve",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "decompose",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "orders",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "retrieve",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "route",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "budget",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "provider",
+          "state": "fallback",
+          "ms": 15001
+        },
+        {
+          "name": "plan",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "rules",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "ledger",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "critic",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "compose",
+          "state": "ok",
+          "ms": 2
+        },
+        {
+          "name": "persist",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "respond",
+          "state": "ok",
+          "ms": 1
+        }
+      ],
+      "outcome": "degraded",
+      "provider": "failed",
+      "provider_reason": "timeout",
+      "approved": true,
+      "rounds": 1,
+      "actual": "rules",
+      "route": {
+        "policy": "adaptive",
+        "selected": "deepseek-v4-pro",
+        "code": "compound"
+      },
+      "http": 200,
+      "ms": 15022,
+      "reason": "timeout",
+      "fallback": true,
+      "replay": false,
+      "external": 1,
+      "tools": 4,
+      "retries": 0,
+      "adjusted": false,
+      "usage": null
+    },
+    {
+      "at": 1797402792997,
+      "op": "ask",
+      "schema": 2,
+      "trace_id": "demo-08",
+      "spans": [
+        {
+          "name": "input",
+          "state": "ok",
+          "ms": 2
+        },
+        {
+          "name": "snapshot",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "guard",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "dedup",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "resolve",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "audit",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "reserve",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "decompose",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "orders",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "retrieve",
+          "state": "fallback",
+          "ms": 1
+        },
+        {
+          "name": "route",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "budget",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "provider",
+          "state": "fallback",
+          "ms": 192
+        },
+        {
+          "name": "plan",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "rules",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "ledger",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "critic",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "compose",
+          "state": "ok",
+          "ms": 2
+        },
+        {
+          "name": "persist",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "respond",
+          "state": "ok",
+          "ms": 1
+        }
+      ],
+      "outcome": "degraded",
+      "provider": "failed",
+      "provider_reason": "provider_503_network",
+      "approved": true,
+      "rounds": 1,
+      "actual": "rules",
+      "route": {
+        "policy": "auto",
+        "selected": "deepseek-flash",
+        "code": "implicit"
+      },
+      "http": 200,
+      "ms": 213,
+      "reason": "provider_503_network",
+      "fallback": true,
+      "replay": false,
+      "external": 1,
+      "tools": 4,
+      "retries": 0,
+      "adjusted": false,
+      "usage": null
+    },
+    {
+      "at": 1797402775639,
+      "op": "ask",
+      "schema": 2,
+      "trace_id": "demo-07",
+      "spans": [
+        {
+          "name": "input",
+          "state": "ok",
+          "ms": 2
+        },
+        {
+          "name": "snapshot",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "guard",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "dedup",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "resolve",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "audit",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "reserve",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "decompose",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "orders",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "retrieve",
+          "state": "fallback",
+          "ms": 1
+        },
+        {
+          "name": "route",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "budget",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "provider",
+          "state": "fallback",
+          "ms": 336
+        },
+        {
+          "name": "plan",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "rules",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "ledger",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "critic",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "compose",
+          "state": "ok",
+          "ms": 2
+        },
+        {
+          "name": "persist",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "respond",
+          "state": "ok",
+          "ms": 1
+        }
+      ],
+      "outcome": "degraded",
+      "provider": "failed",
+      "provider_reason": "evidence",
+      "approved": true,
+      "rounds": 1,
+      "actual": "rules",
+      "route": {
+        "policy": "auto",
+        "selected": "deepseek-flash",
+        "code": "implicit"
+      },
+      "http": 200,
+      "ms": 357,
+      "reason": "evidence",
+      "fallback": true,
+      "replay": false,
+      "external": 1,
+      "tools": 4,
+      "retries": 0,
+      "adjusted": false,
+      "usage": {
+        "input": 200,
+        "output": 10,
+        "hit": 0,
+        "nano": 72000
+      }
+    },
+    {
+      "at": 1797402753416,
+      "op": "ask",
+      "schema": 2,
+      "trace_id": "demo-06",
+      "spans": [
+        {
+          "name": "input",
+          "state": "ok",
+          "ms": 2
+        },
+        {
+          "name": "snapshot",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "guard",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "dedup",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "resolve",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "audit",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "reserve",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "decompose",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "orders",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "retrieve",
+          "state": "fallback",
+          "ms": 1
+        },
+        {
+          "name": "route",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "budget",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "provider",
+          "state": "ok",
+          "ms": 5201
+        },
+        {
+          "name": "plan",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "rules",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "ledger",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "critic",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "compose",
+          "state": "ok",
+          "ms": 2
+        },
+        {
+          "name": "persist",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "respond",
+          "state": "ok",
+          "ms": 1
+        }
+      ],
+      "outcome": "completed",
+      "provider": "ok",
+      "provider_reason": null,
+      "approved": true,
+      "rounds": 1,
+      "actual": "deepseek-flash",
+      "route": {
+        "policy": "auto",
+        "selected": "deepseek-flash",
+        "code": "implicit"
+      },
+      "http": 200,
+      "ms": 5222,
+      "reason": "",
+      "fallback": false,
+      "replay": false,
+      "external": 1,
+      "tools": 3,
+      "retries": 0,
+      "adjusted": false,
+      "usage": {
+        "input": 200,
+        "output": 10,
+        "hit": 0,
+        "nano": 72000
+      }
+    },
+    {
+      "at": 1797402736399,
+      "op": "ask",
+      "schema": 2,
+      "trace_id": "demo-05",
+      "spans": [
+        {
+          "name": "input",
+          "state": "ok",
+          "ms": 2
+        },
+        {
+          "name": "snapshot",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "guard",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "dedup",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "resolve",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "audit",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "reserve",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "decompose",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "orders",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "retrieve",
+          "state": "fallback",
+          "ms": 1
+        },
+        {
+          "name": "route",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "plan",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "rules",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "ledger",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "critic",
+          "state": "error",
+          "ms": 1
+        }
+      ],
+      "outcome": "error",
+      "provider": "none",
+      "provider_reason": null,
+      "approved": false,
+      "rounds": 1,
+      "actual": "rules",
+      "route": {
+        "policy": "rules",
+        "selected": "rules",
+        "code": "implicit"
+      },
+      "http": 409,
+      "ms": 16,
+      "reason": "verification",
+      "fallback": false,
+      "replay": false,
+      "external": 0,
+      "tools": 4,
+      "retries": 0,
+      "adjusted": false,
+      "usage": null
+    },
+    {
+      "at": 1797402719378,
+      "op": "ask",
+      "schema": 2,
+      "trace_id": "demo-04",
+      "spans": [
+        {
+          "name": "input",
+          "state": "ok",
+          "ms": 2
+        },
+        {
+          "name": "snapshot",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "guard",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "dedup",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "resolve",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "audit",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "reserve",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "decompose",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "orders",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "retrieve",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "route",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "plan",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "rules",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "ledger",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "critic",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "compose",
+          "state": "ok",
+          "ms": 2
+        },
+        {
+          "name": "persist",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "respond",
+          "state": "ok",
+          "ms": 1
+        }
+      ],
+      "outcome": "completed",
+      "provider": "none",
+      "provider_reason": null,
+      "approved": true,
+      "rounds": 1,
+      "actual": "rules",
+      "route": {
+        "policy": "auto",
+        "selected": "rules",
+        "code": "explicit"
+      },
+      "http": 200,
+      "ms": 20,
+      "reason": "",
+      "fallback": false,
+      "replay": false,
+      "external": 0,
+      "tools": 3,
+      "retries": 0,
+      "adjusted": false,
+      "usage": null
+    },
+    {
+      "at": 1797402702371,
+      "op": "ask",
+      "schema": 2,
+      "trace_id": "demo-03",
+      "spans": [
+        {
+          "name": "input",
+          "state": "ok",
+          "ms": 2
+        },
+        {
+          "name": "snapshot",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "guard",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "dedup",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "respond",
+          "state": "ok",
+          "ms": 1
+        }
+      ],
+      "outcome": "replay",
+      "provider": "none",
+      "provider_reason": null,
+      "approved": null,
+      "rounds": 0,
+      "actual": null,
+      "http": 200,
+      "ms": 6,
+      "reason": "",
+      "fallback": false,
+      "replay": true,
+      "external": 0,
+      "tools": 0,
+      "retries": 0,
+      "adjusted": false,
+      "usage": null
+    },
+    {
+      "at": 1797402685013,
+      "op": "ask",
+      "schema": 2,
+      "trace_id": "demo-02",
+      "spans": [
+        {
+          "name": "input",
+          "state": "ok",
+          "ms": 2
+        },
+        {
+          "name": "snapshot",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "guard",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "dedup",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "resolve",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "audit",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "reserve",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "decompose",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "orders",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "retrieve",
+          "state": "fallback",
+          "ms": 1
+        },
+        {
+          "name": "route",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "budget",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "provider",
+          "state": "ok",
+          "ms": 336
+        },
+        {
+          "name": "plan",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "rules",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "ledger",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "critic",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "compose",
+          "state": "ok",
+          "ms": 2
+        },
+        {
+          "name": "persist",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "respond",
+          "state": "ok",
+          "ms": 1
+        }
+      ],
+      "outcome": "completed",
+      "provider": "ok",
+      "provider_reason": null,
+      "approved": true,
+      "rounds": 1,
+      "actual": "deepseek-flash",
+      "route": {
+        "policy": "auto",
+        "selected": "deepseek-flash",
+        "code": "implicit"
+      },
+      "http": 200,
+      "ms": 357,
+      "reason": "",
+      "fallback": false,
+      "replay": false,
+      "external": 1,
+      "tools": 3,
+      "retries": 0,
+      "adjusted": false,
+      "usage": {
+        "input": 200,
+        "output": 10,
+        "hit": 0,
+        "nano": 72000
+      }
+    },
+    {
+      "at": 1797402668008,
+      "op": "ask",
+      "schema": 2,
+      "trace_id": "demo-01",
+      "spans": [
+        {
+          "name": "input",
+          "state": "ok",
+          "ms": 2
+        },
+        {
+          "name": "snapshot",
+          "state": "ok",
+          "ms": 1
+        },
+        {
+          "name": "guard",
+          "state": "stopped",
+          "ms": 1
+        }
+      ],
+      "outcome": "clarify",
+      "provider": "none",
+      "provider_reason": null,
+      "approved": null,
+      "rounds": 0,
+      "actual": null,
+      "http": 422,
+      "ms": 4,
+      "reason": "clarify",
+      "fallback": false,
+      "replay": false,
+      "external": 0,
+      "tools": 0,
+      "retries": 0,
+      "adjusted": false,
+      "usage": null
+    }
+  ]
+}

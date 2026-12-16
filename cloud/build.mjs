@@ -16,7 +16,8 @@ const header=assets['/'].slice(assets['/'].indexOf('<header>'),assets['/'].index
   .replace('class="active" href="/"','href="/"').replace('href="/ops"','class="active" aria-current="page" href="/ops"');
 assets['/ops']=(await read('src/ops.html')).replace('<!-- NAV -->',header);
 assets['/ops.css']=await read('src/ops.css');
-assets['/ops.js']="'use strict';\nconst BENCH="+JSON.stringify(publicBench)+";\n"+await read('src/ops.js');
+const health=(await read('src/health.js')).replace('export function agentHealth','function agentHealth');
+assets['/ops.js']="'use strict';\nconst BENCH="+JSON.stringify(publicBench)+";\n"+health+'\n'+await read('src/live.js')+'\n'+await read('src/ops.js');
 assets['/evaluation/v1-1']=reportHtml(assets['/']);
 assets['/scenarios']=scenarios(assets['/']);
 assets['/evaluation']=comparison(assets['/']);
@@ -24,7 +25,7 @@ const rules=JSON.parse(await read('src/rulebook.json'));
 const signals=JSON.parse(await read('src/intent_signals.json'));
 const terms=JSON.parse(await read('src/query_terms.json'));
 const rates=JSON.parse(await read('src/rates.json'));
-const code=['const RATES='+JSON.stringify(rates)+';', 'const TERMS='+JSON.stringify(terms)+';', 'const SIGNALS='+JSON.stringify(signals)+';', 'const ASSETS='+JSON.stringify(assets)+';', 'const RULES='+JSON.stringify(rules)+';',
+const code=[health,'const RATES='+JSON.stringify(rates)+';', 'const TERMS='+JSON.stringify(terms)+';', 'const SIGNALS='+JSON.stringify(signals)+';', 'const ASSETS='+JSON.stringify(assets)+';', 'const RULES='+JSON.stringify(rules)+';',
   ...await Promise.all(['ledger','search','hybrid','scope','agent','planner','team','telemetry','worker'].map(x=>read('src/'+x+'.js')))].join('\n');
 await writeFile('dist/server/index.js',code);
 await rm('dist/index.html',{force:true});

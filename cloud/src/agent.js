@@ -82,7 +82,7 @@ async function generate(env,q,e,context,hits,usage,model){
   const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),15000);
   let response;
   try{response=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',redirect:'manual',signal:ctrl.signal,
-    headers:{'Content-Type':'application/json','Accept':'application/json','User-Agent':'OrderLab/1.8','Authorization':'Bearer '+env.DEEPSEEK_API_KEY.trim()},
+    headers:{'Content-Type':'application/json','Accept':'application/json','User-Agent':'OrderLab/1.9','Authorization':'Bearer '+env.DEEPSEEK_API_KEY.trim()},
     body:JSON.stringify({model:selected,messages,thinking:{type:'disabled'},temperature:Number(env.OL_TEMPERATURE||0),response_format:{type:"json_object"},max_tokens:120,stream:false})});
   if(!response.ok){
     const raw=await response.text();
@@ -110,13 +110,15 @@ async function chooseSections(env,body,ctx,e,hits,decision){
   const model=(!decision||decision.policy==='fixed')&&env.OL_EXPERIMENT_MODEL===PRO?PRO:selected;
   if(decision)ctx.sample.route={policy:decision.policy,selected:model,code:decision.code};
   if(body.live===true&&model!=='rules'){
+    span(ctx.sample,'budget');
     if(!env.DEEPSEEK_API_KEY){reason='当前未启用模型';ctx.sample.failure='disabled'}
     else if(!await reserve(ctx,rid)){reason='本次体验的模型额度已用完';ctx.sample.failure='quota'}
     else{
+      span(ctx.sample,'provider');
       calls=1;ctx.sample.external=1;ctx.sample.usage=usage;
       try{
         const generated=await generate(env,q,e,context,hits,usage,model);rawPlan=[...generated.plan];
-        tokens=generated.tokens;mode='deepseek';
+        tokens=generated.tokens;mode='deepseek';ctx.sample.generated=true;
        }catch(err){
         const code=/^provider_\d+_[a-z]+$/.test(err.message)?err.message:err.message==='evidence'?'evidence':/network|connect|fetch/i.test(err.message)?'network':err.name==='AbortError'?'timeout':err.name==='SyntaxError'?'format':'unavailable';
         ctx.sample.failure=code;
@@ -124,6 +126,8 @@ async function chooseSections(env,body,ctx,e,hits,decision){
       }
     }
   }
+  span(ctx.sample,'plan',reason?'fallback':'ok');
+  ctx.sample.planned=true;
   const routing=decision?{...decision,selected:model,actual:mode==='deepseek'?model:'rules',
     fallback:ctx.sample.failure||null}:undefined;
   return {usage,mode,reason,calls,tokens,rawPlan,routing};

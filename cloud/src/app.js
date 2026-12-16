@@ -109,6 +109,8 @@ function show(record){
   if(!record)return;
   const r=record.result,e=r.evidence,stale=e.revision!==db.revision;
   describeRouting(r);
+  $('openTrace').hidden=!r.trace_id;
+  $('openTrace').href=r.trace_id?'/ops#live/'+r.trace_id:'/ops#live';
   txt('source',(r.mode==='deepseek'?'DeepSeek '+(modelLabel[r.model]||'')+' 核验':'规则核验')+' · 版本 '+e.revision);
   txt('reply',(stale?'历史快照，账本已更新。\n':'')+(r.reason?r.reason+'，已改用规则核验。\n':'')+r.answer);
   const list=$('evidence');list.replaceChildren();
@@ -204,7 +206,7 @@ function render(){
 }
 async function api(path,body){
   const response=await fetch('/api/'+path,{method:body?'POST':'GET',cache:'no-store',headers:{'X-Lab-Key':session,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(24000)});
-  const res=await response.json();if(!response.ok){const e=Error(res.error||'请求失败');e.known=response.status<500;e.options=res.options;throw e}return res;
+  const res=await response.json();if(!response.ok){const e=Error(res.error||'请求失败');e.known=response.status<500;e.options=res.options;e.trace=response.headers.get('X-OrderLab-Trace');throw e}return res;
 }
 function remember(p){
   pending=p;$('pending').hidden=!p;
@@ -216,9 +218,14 @@ async function load(){
 async function run(fn){
   if(locked)return;locked=true;$('error').hidden=true;disable();
   try{await fn()}catch(e){
-    if(e.options){remember(null);askForDetail(e);return}
+    const addLink=id=>{
+      if(!/^[0-9a-f-]{36}$/.test(e.trace))return;
+      const link=mk('a',' 查看问答追踪 →');link.href='/ops#live/'+e.trace;$(id).append(link);
+    };
+    if(e.options){remember(null);askForDetail(e);addLink('clarify');return}
     if(e.known){remember(null);try{await load()}catch{}$('answer').hidden=true}
     fail(e.known?e.message:'未收到完整响应。请刷新账本，或使用原请求号重试。');
+    addLink('error');
     if(!db){txt('connection','账户连接中断');$('pending').hidden=false;$('retry').hidden=!pending}
   }finally{locked=false;disable()}
 }

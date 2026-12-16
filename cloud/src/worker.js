@@ -1,4 +1,4 @@
-const TTL=86400000,VERSION='1.8.0';
+const TTL=86400000,VERSION='1.9.0';
 const digest=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),n=>n.toString(16).padStart(2,'0')).join('');
 const sql=(db,s,...params)=>params.length?db.prepare(s).bind(...params):db.prepare(s);
 const headers={'cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer','x-robots-tag':'noindex'};
@@ -63,26 +63,36 @@ async function writeOrder(ctx,env,action,body,fp){
 async function ask(ctx,env,body,fp){
   const {db,id,now}=ctx, rid=body.request_id;
   ctx.steps=[];
+  const stage=name=>span(ctx.sample,name);
+  stage('snapshot');
   const row=await readStep(ctx,'snapshot',()=>loadLab(ctx));
+  stage('guard');
   if(env.OL_ARCHIVE){intent(body.question,body.order_id);selectOrder(row.lab,body.order_id)}
   else inspectQuestion(body,row.lab,env.OL_RAG_V14);
   ctx.steps.push({name:'guard',state:'ok'});
+  stage('dedup');
   const found=await sql(db,'SELECT digest,outcome FROM requests WHERE lab=? AND rid=?',id,rid).first();
   if(found){
     requireThat(found.digest===fp,'请求内容冲突',409);
     requireThat(found.outcome,'问答仍在处理，请稍后刷新记录',409);
     ctx.sample.replay=true;
+    stage('respond');
     return json({record:JSON.parse(found.outcome),replayed:true,state:await snapshot(ctx,env,row)});
   }
   requireThat(row.rev===body.revision,'订单已变化，请刷新后重试',409);
+  stage('resolve');
   ctx.context=await readStep(ctx,'resolve',()=>resolve(ctx,body,row.rev));
+  stage('audit');
   requireThat(row.lab.ledger.length===row.rev,'账本版本不一致。',409);
   audit(row.lab);
+  stage('reserve');
   const hold=await sql(db,'INSERT OR IGNORE INTO requests(lab,rid,digest,created) SELECT ?,?,?,? WHERE (SELECT count(*) FROM requests WHERE lab=?)<60',id,rid,fp,now,id).run();
   requireThat(hold.meta.changes===1,'重复请求或本次体验已达 60 条问答，请刷新记录',409);
   let result;
   try{
     result=await (env.OL_ARCHIVE?archivedAssistant:assistant)(env,row.lab,body,ctx);
+    stage('persist');
+    result.result.trace_id=ctx.sample.trace_id;
     ctx.sample.tools=result.result.metrics.tool_calls;
     ctx.sample.retries=result.result.metrics.retries;
     ctx.sample.adjusted=result.result.steps?.some(s=>s.state==='replan');
@@ -92,6 +102,7 @@ async function ask(ctx,env,body,fp){
     await sql(db,'DELETE FROM requests WHERE lab=? AND rid=? AND digest=? AND outcome IS NULL',id,rid,fp).run();
     throw err;
   }
+  stage('respond');
   return json({record:result,replayed:false,state:await snapshot(ctx,env,await loadLab(ctx))});
 }
 async function serve(req,env,sample){
@@ -118,6 +129,7 @@ async function serve(req,env,sample){
   await limits(ctx,write);
   if(path==='/api/metrics')return readMetrics(ctx);
   if(write&&path!=='/api/reset'){sample.op=path.slice(5);sample.visitor=id}
+  if(sample.op==='ask')initTrace(sample);
   if(!write)return json(await snapshot(ctx,env,await loadLab(ctx)));
   requireThat(req.headers.get('content-type')?.split(';')[0]==='application/json','需使用 JSON 请求',415);
   requireThat(Number(req.headers.get('content-length')||0)<=2048,'请求过长',413);

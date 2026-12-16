@@ -8,6 +8,8 @@ async function readStep(ctx,name,fn){
     }catch(err){
       if(n===2 || err instanceof Problem || !/SQLITE_BUSY|SQLITE_LOCKED|temporarily unavailable|timed out|D1_ERROR:.*overloaded/i.test(err.message))throw err;
       ctx.steps.push({name,state:'retry',attempt:n});
+      ctx.sample.retries=(ctx.sample.retries||0)+1;
+      span(ctx.sample,name,'retry');
       await new Promise(ok=>setTimeout(ok,25));
     }
   }
@@ -112,6 +114,8 @@ function confirmReleases(order,rows){
 async function assistant(env,lab,body,ctx){
   const {order_id:oid,compare_order_id:other,question:q,request_id:rid}=body;
   const start=ctx.now,context=ctx.context,steps=ctx.steps,events=[];
+  const stage=(name,state)=>span(ctx.sample,name,state);
+  stage('decompose');
   const task=plannerTask(q,context,env.OL_RAG_V14,env.OL_PLAN_V16);
   const {scope,normalized,expanded,required,goals}=task;
   const handoffs=[];
@@ -121,24 +125,29 @@ async function assistant(env,lab,body,ctx){
   const ids=other?[oid,other]:[oid];
   const call=(name,args,fn)=>{
     const output=fn();
-    events.push({name,args,output,ok:true});
+    events.push({name,args,output,ok:true});ctx.sample.tools=events.length;
     steps.push({name,state:'ok',order_id:args.order_id});
     return output;
   };
   steps.push({name:'decompose',state:'ok',sections:required});
+  stage('orders');
   const orders=ids.map(order_id=>call('lookup_order',{order_id},()=>publicOrder(selectOrder(lab,order_id))));
+  stage('retrieve');
   const {result,candidates,hits}=retrievalAgent(task,orders);
   report('retrieval','select','命中 '+hits.length+' 条规则');
   steps.push({name:'retrieve',state:hits.length?'ok':'fallback',ids:hits.map(h=>h.id)});
   // Only this planner step can spend the model allowance. The worker already audited the snapshot.
   if(other)context.peerStatus=orders[1].status;
   const request=scope?.excluded?{...body,question:scope.positive}:body;
+  stage('route',hits.length?'ok':'fallback');
   const decision=routingDecision(body,task);
   const {usage,mode,reason,calls,tokens,rawPlan,plan,routing}=await plannerAgent(task,q,context.previous,orders,
     ()=>chooseSections(env,request,ctx,{order:orders[0]},hits,decision));
   report('planner','plan',mode==='deepseek'?'模型选择核验项':reason?'模型不可用，规则接管':'规则规划');
   const adjusted=!!rawPlan&&rawPlan.join()!==plan.join();
   steps.push({name:'plan',state:reason?'fallback':adjusted?'replan':'ok',sections:plan});
+  ctx.sample.adjusted=adjusted;
+  stage('rules',adjusted?'adjusted':'ok');
   const lookup=refs=>call('lookup_rule',{ids:refs.map(r=>r.id)},()=>({
     rule_id:refs[0].rule_id,text:refs.map(r=>'['+r.id+'] '+r.text).join(' ')
   }));
@@ -146,6 +155,7 @@ async function assistant(env,lab,body,ctx){
     required:Object.freeze(required),plan:Object.freeze(plan)});
   let refs=ruleAgent(task,orders,hits,plan);
   lookup(refs);
+  stage('ledger');
   const {snapshots,summary}=ledgerAgent(lab,ids,orders,plan,call);
   report('ledger','read','读取 '+ids.length+' 笔订单 · 账本版本 '+mission.revision);
   let claims=ledgerClaims(goals,snapshots);
@@ -159,12 +169,16 @@ async function assistant(env,lab,body,ctx){
       const action=harness(draft,rounds);
       if(action==='single')break;
     }
+    stage('critic');
+    ctx.sample.rounds=rounds;ctx.sample.approved=false;
     review=criticAgent(mission,draft);
     if(review.ok){
+      ctx.sample.approved=true;
       report('critic','approve','从 '+review.checked+' 条流水独立复算，通过');
       break;
     }
     requireThat(rounds===1,'补查后证据仍不充分，已停止回答。',409);
+    stage('repair','retry');
     report('critic','return','缺少规则 '+review.missingRules.length+' 条，计算 '+review.missingFacts.length+' 项');
     report('supervisor','retry','仅补查缺项，不再次调用模型');
     if(review.missingRules.length){
@@ -178,6 +192,7 @@ async function assistant(env,lab,body,ctx){
     }
   }
   requireThat(calls<=1&&(review?.ok===true||(harness&&review===undefined)),'协作流程未通过核验。',409);
+  stage('compose');
   report('supervisor','finish','复核 '+(review?rounds:0)+' 轮 · 模型请求 '+calls+' 次');
   const parts=[],each=other?plan.filter(k=>!['balance','fees'].includes(k)):plan;
   if(goals.length)parts.push(renderClaims(claims,orders));

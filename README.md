@@ -1,10 +1,18 @@
 # Order Lab · 模拟订单核验与只读 AI 助手
 
-**v1.8.0**　Cloudflare Workers · D1 · Python 3.12 · FastAPI · SQLite · LangGraph · LangChain · pytest · Playwright
+**v1.9.0**　Cloudflare Workers · D1 · Python 3.12 · FastAPI · SQLite · LangGraph · LangChain · pytest · Playwright
 
 [**在线体验**](https://order-lab-replay.fanghao378077.chatgpt.site/) · [**运行监控**](https://order-lab-replay.fanghao378077.chatgpt.site/ops) · [**真实模型评测**](https://order-lab-replay.fanghao378077.chatgpt.site/ops#models) · [交易逻辑](orderlab/domain.py) · [只读工具](orderlab/agent.py) · [评测题库](bench/cases.json) · [MIT](LICENSE)
 
 按限价 10 元买入 100 股，冻结 1,000 元。40 股以 9.80 元成交，撤单时只退 600 元。成交支出 392 元，另外 8 元在成交时已经释放。Order Lab 把这笔账落实到逐笔流水，让助手引用证据解释金额，并支持脱离服务独立复算。
+
+## v1.9 · 模型超时了，为什么界面显示成功？
+
+[打开 Agent 追踪](https://order-lab-replay.fanghao378077.chatgpt.site/ops#live) · [指标与排查说明](docs/Observability-v1.9.md) · [故障测试](cloud/bench/observability.mjs) · [维护者汇总](cloud/bench/agent-health.mjs)
+
+点击「查看故障演练」，打开 `demo-09`。模型超时后规则接管，独立复核通过，HTTP 仍然是 200。追踪页把业务完成、模型计划有效率和回退分开统计，能从告警查到每个阶段的耗时、用量和复核结果。演练使用 10 条模拟记录，不占模型额度。
+
+运行工作台的双单示例，点「查看本次问答追踪」即可查看自己的记录。页面仅展示当前模拟账户的数据。维护者可另行汇总脱敏的 Worker 事件。
 
 ## v1.8 · 哪些问题值得调用模型？
 

@@ -1,9 +1,11 @@
 """Run the actual Node Worker on ephemeral SQLite. Never use the deployed database."""
+from collections import deque
 import copy
 import json
 from pathlib import Path
 import shutil
 import subprocess
+from threading import Thread
 
 import pytest
 from playwright.sync_api import expect
@@ -21,6 +23,9 @@ def cloud():
     try:
         url = app.stdout.readline().strip().removeprefix("Local: ")
         assert url.startswith("http://127.0.0.1:")
+        # The Worker logs one structured event per ask. Drain the pipe even on a small Windows buffer.
+        drain = Thread(target=deque, args=(app.stdout, 0), daemon=True)
+        drain.start()
         yield url
     finally:
         app.terminate()
@@ -202,6 +207,81 @@ def test_pair_workbench(cloud, browser, tmp_path, width):
         assert all(x["calls"] == 0 for x in paired["sample"]["guards"])
         page.locator('.switch [href="#mine"]').click()
         expect(page.locator("#refresh")).to_be_enabled()
+        assert not errors
+    finally:
+        context.close()
+
+
+@pytest.mark.parametrize("width", [375, 1280])
+def test_agent_traces(cloud, browser, width):
+    context = browser.new_context(viewport={"width": width, "height": 880}, locale="zh-CN")
+    page = context.new_page()
+    errors, metrics = [], []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.set_default_timeout(6000)
+    page.clock.install()
+
+    def observe(route):
+        metrics.append(route.request.url)
+        if len(metrics) == 2:
+            route.fulfill(status=503, body="offline")
+        else:
+            route.continue_()
+
+    page.route("**/api/metrics", observe)
+    try:
+        page.goto(cloud)
+        expect(page.locator("#verified")).to_contain_text("资金守恒")
+        page.locator("#examplePair").click()
+        page.locator("#accept").click()
+        expect(page.locator("#reply")).to_contain_text("612.00")
+        ref = page.locator("#openTrace").get_attribute("href")
+        assert ref.startswith("/ops#live/")
+        page.locator("#openTrace").click()
+        expect(page.locator("#tracePanel code")).to_have_text(ref.split("/")[-1])
+        expect(page.locator("#tracePanel")).to_contain_text("独立复核")
+        expect(page.locator("#traceList button")).to_have_count(1)
+        expect(page.locator("#liveStats")).to_contain_text("—")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.clock.fast_forward(16000)
+        expect(page.locator("#feedWarning")).to_contain_text("保留上一次快照")
+        expect(page.locator("#traceList button")).to_have_count(1)
+        page.clock.fast_forward(16000)
+        assert len(metrics) == 2
+        page.clock.fast_forward(16000)
+        expect(page.locator("#feedWarning")).to_be_hidden()
+        expect(page.locator("#feedState")).to_contain_text("当前账户")
+        page.locator("#pauseLive").click()
+        page.clock.fast_forward(32000)
+        assert len(metrics) == 3
+        page.locator("#practice").click()
+        expect(page.locator("#feedState")).to_contain_text("模拟数据")
+        expect(page.locator("#traceList button")).to_have_count(10)
+        page.locator("#showAlarm").click()
+        expect(page.locator("#traceList button")).to_have_count(6)
+        page.locator("#traceList button", has_text="模型超时").click()
+        expect(page.locator("#tracePanel")).to_contain_text("Pro → 规则")
+        expect(page.locator("#tracePanel")).to_contain_text("未计入费用")
+        expect(page.locator("#stages")).to_contain_text("请求模型")
+        page.locator("#traceList button", has_text="处理失败").click()
+        expect(page.locator("#tracePanel")).to_contain_text("执行中止于独立复核")
+        page.locator("#traceFilter").select_option("external")
+        expect(page.locator("#traceList button")).to_have_count(5)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        with page.expect_download() as download:
+            page.locator("#save").click()
+        payload = json.loads(download.value.path().read_text(encoding="utf8"))
+        assert payload["source"] == "synthetic"
+        assert (payload["agent"]["valid"], payload["agent"]["calls"]) == (2, 5)
+        page.clock.fast_forward(32000)
+        assert len(metrics) == 3
+        page.locator("#practice").click()
+        expect(page.locator("#traceList button")).to_have_count(1)
+        expect(page.locator("#tracePanel code")).to_have_text(ref.split("/")[-1])
+        page.locator('.switch [href="#routing"]').click()
+        expect(page.locator("#routing")).to_be_visible()
+        page.clock.fast_forward(31000)
+        assert len(metrics) == 4
         assert not errors
     finally:
         context.close()
