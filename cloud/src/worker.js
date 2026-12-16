@@ -1,4 +1,4 @@
-const TTL=86400000,VERSION='1.3.0';
+const TTL=86400000,VERSION='1.4.0';
 const digest=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),n=>n.toString(16).padStart(2,'0')).join('');
 const sql=(db,s,...params)=>params.length?db.prepare(s).bind(...params):db.prepare(s);
 const headers={'cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer','x-robots-tag':'noindex'};
@@ -20,6 +20,7 @@ async function limits(ctx,write){
   const n=await sql(db,'INSERT INTO windows(k,hits,expires) VALUES(?,1,?) ON CONFLICT(k) DO UPDATE SET hits=hits+1 RETURNING hits',
     network+(write?'w':'r')+Math.floor(now/60000),now+120000).first();
   requireThat(n.hits<=(write?45:120),'操作过于频繁，请稍后重试',429);
+  ctx.sample.clean=n.hits===1;
   if(n.hits===1){
     await db.batch([
       sql(db,'DELETE FROM windows WHERE expires<?',now),
@@ -47,6 +48,7 @@ async function writeOrder(ctx,env,action,body,fp){
     const prev=lab.seen.find(e=>e.r===body.request_id);
     if(prev){
       requireThat(prev.f===fp,'相同请求号的参数不一致',409);
+      ctx.sample.replay=true;
       return json({state:await snapshot(ctx,env,row),order_id:prev.o,replayed:true});
     }
     requireThat(body.revision===rev,'账本已有更新，请刷新后确认当前状态',409);
@@ -69,6 +71,7 @@ async function ask(ctx,env,body,fp){
   if(found){
     requireThat(found.digest===fp,'请求内容冲突',409);
     requireThat(found.outcome,'问答仍在处理，请稍后刷新记录',409);
+    ctx.sample.replay=true;
     return json({record:JSON.parse(found.outcome),replayed:true,state:await snapshot(ctx,env,row)});
   }
   requireThat(row.rev===body.revision,'订单已变化，请刷新后重试',409);
@@ -80,6 +83,9 @@ async function ask(ctx,env,body,fp){
   let result;
   try{
     result=await (env.OL_ARCHIVE?archivedAssistant:assistant)(env,row.lab,body,ctx);
+    ctx.sample.tools=result.result.metrics.tool_calls;
+    ctx.sample.retries=result.result.metrics.retries;
+    ctx.sample.adjusted=result.result.steps?.some(s=>s.state==='replan');
     const saved=await sql(db,'UPDATE requests SET outcome=? WHERE lab=? AND rid=? AND digest=? AND outcome IS NULL',JSON.stringify(result),id,rid,fp).run();
     requireThat(saved.meta.changes===1,'会话已重置，请重新查询。',409);
   }catch(err){
@@ -88,7 +94,7 @@ async function ask(ctx,env,body,fp){
   }
   return json({record:result,replayed:false,state:await snapshot(ctx,env,await loadLab(ctx))});
 }
-async function serve(req,env){
+async function serve(req,env,sample){
   const url=new URL(req.url),path=url.pathname,method=req.method,db=env.DB;
   if(Object.hasOwn(ASSETS,path)&&['GET','HEAD'].includes(method)){
     const mime=path.endsWith('.js')?'text/javascript':path.endsWith('.css')?'text/css':'text/html';
@@ -101,15 +107,17 @@ async function serve(req,env){
     return json({version:VERSION,ok:true,model:!!env.DEEPSEEK_API_KEY});
   }
   const write=method==='POST';
-  requireThat((method==='GET'&&path==='/api/state')||(write&&['/api/submit','/api/fill','/api/cancel','/api/ask','/api/reset'].includes(path)),'接口不存在',404);
+  requireThat((method==='GET'&&['/api/state','/api/metrics'].includes(path))||(write&&['/api/submit','/api/fill','/api/cancel','/api/ask','/api/reset'].includes(path)),'接口不存在',404);
   const key=req.headers.get('x-lab-key')||'';
   requireThat(/^[a-f0-9]{64}$/.test(key),'请使用本页独立体验账户',401);
   requireThat(!req.headers.get('origin')||req.headers.get('origin')===url.origin,'请从当前站点操作',403);
   const now=Date.now(),day=new Date(now+8*3600000).toISOString().slice(0,10);
   const id=await digest('ol1.'+key);
   const network=await digest(day+'|'+(req.headers.get('cf-connecting-ip')||req.headers.get('oai-authenticated-user-id')||id));
-  const ctx={db,now,day,id,network};
+  const ctx={db,now,day,id,network,sample};
   await limits(ctx,write);
+  if(path==='/api/metrics')return readMetrics(ctx);
+  if(write&&path!=='/api/reset'){sample.op=path.slice(5);sample.visitor=id}
   if(!write)return json(await snapshot(ctx,env,await loadLab(ctx)));
   requireThat(req.headers.get('content-type')?.split(';')[0]==='application/json','需使用 JSON 请求',415);
   requireThat(Number(req.headers.get('content-length')||0)<=2048,'请求过长',413);
@@ -119,17 +127,10 @@ async function serve(req,env){
   try{body=JSON.parse(raw)}catch{throw new Problem(400,'请求格式错误')}
   requireThat(typeof body?.request_id==='string'&&/^[a-zA-Z0-9-]{12,64}$/.test(body.request_id),'无效请求号');
   if(path==='/api/reset'){
-    await db.batch([sql(db,'DELETE FROM labs WHERE id=?',id),sql(db,'DELETE FROM requests WHERE lab=?',id)]);
+    await db.batch([sql(db,'DELETE FROM labs WHERE id=?',id),sql(db,'DELETE FROM requests WHERE lab=?',id),sql(db,'DELETE FROM observations WHERE lab=?',id)]);
     return json({ok:true});
   }
   const fp=await digest(path+'|'+raw);
   return path==='/api/ask'?ask(ctx,env,body,fp):writeOrder(ctx,env,path.split('/')[2],body,fp);
 }
-export default {async fetch(req,env){
-  try{return await serve(req,env)}
-  catch(e){
-    if(e instanceof Problem)return json({error:e.message,options:e.options},e.status);
-    console.error('orderlab_unavailable',e?.name,String(e?.message||'').includes('no such table')?'schema':'runtime');
-    return json({error:'服务暂时不可用，请稍后刷新。'},503);
-  }
-}};
+export default {fetch:handleRequest};

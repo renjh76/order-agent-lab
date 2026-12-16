@@ -17,8 +17,9 @@ assets['/evaluation']=comparison(assets['/']);
 const rules=JSON.parse(await read('src/rulebook.json'));
 const signals=JSON.parse(await read('src/intent_signals.json'));
 const terms=JSON.parse(await read('src/query_terms.json'));
-const code=['const TERMS='+JSON.stringify(terms)+';', 'const SIGNALS='+JSON.stringify(signals)+';', 'const ASSETS='+JSON.stringify(assets)+';', 'const RULES='+JSON.stringify(rules)+';',
-  ...await Promise.all(['ledger','search','hybrid','agent','planner','worker'].map(x=>read('src/'+x+'.js')))].join('\n');
+const rates=JSON.parse(await read('src/rates.json'));
+const code=['const RATES='+JSON.stringify(rates)+';', 'const TERMS='+JSON.stringify(terms)+';', 'const SIGNALS='+JSON.stringify(signals)+';', 'const ASSETS='+JSON.stringify(assets)+';', 'const RULES='+JSON.stringify(rules)+';',
+  ...await Promise.all(['ledger','search','hybrid','agent','planner','telemetry','worker'].map(x=>read('src/'+x+'.js')))].join('\n');
 await writeFile('dist/server/index.js',code);
 await rm('dist/index.html',{force:true});
 await import('./scripts/validate-artifact.mjs');

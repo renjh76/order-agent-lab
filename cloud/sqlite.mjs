@@ -2,7 +2,8 @@ import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
 export function localDB(){
  const raw=new DatabaseSync(':memory:');
- raw.exec(readFileSync(new URL('./drizzle/0000_sandbox.sql',import.meta.url),'utf8'));
+ const journal=JSON.parse(readFileSync(new URL('./drizzle/meta/_journal.json',import.meta.url),'utf8'));
+ for(const {tag} of journal.entries)raw.exec(readFileSync(new URL('./drizzle/'+tag+'.sql',import.meta.url),'utf8'));
  const prepare=s=>{
    const q=raw.prepare(s);
    function bind(...args){
