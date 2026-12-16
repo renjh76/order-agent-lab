@@ -194,7 +194,7 @@ class Assistant:
         """The regular assistant fails closed on every unsuccessful tool call."""
         return any(not event['ok'] for event in events)
 
-    def ask(self, question: str, order_id: str | None = None):
+    def ask(self, question: str, order_id: str | None = None, *, rule_context=()):
         started = time.perf_counter()
         events, citations = [], []
         snapshot = None
@@ -300,7 +300,8 @@ class Assistant:
             if model is None:
                 model = live_model()
             model = model.bind_tools(tools)
-            messages = [SystemMessage(content=PROMPT+f'\n本次只允许查询订单：{order_id}'),HumanMessage(content=question)]
+            grounding = "".join(f"\n规则片段 [{item['rule_id']}/{item['id']}] {item['text']}" for item in rule_context)
+            messages = [SystemMessage(content=PROMPT+grounding+f'\n本次只允许查询订单：{order_id}'),HumanMessage(content=question)]
             for _ in range(self.max_model_calls):
                 if time.perf_counter()-started > self.deadline_s:
                     return finish('budget_exceeded','请求达到时间预算，已停止继续调用；请缩小问题范围。')

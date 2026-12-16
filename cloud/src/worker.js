@@ -1,4 +1,4 @@
-const TTL=86400000,VERSION='1.0.0';
+const TTL=86400000,VERSION='1.1.0';
 const digest=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),n=>n.toString(16).padStart(2,'0')).join('');
 const sql=(db,s,...params)=>params.length?db.prepare(s).bind(...params):db.prepare(s);
 const headers={'cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer','x-robots-tag':'noindex'};
@@ -69,6 +69,7 @@ async function ask(ctx,env,body,fp){
     return json({record:JSON.parse(found.outcome),replayed:true,state:await snapshot(ctx,env,row)});
   }
   requireThat(row.rev===body.revision,'订单已变化，请刷新后重试',409);
+  ctx.context=await resolve(ctx,body,row.rev);
   const hold=await sql(db,'INSERT OR IGNORE INTO requests(lab,rid,digest,created) SELECT ?,?,?,? WHERE (SELECT count(*) FROM requests WHERE lab=?)<60',id,rid,fp,now,id).run();
   requireThat(hold.meta.changes===1,'重复请求或本次体验已达 60 条问答，请刷新记录',409);
   const result=await assistant(env,row.lab,body,ctx);

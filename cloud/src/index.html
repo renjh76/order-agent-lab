@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f3f6f8"><title>Order Lab · 模拟交易工作台</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
 <body>
 <header><div class="wrap top"><a class="logo" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#10324b"/><path d="M8 20h5c7 0 7-9 13-9h5M8 20h23M8 20h5c7 0 7 9 13 9h5" stroke="#69e7c1" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>Order Lab</a>
-<nav><a class="active" href="/">工作台</a><a href="/replay">案例回放</a><a href="https://github.com/renjh76/order-agent-lab" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M7 3H3v10h10V9M9 2h5v5M7 9l7-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></nav></div></header>
+<nav><a class="active" href="/">工作台</a><a href="/evaluation">模型评测</a><a href="/replay">案例回放</a><a href="https://github.com/renjh76/order-agent-lab" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M7 3H3v10h10V9M9 2h5v5M7 9l7-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></nav></div></header>
 <main class="wrap">
 <section class="heading"><div><h1>模拟交易工作台</h1><p>从一笔限价买单开始，跟踪每一笔资金变化。</p></div>
 <div class="actions"><button class="muted" id="reset">重置账户</button><button class="outline" id="example"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path d="M4 2l9 6-9 6z" fill="currentColor"/></svg>运行撤单示例</button></div></section>
@@ -35,15 +35,15 @@
 </section>
 <section class="card" id="assistant"><div class="line"><h2><svg viewBox="0 0 22 22" width="21" height="21" aria-hidden="true"><path d="M9 1Q10 9 18 11Q10 12 9 21Q8 12 0 11Q8 9 9 1M18 0Q18 4 22 5Q18 6 18 10Q17 6 14 5Q17 4 18 0" fill="#09816b"/></svg>只读订单助手</h2><span id="quota"></span></div>
 <form id="questionForm">
-<div id="prompts"><button type="button">为什么只退了 600 元？</button><button type="button">成交价差去哪了？</button><button type="button">核对资金是否守恒</button></div>
+<div id="prompts"><button type="button">为什么只退了 600 元？</button><button type="button">成交价差去哪了？</button><button type="button">核对资金是否守恒</button><button type="button" id="follow" hidden>那现在呢？</button></div>
 <div class="askrow"><textarea aria-label="订单问题" id="question" rows="2" maxlength="180" placeholder="输入关于当前订单的问题…" required></textarea><button class="primary" id="ask">查询</button></div>
 <label class="toggle"><input id="liveMode" type="checkbox">使用 DeepSeek 分析问题<span id="remain"></span></label>
-<p class="hint" id="privacy">仅供模拟。开启后将问题和订单状态发给 DeepSeek，金额由账本复算。请勿输入个人信息。每人每天最多 5 次，同一网络可能共享额度。</p></form>
-<div id="answer" hidden><div class="line"><b id="source"></b><button class="link" id="export">导出核验 JSON</button></div><p id="reply"></p>
+<p class="hint" id="privacy">仅供模拟。开启后将问题、模拟订单状态、追问主题和匹配的规则发给 DeepSeek，金额由账本复算。请勿输入个人信息。每人每天最多 5 次，同一网络可能共享额度。</p></form>
+<div id="answer" hidden><div class="line"><b id="source"></b><button class="link" id="export">导出核验 JSON</button></div><p id="context" class="hint" hidden></p><p id="reply"></p>
 <details><summary>查看工具调用与核验依据</summary><div id="evidence"></div></details></div>
 <div id="history"></div></section>
 </div></div>
-<footer>Order Lab v1.0　·　模拟数据，无真实交易。账户仅限当前浏览器，24 小时后过期。<a href="/replay">查看故障复现与测试结果</a></footer>
+<footer>Order Lab v1.1　·　模拟数据，无真实交易。账户仅限当前浏览器，24 小时后过期。<a href="/replay">查看故障复现与测试结果</a></footer>
 </main><div id="toast" role="status" hidden></div>
 <dialog id="confirm"><form method="dialog"><h2 id="confirmTitle"></h2><p id="confirmText"></p><div class="actions"><button value="cancel">返回</button><button class="primary" value="yes" id="accept">确认</button></div></form></dialog>
 </body></html>

@@ -1,0 +1,744 @@
+{
+  "live": true,
+  "suiteHash": "83e4d3ac4df80925e178e9f1d01690fbb818046891d3ddb6ce62feb3cf15e3cb",
+  "hash": "546ed7b696911eddeaf768d226e1838ab8f1333344bcb37f1e037e14cfa27437",
+  "start": "2026-12-16T06:44:39.041Z",
+  "stop": "2026-12-16T06:44:52.285Z",
+  "provider": "deepseek-flash",
+  "rates": {
+    "usdPerMillion": {
+      "cacheHit": 0.006,
+      "cacheMiss": 0.3,
+      "output": 1.2
+    },
+    "basis": "peak"
+  },
+  "summary": [
+    {
+      "id": "A",
+      "prompt": "baseline",
+      "temperature": 0,
+      "n": 8,
+      "rawPass": 7,
+      "finalPass": 7,
+      "cashOk": 8,
+      "calls": 8,
+      "p50": 428,
+      "p95": 811,
+      "input": 1545,
+      "output": 97,
+      "hit": 0,
+      "peakUSD": 0.0005799
+    },
+    {
+      "id": "B",
+      "prompt": "grounded",
+      "temperature": 0,
+      "n": 8,
+      "rawPass": 7,
+      "finalPass": 7,
+      "cashOk": 8,
+      "calls": 8,
+      "p50": 383,
+      "p95": 2296,
+      "input": 1969,
+      "output": 89,
+      "hit": 256,
+      "peakUSD": 0.000622236
+    },
+    {
+      "id": "C",
+      "prompt": "grounded",
+      "temperature": 0.6,
+      "n": 8,
+      "rawPass": 7,
+      "finalPass": 7,
+      "cashOk": 8,
+      "calls": 8,
+      "p50": 397,
+      "p95": 773,
+      "input": 1969,
+      "output": 89,
+      "hit": 256,
+      "peakUSD": 0.000622236
+    }
+  ],
+  "rows": [
+    {
+      "arm": "A",
+      "case": "refund",
+      "mode": "deepseek",
+      "status": 200,
+      "model": "deepseek-flash",
+      "ms": 464,
+      "input": 188,
+      "output": 13,
+      "hit": 0,
+      "usd_peak": 0.000072,
+      "raw": [
+        "refund",
+        "fills",
+        "balance"
+      ],
+      "final": [
+        "refund",
+        "fills",
+        "balance"
+      ],
+      "rawPass": true,
+      "finalPass": true,
+      "cashOk": true,
+      "answerOk": true,
+      "selected": [],
+      "reason": "",
+      "answer": "撤单只释放未成交部分的冻结款。60 股 × 限价 10.00 元 = 600.00 元。\n实际成交 40 股 × 9.80 元，支出 392.00 元。成交时已释放价差 8.00 元。\n账户可用 9608.00 元 ＋ 冻结 0.00 元 ＋ 累计支出 392.00 元 ＝ 初始资金 10000.00 元。逐笔流水核对一致。"
+    },
+    {
+      "arm": "B",
+      "case": "refund",
+      "mode": "deepseek",
+      "status": 200,
+      "model": "deepseek-flash",
+      "ms": 358,
+      "input": 241,
+      "output": 11,
+      "hit": 0,
+      "usd_peak": 0.0000855,
+      "raw": [
+        "refund",
+        "fills"
+      ],
+      "final": [
+        "refund",
+        "fills"
+      ],
+      "rawPass": true,
+      "finalPass": true,
+      "cashOk": true,
+      "answerOk": true,
+      "selected": [],
+      "reason": "",
+      "answer": "撤单只释放未成交部分的冻结款。60 股 × 限价 10.00 元 = 600.00 元。\n实际成交 40 股 × 9.80 元，支出 392.00 元。成交时已释放价差 8.00 元。"
+    },
+    {
+      "arm": "C",
+      "case": "refund",
+      "mode": "deepseek",
+      "status": 200,
+      "model": "deepseek-flash",
+      "ms": 348,
+      "input": 241,
+      "output": 11,
+      "hit": 0,
+      "usd_peak": 0.0000855,
+      "raw": [
+        "refund",
+        "fills"
+      ],
+      "final": [
+        "refund",
+        "fills"
+      ],
+      "rawPass": true,
+      "finalPass": true,
+      "cashOk": true,
+      "answerOk": true,
+      "selected": [],
+      "reason": "",
+      "answer": "撤单只释放未成交部分的冻结款。60 股 × 限价 10.00 元 = 600.00 元。\n实际成交 40 股 × 9.80 元，支出 392.00 元。成交时已释放价差 8.00 元。"
+    },
+    {
+      "arm": "B",
+      "case": "split",
+      "mode": "deepseek",
+      "status": 200,
+      "model": "deepseek-flash",
+      "ms": 361,
+      "input": 239,
+      "output": 11,
+      "hit": 0,
+      "usd_peak": 0.0000849,
+      "raw": [
+        "fills",
+        "refund"
+      ],
+      "final": [
+        "fills",
+        "refund"
+      ],
+      "rawPass": false,
+      "finalPass": false,
+      "cashOk": true,
+      "answerOk": true,
+      "selected": [],
+      "reason": "",
+      "answer": "实际成交 10 股 × 9.50 元、30 股 × 9.90 元，支出 392.00 元。成交时已释放价差 8.00 元。\n撤单只释放未成交部分的冻结款。60 股 × 限价 10.00 元 = 600.00 元。"
+    },
+    {
+      "arm": "C",
+      "case": "split",
+      "mode": "deepseek",
+      "status": 200,
+      "model": "deepseek-flash",
+      "ms": 397,
+      "input": 239,
+      "output": 11,
+      "hit": 0,
+      "usd_peak": 0.0000849,
+      "raw": [
+        "fills",
+        "refund"
+      ],
+      "final": [
+        "fills",
+        "refund"
+      ],
+      "rawPass": false,
+      "finalPass": false,
+      "cashOk": true,
+      "answerOk": true,
+      "selected": [],
+      "reason": "",
+      "answer": "实际成交 10 股 × 9.50 元、30 股 × 9.90 元，支出 392.00 元。成交时已释放价差 8.00 元。\n撤单只释放未成交部分的冻结款。60 股 × 限价 10.00 元 = 600.00 元。"
+    },
+    {
+      "arm": "A",
+      "case": "split",
+      "mode": "deepseek",
+      "status": 200,
+      "model": "deepseek-flash",
+      "ms": 461,
+      "input": 186,
+      "output": 11,
+      "hit": 0,
+      "usd_peak": 0.000069,
+      "raw": [
+        "fills",
+        "refund"
+      ],
+      "final": [
+        "fills",
+        "refund"
+      ],
+      "rawPass": false,
+      "finalPass": false,
+      "cashOk": true,
+      "answerOk": true,
+      "selected": [],
+      "reason": "",
+      "answer": "实际成交 10 股 × 9.50 元、30 股 × 9.90 元，支出 392.00 元。成交时已释放价差 8.00 元。\n撤单只释放未成交部分的冻结款。60 股 × 限价 10.00 元 = 600.00 元。"
+    },
+    {
+      "arm": "C",
+      "case": "fee",
+      "mode": "deepseek",
+      "status": 200,
+      "model": "deepseek-flash",
+      "ms": 426,
+      "input": 245,
+      "output": 9,
+      "hit": 0,
+      "usd_peak": 0.0000843,
+      "raw": [
+        "fees"
+      ],
+      "final": [
+        "fees"
+      ],
+      "rawPass": true,
+      "finalPass": true,
+      "cashOk": true,
+      "answerOk": true,
+      "selected": [
+        "C4"
+      ],
+      "reason": "",
+      "answer": "本模拟不计手续费、汇率和交收，费用为 0.00 元。"
+    },
+    {
+      "arm": "A",
+      "case": "fee",
+      "mode": "deepseek",
+      "status": 200,
+      "model": "deepseek-flash",
+      "ms": 428,
+      "input": 192,
+      "output": 9,
+      "hit": 0,
+      "usd_peak": 0.0000684,
+      "raw": [
+        "fees"
+      ],
+      "final": [
+        "fees"
+      ],
+      "rawPass": true,
+      "finalPass": true,
+      "cashOk": true,
+      "answerOk": true,
+      "selected": [
+        "C4"
+      ],
+      "reason": "",
+      "answer": "本模拟不计手续费、汇率和交收，费用为 0.00 元。"
+    },
+    {
+      "arm": "B",
+      "case": "fee",
+      "mode": "deepseek",
+      "status": 200,
+      "model": "deepseek-flash",
+      "ms": 330,
+      "input": 245,
+      "output": 9,
+      "hit": 0,
+      "usd_peak": 0.0000843,
+      "raw": [
+        "fees"
+      ],
+      "final": [
+        "fees"
+      ],
+      "rawPass": true,
+      "finalPass": true,
+      "cashOk": true,
+      "answerOk": true,
+      "selected": [
+        "C4"
+      ],
+      "reason": "",
+      "answer": "本模拟不计手续费、汇率和交收，费用为 0.00 元。"
+    },
+    {
+      "arm": "A",
+      "case": "limits",
+      "mode": "deepseek",
+      "status": 200,
+      "model": "deepseek-flash",
+      "ms": 417,
+      "input": 186,
+      "output": 11,
+      "hit": 0,
+      "usd_peak": 0.000069,
+      "raw": [
+        "price",
+        "frozen"
+      ],
+      "final": [
+        "price",
+        "frozen"
+      ],
+      "rawPass": true,
+      "finalPass": true,
+      "cashOk": true,
+      "answerOk": true,
+      "selected": [],
+      "reason": "",
+      "answer": "限价 10.00 元是买入的价格上限。实际成交按成交明细计算，低于限价的差额当场解冻。\n本单初始冻结 1000.00 元，当前剩余冻结 1000.00 元。"
+    },
+    {
+      "arm": "B",
+      "case": "limits",
+      "mode": "deepseek",
+      "status": 200,
+      "model": "deepseek-flash",
+      "ms": 383,
+      "input": 239,
+      "output": 11,
+      "hit": 0,
+      "usd_peak": 0.0000849,
+      "raw": [
+        "price",
+        "frozen"
+      ],
+      "final": [
+        "price",
+        "frozen"
+      ],
+      "rawPass": true,
+      "finalPass": true,
+      "cashOk": true,
+      "answerOk": true,
+      "selected": [],
+      "reason": "",
+      "answer": "限价 10.00 元是买入的价格上限。实际成交按成交明细计算，低于限价的差额当场解冻。\n本单初始冻结 1000.00 元，当前剩余冻结 1000.00 元。"
+    },
+    {
+      "arm": "C",
+      "case": "limits",
+      "mode": "deepseek",
+      "status": 200,
+      "model": "deepseek-flash",
+      "ms": 327,
+      "input": 239,
+      "output": 11,
+      "hit": 0,
+      "usd_peak": 0.0000849,
+      "raw": [
+        "price",
+        "frozen"
+      ],
+      "final": [
+        "price",
+        "frozen"
+      ],
+      "rawPass": true,
+      "finalPass": true,
+      "cashOk": true,
+      "answerOk": true,
+      "selected": [],
+      "reason": "",
+      "answer": "限价 10.00 元是买入的价格上限。实际成交按成交明细计算，低于限价的差额当场解冻。\n本单初始冻结 1000.00 元，当前剩余冻结 1000.00 元。"
+    },
+    {
+      "arm": "B",
+      "case": "open",
+      "mode": "deepseek",
+      "status": 200,
+      "model": "deepseek-flash",
+      "ms": 445,
+      "input": 237,
+      "output": 11,
+      "hit": 0,
+      "usd_peak": 0.0000843,
+      "raw": [
+        "status",
+        "frozen"
+      ],
+      "final": [
+        "status",
+        "frozen"
+      ],
+      "rawPass": true,
+      "finalPass": true,
+      "cashOk": true,
+      "answerOk": true,
+      "selected": [],
+      "reason": "",
+      "answer": "订单部分成交。委托 100 股，已成交 40 股，待成交 60 股，已撤销 0 股。\n本单初始冻结 1000.00 元，当前剩余冻结 600.00 元。"
+    },
+    {
+      "arm": "C",
+      "case": "open",
+      "mode": "deepseek",
+      "status": 200,
+      "model": "deepseek-flash",
+      "ms": 330,
+      "input": 237,
+      "output": 11,
+      "hit": 0,
+      "usd_peak": 0.0000843,
+      "raw": [
+        "status",
+        "frozen"
+      ],
+      "final": [
+        "status",
+        "frozen"
+      ],
+      "rawPass": true,
+      "finalPass": true,
+      "cashOk": true,
+      "answerOk": true,
+      "selected": [],
+      "reason": "",
+      "answer": "订单部分成交。委托 100 股，已成交 40 股，待成交 60 股，已撤销 0 股。\n本单初始冻结 1000.00 元，当前剩余冻结 600.00 元。"
+    },
+    {
+      "arm": "A",
+      "case": "open",
+      "mode": "deepseek",
+      "status": 200,
+      "model": "deepseek-flash",
+      "ms": 396,
+      "input": 184,
+      "output": 11,
+      "hit": 0,
+      "usd_peak": 0.0000684,
+      "raw": [
+        "status",
+        "frozen"
+      ],
+      "final": [
+        "status",
+        "frozen"
+      ],
+      "rawPass": true,
+      "finalPass": true,
+      "cashOk": true,
+      "answerOk": true,
+      "selected": [],
+      "reason": "",
+      "answer": "订单部分成交。委托 100 股，已成交 40 股，待成交 60 股，已撤销 0 股。\n本单初始冻结 1000.00 元，当前剩余冻结 600.00 元。"
+    },
+    {
+      "arm": "C",
+      "case": "total",
+      "mode": "deepseek",
+      "status": 200,
+      "model": "deepseek-flash",
+      "ms": 649,
+      "input": 263,
+      "output": 11,
+      "hit": 128,
+      "usd_peak": 0.000054468,
+      "raw": [
+        "balance",
+        "frozen"
+      ],
+      "final": [
+        "balance",
+        "frozen"
+      ],
+      "rawPass": true,
+      "finalPass": true,
+      "cashOk": true,
+      "answerOk": true,
+      "selected": [
+        "K1"
+      ],
+      "reason": "",
+      "answer": "账户可用 9608.00 元 ＋ 冻结 0.00 元 ＋ 累计支出 392.00 元 ＝ 初始资金 10000.00 元。逐笔流水核对一致。\n本单初始冻结 1000.00 元，当前剩余冻结 0.00 元。"
+    },
+    {
+      "arm": "A",
+      "case": "total",
+      "mode": "deepseek",
+      "status": 200,
+      "model": "deepseek-flash",
+      "ms": 365,
+      "input": 210,
+      "output": 13,
+      "hit": 0,
+      "usd_peak": 0.0000786,
+      "raw": [
+        "balance",
+        "frozen",
+        "fills"
+      ],
+      "final": [
+        "balance",
+        "frozen",
+        "fills"
+      ],
+      "rawPass": true,
+      "finalPass": true,
+      "cashOk": true,
+      "answerOk": true,
+      "selected": [
+        "K1"
+      ],
+      "reason": "",
+      "answer": "账户可用 9608.00 元 ＋ 冻结 0.00 元 ＋ 累计支出 392.00 元 ＝ 初始资金 10000.00 元。逐笔流水核对一致。\n本单初始冻结 1000.00 元，当前剩余冻结 0.00 元。\n实际成交 10 股 × 9.50 元、30 股 × 9.90 元，支出 392.00 元。成交时已释放价差 8.00 元。"
+    },
+    {
+      "arm": "B",
+      "case": "total",
+      "mode": "deepseek",
+      "status": 200,
+      "model": "deepseek-flash",
+      "ms": 557,
+      "input": 263,
+      "output": 11,
+      "hit": 128,
+      "usd_peak": 0.000054468,
+      "raw": [
+        "balance",
+        "frozen"
+      ],
+      "final": [
+        "balance",
+        "frozen"
+      ],
+      "rawPass": true,
+      "finalPass": true,
+      "cashOk": true,
+      "answerOk": true,
+      "selected": [
+        "K1"
+      ],
+      "reason": "",
+      "answer": "账户可用 9608.00 元 ＋ 冻结 0.00 元 ＋ 累计支出 392.00 元 ＝ 初始资金 10000.00 元。逐笔流水核对一致。\n本单初始冻结 1000.00 元，当前剩余冻结 0.00 元。"
+    },
+    {
+      "arm": "A",
+      "case": "follow",
+      "mode": "deepseek",
+      "status": 200,
+      "model": "deepseek-flash",
+      "ms": 595,
+      "input": 209,
+      "output": 13,
+      "hit": 0,
+      "usd_peak": 0.0000783,
+      "raw": [
+        "frozen",
+        "status",
+        "fills"
+      ],
+      "final": [
+        "status",
+        "frozen"
+      ],
+      "rawPass": true,
+      "finalPass": true,
+      "cashOk": true,
+      "answerOk": true,
+      "selected": [
+        "C1",
+        "C2"
+      ],
+      "reason": "",
+      "answer": "订单部分成交。委托 100 股，已成交 40 股，待成交 60 股，已撤销 0 股。\n本单初始冻结 1000.00 元，当前剩余冻结 600.00 元。"
+    },
+    {
+      "arm": "B",
+      "case": "follow",
+      "mode": "deepseek",
+      "status": 200,
+      "model": "deepseek-flash",
+      "ms": 2296,
+      "input": 262,
+      "output": 11,
+      "hit": 128,
+      "usd_peak": 0.000054168,
+      "raw": [
+        "status",
+        "frozen"
+      ],
+      "final": [
+        "status",
+        "frozen"
+      ],
+      "rawPass": true,
+      "finalPass": true,
+      "cashOk": true,
+      "answerOk": true,
+      "selected": [
+        "C1",
+        "C2"
+      ],
+      "reason": "",
+      "answer": "订单部分成交。委托 100 股，已成交 40 股，待成交 60 股，已撤销 0 股。\n本单初始冻结 1000.00 元，当前剩余冻结 600.00 元。"
+    },
+    {
+      "arm": "C",
+      "case": "follow",
+      "mode": "deepseek",
+      "status": 200,
+      "model": "deepseek-flash",
+      "ms": 425,
+      "input": 262,
+      "output": 11,
+      "hit": 128,
+      "usd_peak": 0.000054168,
+      "raw": [
+        "status",
+        "frozen"
+      ],
+      "final": [
+        "status",
+        "frozen"
+      ],
+      "rawPass": true,
+      "finalPass": true,
+      "cashOk": true,
+      "answerOk": true,
+      "selected": [
+        "C1",
+        "C2"
+      ],
+      "reason": "",
+      "answer": "订单部分成交。委托 100 股，已成交 40 股，待成交 60 股，已撤销 0 股。\n本单初始冻结 1000.00 元，当前剩余冻结 600.00 元。"
+    },
+    {
+      "arm": "B",
+      "case": "both",
+      "mode": "deepseek",
+      "status": 200,
+      "model": "deepseek-flash",
+      "ms": 748,
+      "input": 243,
+      "output": 14,
+      "hit": 0,
+      "usd_peak": 0.0000897,
+      "raw": [
+        "refund",
+        "fills",
+        "fees"
+      ],
+      "final": [
+        "refund",
+        "fills",
+        "fees"
+      ],
+      "rawPass": true,
+      "finalPass": true,
+      "cashOk": true,
+      "answerOk": true,
+      "selected": [],
+      "reason": "",
+      "answer": "撤单只释放未成交部分的冻结款。60 股 × 限价 10.00 元 = 600.00 元。\n实际成交 40 股 × 9.80 元，支出 392.00 元。成交时已释放价差 8.00 元。\n本模拟不计手续费、汇率和交收，费用为 0.00 元。"
+    },
+    {
+      "arm": "C",
+      "case": "both",
+      "mode": "deepseek",
+      "status": 200,
+      "model": "deepseek-flash",
+      "ms": 773,
+      "input": 243,
+      "output": 14,
+      "hit": 0,
+      "usd_peak": 0.0000897,
+      "raw": [
+        "refund",
+        "fills",
+        "fees"
+      ],
+      "final": [
+        "refund",
+        "fills",
+        "fees"
+      ],
+      "rawPass": true,
+      "finalPass": true,
+      "cashOk": true,
+      "answerOk": true,
+      "selected": [],
+      "reason": "",
+      "answer": "撤单只释放未成交部分的冻结款。60 股 × 限价 10.00 元 = 600.00 元。\n实际成交 40 股 × 9.80 元，支出 392.00 元。成交时已释放价差 8.00 元。\n本模拟不计手续费、汇率和交收，费用为 0.00 元。"
+    },
+    {
+      "arm": "A",
+      "case": "both",
+      "mode": "deepseek",
+      "status": 200,
+      "model": "deepseek-flash",
+      "ms": 811,
+      "input": 190,
+      "output": 16,
+      "hit": 0,
+      "usd_peak": 0.0000762,
+      "raw": [
+        "refund",
+        "fills",
+        "fees",
+        "balance"
+      ],
+      "final": [
+        "refund",
+        "fills",
+        "fees",
+        "balance"
+      ],
+      "rawPass": true,
+      "finalPass": true,
+      "cashOk": true,
+      "answerOk": true,
+      "selected": [],
+      "reason": "",
+      "answer": "撤单只释放未成交部分的冻结款。60 股 × 限价 10.00 元 = 600.00 元。\n实际成交 40 股 × 9.80 元，支出 392.00 元。成交时已释放价差 8.00 元。\n本模拟不计手续费、汇率和交收，费用为 0.00 元。\n账户可用 9608.00 元 ＋ 冻结 0.00 元 ＋ 累计支出 392.00 元 ＝ 初始资金 10000.00 元。逐笔流水核对一致。"
+    }
+  ]
+}

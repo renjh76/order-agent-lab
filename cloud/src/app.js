@@ -31,11 +31,16 @@ function choose(order){
 }
 function show(record){
   answer=record;$('answer').hidden=!record;
+  $('follow').hidden=!record;
+  $('context').hidden=!record?.result.context?.inherited;
+  if(record?.result.context?.inherited)txt('context',record.result.context.revision_changed?'同单追问 · 已按新的账本重新核验':'同单追问 · 沿用话题并重新核验');
   if(!record)return;
   const r=record.result,e=r.evidence,stale=e.revision!==db.revision;
   txt('source',(r.mode==='deepseek'?'DeepSeek 实时选取核验项':'规则核验')+' · 版本 '+e.revision);
   txt('reply',(stale?'历史快照，账本已更新。\n':'')+(r.reason?r.reason+'，已改用规则核验。\n':'')+r.answer);
   const list=$('evidence');list.replaceChildren();
+  if(r.context?.inherited)list.append(mk('p',r.context.revision_changed?'沿用上一轮话题，已重新读取变化后的账本。':'沿用同一订单最近五分钟内的话题。'));
+  if(r.rules)list.append(mk('p','依据 · '+r.rules.map(h=>h.id+(h.score==null?'（规则校验）':'（检索 '+h.score.toFixed(2)+'）')).join('、')));
   if(r.plan)list.append(mk('p','核验顺序 · '+r.plan.map(k=>({refund:'撤单',fills:'成交',status:'状态',balance:'账户守恒',fees:'费用',price:'限价',frozen:'冻结'}[k])).join(' / ')));
   for(const item of r.events){
     list.append(mk('b',item.name));
@@ -115,6 +120,7 @@ async function run(fn){
 async function act(path,data={},repeat=false){
   if(pending&&!repeat)throw Object.assign(Error('请先确认上一次请求'),{known:false});
   const body=repeat?data:{...data,request_id:crypto.randomUUID(),revision:db.revision};
+  if(!repeat&&path==='ask'&&answer?.order_id===data.order_id)body.previous_run_id=answer.run_id;
   const p={path,body};remember(p);
   const res=await api(path,body);remember(null);
   if(path==='reset'){localStorage.removeItem('ol.selected');await load();return}

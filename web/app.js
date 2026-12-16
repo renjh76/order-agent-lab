@@ -180,6 +180,7 @@ function renderResult(r,orderId,label='本次请求') {
   const evidence=r.evidence,stale=evidence&&(evidence.stale||latest>evidence.revision),subject=evidence?.order?.order_id||orderId;
   showAudit(evidence);
   $('answer-context').textContent=label+(subject?' · '+subject:'')+' · '+(runNames[r.status]||r.status)+(r.replayed?' · 已返回原结果，无新增 API 调用':'')+(stale?' · 此证据已过期，请重新查询':'')+(subject&&subject!==selected?' · 与当前选中订单不同':'');
+  if(r.trace) $('answer-context').textContent+=' · LangGraph '+r.trace.length+' 步'+(r.inherited?' · 同单追问':'')+(r.revision_changed?' · 已更新快照':'')+(r.retrieved?.length?' · '+r.retrieval+' '+r.retrieved.map(x=>x.id).join(' / '):'');
   $('answer-context').className='footnote'+(stale?' bad-text':'');$('answer').textContent=r.answer;$('facts').replaceChildren();$('fact-card').hidden=!evidence;
   if(evidence) {
     const o=evidence.order;
@@ -223,7 +224,7 @@ async function perform(kind,path,body,label) {
 $('order-form').addEventListener('submit',e=>{e.preventDefault();perform('submit','/api/orders',{symbol:$('symbol').value,quantity:Number($('quantity').value),limit_price:$('limit-price').value},'创建委托')});
 $('fill-form').addEventListener('submit',e=>{e.preventDefault();perform('fill','/api/orders/'+selected+'/fills',{quantity:Number($('fill-quantity').value),price:$('fill-price').value},'模拟成交 '+selected)});
 $('cancel-order').onclick=()=>perform('cancel','/api/orders/'+selected+'/cancel',{},'撤单 '+selected);
-$('ask-form').addEventListener('submit',e=>{e.preventDefault();perform('assistant','/api/assistant',{question:$('question').value.replace(/sk-[A-Za-z0-9_-]+/g,'[REDACTED]'),order_id:selected},'订单问答 '+(selected||''))});
+$('ask-form').addEventListener('submit',e=>{e.preventDefault();perform('assistant','/api/assistant',{question:$('question').value.replace(/sk-[A-Za-z0-9_-]+/g,'[REDACTED]'),order_id:selected,previous_run_id:lastDisplay?.[1]===selected?lastDisplay[0].run_id:undefined},'订单问答 '+(selected||''))});
 $('check-connection').onclick=()=>perform('connection','/api/connection-check',{},'模型连接检查');
 $('retry-request').onclick=sendPending;
 function applyFilters() {const before=selected;renderState();if(before!==selected) selectOrder(selected)}

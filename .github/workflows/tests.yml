@@ -21,6 +21,9 @@ jobs:
           cd cloud
           node build.mjs
           node check.mjs ../snapshot.json
+          node bench/experiment.mjs
+          node bench/experiment.mjs --replay
+          cmp bench/retrieval.json ../bench/reference/p1-retrieval.json
           cd ..
           python3 -m tools.verify_export snapshot.json
   container:

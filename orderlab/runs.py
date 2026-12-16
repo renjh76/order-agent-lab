@@ -62,7 +62,7 @@ class RunManager:
             try: self._recover(c); c.commit()
             except Exception: c.rollback(); raise
 
-    def execute(self, request_id, *, kind, question, order_id, mode, model, invoke):
+    def execute(self, request_id, *, kind, question, order_id, mode, model, invoke, previous=None):
         if request_id is None:
             request_id = str(uuid.uuid4())
         if not isinstance(request_id,str) or not re.fullmatch(r'[A-Za-z0-9_.:-]{1,80}', request_id):
@@ -75,6 +75,8 @@ class RunManager:
             raise DomainError('INVALID_ORDER_ID','订单号格式为 O-000001')
         question = redact(question)
         payload = dict(kind=kind,question=question,order_id=order_id,mode=mode,model=model)
+        if previous is not None:
+            payload["previous_run_id"] = previous
         fingerprint = hashlib.sha256(json.dumps(payload,sort_keys=True).encode()).hexdigest()
         reserve = (1 if kind=='connection' else 4) if mode=='deepseek' else 0
         with self.store._connection() as c:

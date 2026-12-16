@@ -1,21 +1,33 @@
 # Order Lab · 模拟订单核验与只读 AI 助手
 
-**v1.0.0**　Cloudflare Workers · D1 · Python 3.12 · FastAPI · SQLite · LangChain · pytest · Playwright
+**v1.1.0**　Cloudflare Workers · D1 · Python 3.12 · FastAPI · SQLite · LangGraph · LangChain · pytest · Playwright
 
-[**在线体验**](https://order-lab-replay.fanghao378077.chatgpt.site/) · [交易逻辑](orderlab/domain.py) · [只读工具](orderlab/agent.py) · [评测题库](bench/cases.json) · [MIT](LICENSE)
+[**在线体验**](https://order-lab-replay.fanghao378077.chatgpt.site/) · [**真实模型评测**](https://order-lab-replay.fanghao378077.chatgpt.site/evaluation) · [交易逻辑](orderlab/domain.py) · [只读工具](orderlab/agent.py) · [评测题库](bench/cases.json) · [MIT](LICENSE)
 
 按限价 10 元买入 100 股，冻结 1,000 元。40 股以 9.80 元成交，撤单时只退 600 元。成交支出 392 元，另外 8 元在成交时已经释放。Order Lab 把这笔账落实到逐笔流水，让助手引用证据解释金额，并支持脱离服务独立复算。
+
+## 从一次多答看模型评测
+
+“两笔各自多少钱成交，返还的差额算在哪里？” 首轮 DeepSeek Flash 实测中，三组配置都额外选择了撤单退款。账本金额正确，答复范围仍然超出了问题。现在助手把成交价差和撤单释放分开处理，分别列出每笔成交的支出。
+
+- **首次实测**　8 道相同的问题，3 组配置，每组 7/8，合计 21/24。实测记录保留原始核验项、答复、耗时与用量。
+- **修正后回放**　把同一批原始核验项送入更新后的程序，24/24 通过。回放使用已知的失败样本，不能估计新问题的通过率。
+- **检索实验**　26 道开发题选阈值，16 道留出题检验。关键词、TF-IDF、BGE 分别完整命中 6、5、8 道。三组均包含 4 道正确拒答。
+
+[逐题对照和费用](https://order-lab-replay.fanghao378077.chatgpt.site/evaluation) · [实验过程与复现](docs/Agent-v1.1.md) · [原始实测记录](cloud/bench/results.json) · [LangGraph 节点](orderlab/workflow.py)
 
 ## 在线操作
 
 打开 [模拟交易工作台](https://order-lab-replay.fanghao378077.chatgpt.site/)，点击「运行撤单示例」，或自行提交一笔限价委托、分笔成交，再撤销剩余数量。示例执行真实的模拟账本写入，默认使用免费规则核验。可选 DeepSeek 分析问题。金额和价格由服务端从订单、成交记录、流水复算。下载的 JSON 可交给 `python -m tools.verify_export 文件名.json` 独立检查。
+
+**验证追问**　提交 100 股、限价 10 元的买单，询问“当前状态和剩余冻结金额？”。让 40 股按 9.80 元成交，在 5 分钟内点击“那现在呢？”并查询。助手会沿用上次的核验主题，重新读取账本，剩余冻结金额从 1,000 元变为 600 元。换单后不会沿用原订单的上下文。
 
 [云端实现及使用边界](cloud/README.md) · [旧版回放和故障示例](https://order-lab-replay.fanghao378077.chatgpt.site/replay) · [自动化测试](https://github.com/renjh76/order-agent-lab/actions)
 
 | 运行方式 | 技术与职责 |
 | --- | --- |
 | 公共工作台 | Worker + D1。匿名浏览器隔离，限额 5 次/访客/日、30 次/全站/日，累计 150 次。 |
-| Python 本地服务 | FastAPI + SQLite + LangChain。在本机运行完整工具调用实验，不要作为多人服务公开。 |
+| Python 本地服务 | FastAPI + SQLite + LangGraph + LangChain。在本机运行完整工具调用实验，不要作为多人服务公开。 |
 | 静态回放 | 浏览器离线展示固定测试样例，不调用模型。 |
 
 ## 其他体验方式
@@ -72,7 +84,7 @@ macOS / Linux 使用 `python3.12 -m venv .venv` 和 `.venv/bin/python`。还可�
 - **证据核验**　`orderlab/audit.py` 以订单和成交明细重建预期流水，区分账户总额与逐单归属。JSON 包含当时的快照，可核对计算一致性，未提供数字签名。
 - **只读助手**　`orderlab/agent.py` 用 LangChain 定义查单、查规则、对账三类工具。交易接口不暴露给模型。助手有调用预算、证据校验与过期提示。离线适配器用于测试，完整应用可选 DeepSeek。
 - **测试与评测**　`tests/` 覆盖业务、HTTP、并发、故障和浏览器行为。58 道独立回归题覆盖 6 类任务，使用固定题库与临时账本。通过数不代表线上模型准确率。
-- **检索实验**　`orderlab/retrieval.py` 使用 TF-IDF 和 SQLite 对 8 个规则片段排序。26 道开发题用于对比阈值和 Top-K，默认助手仍按固定主题查规则。
+- **检索实验**　`orderlab/retrieval.py` 使用 TF-IDF 和 SQLite 对 8 个规则片段排序。26 道开发题用于对比阈值和 Top-K，FastAPI 与公共工作台都把匹配到的规则加入当轮上下文。本地可选经校验的 BGE ONNX 模型。
 
 ## 验证与复现
 

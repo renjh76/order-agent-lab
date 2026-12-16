@@ -1,4 +1,5 @@
 import {readFile,writeFile,mkdir,copyFile,rm} from 'node:fs/promises';
+import {reportHtml} from './bench/report.mjs';
 const read=p=>readFile(p,'utf8');
 await mkdir('dist/server',{recursive:true});
 await mkdir('dist/.openai',{recursive:true});
@@ -8,9 +9,10 @@ await writeFile('dist/.openai/hosting.json',JSON.stringify(config));
 const files={'/':'index.html','/app.js':'app.js','/style.css':'style.css','/replay':'replay.html'};
 const assets={};
 for(const [path,f] of Object.entries(files))assets[path]=await read('src/'+f);
+assets['/evaluation']=reportHtml(assets['/']);
 const rules=JSON.parse(await read('src/rulebook.json'));
 const code=['const ASSETS='+JSON.stringify(assets)+';', 'const RULES='+JSON.stringify(rules)+';',
-  ...await Promise.all(['ledger','agent','worker'].map(x=>read('src/'+x+'.js')))].join('\n');
+  ...await Promise.all(['ledger','search','agent','worker'].map(x=>read('src/'+x+'.js')))].join('\n');
 await writeFile('dist/server/index.js',code);
 await rm('dist/index.html',{force:true});
 await import('./scripts/validate-artifact.mjs');

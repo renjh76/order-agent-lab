@@ -9,7 +9,8 @@ from fastapi.responses import FileResponse, JSONResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from . import __version__
-from .agent import Assistant, deepseek_model, probe_connection
+from .agent import deepseek_model, probe_connection
+from .workflow import build_graph
 from .config import public_config
 from .domain import DomainError, Store
 from .runs import RunManager
@@ -24,6 +25,8 @@ def create_app(db_path=None):
     mode = os.getenv("ORDERLAB_MODE", "offline")
     if mode not in {"offline", "deepseek"}:
         raise ValueError("Use offline or deepseek")
+
+    graph = build_graph(store, runs, mode)
 
     @app.exception_handler(DomainError)
     async def domain_error(request, exc):
@@ -89,9 +92,12 @@ def create_app(db_path=None):
     @app.post("/api/assistant")
     def assistant(body: dict):
         oid = body.get("order_id")
-        return runs.execute(body.get("request_id"), kind="assistant", question=body.get("question"),
+        previous = body.get("previous_run_id")
+        if previous is not None and (not isinstance(previous,str) or not re.fullmatch(r"[A-Za-z0-9_.:-]{1,80}",previous)):
+            raise DomainError("INVALID_PREVIOUS", "无效的前一轮记录编号")
+        return runs.execute(body.get("request_id"), kind="assistant", question=body.get("question"),previous=previous,
                             order_id=oid, mode=mode, model=deepseek_model() if mode == "deepseek" else "scripted-rule-demo",
-                            invoke=lambda q: Assistant(store, mode=mode).ask(q, oid))
+                            invoke=lambda q: graph.invoke(dict(question=q,selected=oid,previous=previous))["reply"])
 
     @app.post("/api/connection-check")
     def probe(body: dict):

@@ -1,0 +1,101 @@
+[
+ {
+  "case": "refund",
+  "fixture": "cancel",
+  "q": "一千块为什么只回来六百？剩下的是都花掉了吗？",
+  "need": [
+   "refund",
+   "fills"
+  ],
+  "allow": [
+   "frozen",
+   "balance"
+  ]
+ },
+ {
+  "case": "split",
+  "fixture": "double",
+  "q": "两笔各自多少钱成交，返还的差额算在哪里？",
+  "need": [
+   "fills"
+  ],
+  "allow": [
+   "price",
+   "frozen",
+   "balance"
+  ]
+ },
+ {
+  "case": "fee",
+  "fixture": "cancel",
+  "q": "这单有没有收手续费或者税？",
+  "need": [
+   "fees"
+  ],
+  "allow": []
+ },
+ {
+  "case": "limits",
+  "fixture": "waiting",
+  "q": "委托价是我能接受的最高买入价吗？一开始冻结了多少？",
+  "need": [
+   "price",
+   "frozen"
+  ],
+  "allow": [
+   "status"
+  ]
+ },
+ {
+  "case": "open",
+  "fixture": "part",
+  "q": "目前有多少股还没成交，压着多少资金？",
+  "need": [
+   "status",
+   "frozen"
+  ],
+  "allow": [
+   "fills"
+  ]
+ },
+ {
+  "case": "total",
+  "fixture": "double",
+  "q": "可用余额和冻结资金再加上买入支出，能对回初始资金吗？",
+  "need": [
+   "balance"
+  ],
+  "allow": [
+   "fills",
+   "frozen"
+  ]
+ },
+ {
+  "case": "follow",
+  "fixture": "part",
+  "q": "那现在呢？",
+  "prior": "这笔委托当前状态和剩余冻结金额如何？",
+  "need": [
+   "status",
+   "frozen"
+  ],
+  "allow": [
+   "fills",
+   "price"
+  ]
+ },
+ {
+  "case": "both",
+  "fixture": "cancel",
+  "q": "这笔撤单退的钱含税费吗，能解释少退的部分吗？",
+  "need": [
+   "refund",
+   "fills",
+   "fees"
+  ],
+  "allow": [
+   "frozen",
+   "balance"
+  ]
+ }
+]

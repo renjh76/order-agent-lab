@@ -1,0 +1,81 @@
+// Eight rule passages, indexed once per Worker isolate. A query never contains account data.
+const passages=RULES.flatMap(r=>r.chunks.map(c=>({...c,rule_id:r.rule_id,topic:r.topic})));
+function counts(s){
+  const bag=new Map(),add=w=>bag.set(w,(bag.get(w)||0)+1);
+  for(const run of s.match(/[\u4e00-\u9fff]+/g)||[]){
+    for(let i=0;i<run.length;i++){add(run[i]);if(i)add(run.slice(i-1,i+1))}
+  }
+  return bag;
+}
+const rawDocs=passages.map(p=>counts([p.title,p.terms,p.text].join(' ')));
+const df=new Map();
+for(const d of rawDocs)for(const term of d.keys())df.set(term,(df.get(term)||0)+1);
+function normalize(bag){
+  let norm=0;
+  for(const [term,n] of bag){
+    const idf=1+Math.log((1+passages.length)/(1+(df.get(term)||0)));
+    const v=(1+Math.log(n))*idf*(term.length===1?.22:1);
+    bag.set(term,v);norm+=v*v;
+  }
+  for(const [term,v] of bag)bag.set(term,v/Math.sqrt(norm));
+  return bag;
+}
+const index=rawDocs.map(normalize);
+function retrieve(question){
+  const q=normalize(counts(question));
+  return passages.map((p,i)=>{
+    let score=0;
+    for(const [term,w] of q)score+=w*(index[i].get(term)||0);
+    return {id:p.id,score};
+  }).filter(h=>h.score>=.14).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id)).slice(0,2);
+}
+const meaning={refund:'撤单退回和未成交余量',fills:'实际成交与价差释放',status:'已成交和待成交数量',balance:'账户余额与资金守恒',fees:'手续费和税费',price:'限价与成交价格',frozen:'初始冻结和剩余冻结'};
+const repeatRE=/^(?:那|那么)?(?:现在|它|这笔|这单|刚才那笔|现在怎么样|再算一次|再查一次|重新算一下)?(?:呢|吗)?[?？。！!]*$/;
+const isRepeat=q=>repeatRE.test(q.replace(/\s/g,''))&&/呢|再算|再查|重新算|现在/.test(q);
+async function resolve(ctx,body,revision){
+  const {question:q,order_id:oid,previous_run_id:prior}=body;
+  const compact=q.replace(/\s/g,'');
+  const inherited=isRepeat(q)||/^(那|那么|这笔|它|刚才那笔)/.test(compact)&&/呢|现在|还剩|另外|这部分|还是/.test(compact);
+  const historyNeeded=isRepeat(q)||/刚才那笔|上一笔|上次那单/.test(compact);
+  let focus=null;
+  if((inherited||historyNeeded)&&typeof prior==='string'&&/^[a-zA-Z0-9-]{12,64}$/.test(prior)){
+    const row=await sql(ctx.db,'SELECT outcome FROM requests WHERE lab=? AND rid=? AND created>?',ctx.id,prior,ctx.now-300000).first();
+    const old=row?.outcome&&JSON.parse(row.outcome);
+    if(old?.status==='ok'&&old.order_id===oid&&old.result?.plan?.length){
+      focus={sections:old.result.plan.filter(k=>Object.hasOwn(meaning,k)),revision:old.result.evidence.revision};
+    }
+  }
+  requireThat(!historyNeeded||focus,'请先询问同一订单的具体问题。追问上下文保留 5 分钟。');
+  const resolved=isRepeat(q)?focus.sections.map(k=>meaning[k]).join('，'):q;
+  return {resolved,previous:focus?.sections||[],inherited:!!focus,revision_changed:!!focus&&focus.revision!==revision};
+}
+// Similarity is only a candidate signal. Verify the event and requested topic before citation.
+function applicable(q,hits,order){
+  return hits.filter(({id})=>{
+    if(id==='C4')return /费用|手续费|税|佣金/.test(q);
+    if(id==='C3')return /重复|两次|多次/.test(q)&&/撤|取消|退款/.test(q);
+    if(id==='C1'||id==='C2')return /撤|取消|退款|退钱|只回|只退/.test(q)||
+        (order.cancelled_quantity>0&&/剩余冻结|还冻结/.test(q));
+    if(id==='K1'||id==='K2')return /守恒|账户|核对|账|流水|余额|合计/.test(q);
+    return /成交|限价|买入|支出|冻结|差价|差额|价差|释放/.test(q);
+  });
+}
+function related(q,plan,hits,order){
+  const rules=[...hits.map(h=>h.id)];
+  if(/重复|两次|多次/.test(q)&&/退款|撤单|取消/.test(q))rules.unshift('C3');
+  if(/可撤|撤销多少股/.test(q))rules.unshift('C1');
+  if(plan.includes('fees'))rules.push('C4');
+  if(plan.includes('refund'))rules.push('C2');
+  if(plan.includes('price'))rules.push('F1');
+  if(plan.includes('fills'))rules.push('F2');
+  if(plan.includes('balance'))rules.push('K1','K2');
+  if(plan.includes('frozen')){
+    if(order.filled_quantity>0)rules.push('F2');
+    if(order.cancelled_quantity>0)rules.push('C2');
+  }
+  if(!rules.length)rules.push('K2');
+  return [...new Set(rules)].map(id=>{
+    const p=passages.find(c=>c.id===id),hit=hits.find(x=>x.id===id);
+    return {id,rule_id:p.rule_id,text:p.text,score:hit?Number(hit.score.toFixed(4)):null};
+  });
+}
