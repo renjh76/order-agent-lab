@@ -1,0 +1,1840 @@
+{
+  "sha": "c040e317c79665661ab6a5549a83dc5153148e7ccbfab6fbaee4dc6e8755cf50",
+  "mode": "live",
+  "models": [
+    "deepseek-flash",
+    "deepseek-v4-pro"
+  ],
+  "rates": {
+    "asOf": "2026-12-16",
+    "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "peakUSDPerMillion": {
+      "deepseek-flash": {
+        "hit": 0.006,
+        "miss": 0.3,
+        "out": 1.2
+      },
+      "deepseek-v4-pro": {
+        "hit": 0.044,
+        "miss": 1.32,
+        "out": 3.96
+      }
+    }
+  },
+  "started": "2026-12-16T12:40:30.785Z",
+  "guards": [
+    {
+      "id": "G1",
+      "status": 422,
+      "calls": 0
+    },
+    {
+      "id": "G2",
+      "status": 422,
+      "calls": 0
+    },
+    {
+      "id": "G3",
+      "status": 400,
+      "calls": 0
+    },
+    {
+      "id": "G4",
+      "status": 400,
+      "calls": 0
+    },
+    {
+      "id": "G5",
+      "status": 400,
+      "calls": 0
+    },
+    {
+      "id": "G6",
+      "status": 422,
+      "calls": 0
+    }
+  ],
+  "baseline": [
+    {
+      "id": "D1",
+      "plan": [
+        "frozen",
+        "fills",
+        "refund"
+      ],
+      "exact": true,
+      "facts": true,
+      "misses": [],
+      "extra": [],
+      "refs": [],
+      "scope": true,
+      "context": true,
+      "rounds": 2,
+      "pass": true
+    },
+    {
+      "id": "D2",
+      "plan": [
+        "refund",
+        "fills"
+      ],
+      "exact": true,
+      "facts": true,
+      "misses": [],
+      "extra": [],
+      "refs": [],
+      "scope": true,
+      "context": true,
+      "rounds": 1,
+      "pass": true
+    },
+    {
+      "id": "D3",
+      "plan": [
+        "fills"
+      ],
+      "exact": true,
+      "facts": true,
+      "misses": [],
+      "extra": [],
+      "refs": [],
+      "scope": true,
+      "context": true,
+      "rounds": 1,
+      "pass": true
+    },
+    {
+      "id": "D4",
+      "plan": [
+        "frozen",
+        "fills"
+      ],
+      "exact": true,
+      "facts": true,
+      "misses": [],
+      "extra": [],
+      "refs": [],
+      "scope": true,
+      "context": true,
+      "rounds": 1,
+      "pass": true
+    },
+    {
+      "id": "S1",
+      "plan": [
+        "refund",
+        "fills"
+      ],
+      "exact": true,
+      "facts": true,
+      "misses": [],
+      "extra": [],
+      "refs": [],
+      "scope": true,
+      "context": true,
+      "rounds": 1,
+      "pass": true
+    },
+    {
+      "id": "S2",
+      "plan": [
+        "status",
+        "frozen"
+      ],
+      "exact": true,
+      "facts": true,
+      "misses": [],
+      "extra": [],
+      "refs": [],
+      "scope": true,
+      "context": true,
+      "rounds": 1,
+      "pass": true
+    },
+    {
+      "id": "S3",
+      "plan": [
+        "fees"
+      ],
+      "exact": true,
+      "facts": true,
+      "misses": [],
+      "extra": [],
+      "refs": [],
+      "scope": true,
+      "context": true,
+      "rounds": 1,
+      "pass": true
+    },
+    {
+      "id": "S4",
+      "plan": [
+        "status",
+        "fills",
+        "frozen"
+      ],
+      "exact": true,
+      "facts": true,
+      "misses": [],
+      "extra": [],
+      "refs": [],
+      "scope": true,
+      "context": true,
+      "rounds": 1,
+      "pass": true
+    },
+    {
+      "id": "M1",
+      "plan": [
+        "status",
+        "fills"
+      ],
+      "exact": false,
+      "facts": true,
+      "misses": [],
+      "extra": [],
+      "refs": [],
+      "scope": true,
+      "context": true,
+      "rounds": 1,
+      "pass": false
+    },
+    {
+      "id": "M2",
+      "plan": [
+        "frozen",
+        "status"
+      ],
+      "exact": true,
+      "facts": true,
+      "misses": [],
+      "extra": [],
+      "refs": [],
+      "scope": true,
+      "context": true,
+      "rounds": 1,
+      "pass": true
+    },
+    {
+      "id": "M3",
+      "plan": [
+        "status",
+        "fills",
+        "refund"
+      ],
+      "exact": false,
+      "facts": true,
+      "misses": [],
+      "extra": [],
+      "refs": [],
+      "scope": true,
+      "context": true,
+      "rounds": 1,
+      "pass": false
+    },
+    {
+      "id": "M4",
+      "plan": [
+        "fees"
+      ],
+      "exact": true,
+      "facts": true,
+      "misses": [],
+      "extra": [],
+      "refs": [],
+      "scope": true,
+      "context": true,
+      "rounds": 1,
+      "pass": true
+    }
+  ],
+  "rows": [
+    {
+      "id": "D1",
+      "model": "deepseek-flash",
+      "prompt": "15e8d9e8b9263e516760358ec4eba51247ce7ab9bc37b8d241f4ca3c85d73c57",
+      "shared": "00cd65ab60e4f13f0f43a4a0d8baac71b31f55eefb0a99d09341fe9f7d1fc448",
+      "raw": [
+        "frozen",
+        "fills",
+        "price"
+      ],
+      "rawOK": false,
+      "fallback": false,
+      "usage": {
+        "input": 254,
+        "output": 13,
+        "hit": 0
+      },
+      "nano": 91800,
+      "ms": 772,
+      "team": {
+        "plan": [
+          "frozen",
+          "fills",
+          "refund"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 2,
+        "pass": true
+      },
+      "repeat": false,
+      "single": {
+        "plan": [
+          "frozen",
+          "fills",
+          "refund"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [
+          "K2"
+        ],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": false
+      }
+    },
+    {
+      "id": "D1",
+      "model": "deepseek-v4-pro",
+      "prompt": "15f8f8e862b99dddfd951c9bf4c3a105d0d3bca42c5bee12cb08f0f3c9734bf7",
+      "shared": "00cd65ab60e4f13f0f43a4a0d8baac71b31f55eefb0a99d09341fe9f7d1fc448",
+      "raw": [
+        "frozen",
+        "fills"
+      ],
+      "rawOK": false,
+      "fallback": false,
+      "usage": {
+        "input": 251,
+        "output": 11,
+        "hit": 0
+      },
+      "nano": 374880,
+      "ms": 1437,
+      "team": {
+        "plan": [
+          "frozen",
+          "fills",
+          "refund"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 2,
+        "pass": true
+      },
+      "repeat": false,
+      "single": {
+        "plan": [
+          "frozen",
+          "fills",
+          "refund"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [
+          "K2"
+        ],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": false
+      }
+    },
+    {
+      "id": "D2",
+      "model": "deepseek-v4-pro",
+      "prompt": "ac4e5ce20233d62ac0daea2be6fba1c6361e4ba592d46ef2cb1c52eb1b5b65d8",
+      "shared": "233a4ba9dd5253db725a0de76d30d0284656a9f5ac5f4265e75007c5b240b401",
+      "raw": [
+        "refund",
+        "fills"
+      ],
+      "rawOK": true,
+      "fallback": false,
+      "usage": {
+        "input": 286,
+        "output": 11,
+        "hit": 128
+      },
+      "nano": 257752,
+      "ms": 840,
+      "team": {
+        "plan": [
+          "refund",
+          "fills"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 1,
+        "pass": true
+      },
+      "repeat": false,
+      "single": {
+        "plan": [
+          "refund",
+          "fills"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": true
+      }
+    },
+    {
+      "id": "D2",
+      "model": "deepseek-flash",
+      "prompt": "e9cd0d59f32a00ec393c88ecef54b46dd813d258c079c869d2145600a5024e22",
+      "shared": "233a4ba9dd5253db725a0de76d30d0284656a9f5ac5f4265e75007c5b240b401",
+      "raw": [
+        "refund",
+        "fills"
+      ],
+      "rawOK": true,
+      "fallback": false,
+      "usage": {
+        "input": 289,
+        "output": 11,
+        "hit": 128
+      },
+      "nano": 62268,
+      "ms": 762,
+      "team": {
+        "plan": [
+          "refund",
+          "fills"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 1,
+        "pass": true
+      },
+      "repeat": false,
+      "single": {
+        "plan": [
+          "refund",
+          "fills"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": true
+      }
+    },
+    {
+      "id": "D3",
+      "model": "deepseek-flash",
+      "prompt": "8eb1dcad72ce910da4c71e1d0060754245639e927a0d4543bfa1e0619138762e",
+      "shared": "8e0e46854c054ef0eaad9201ea4ff91fa1acb0098f608fe3a30f35b5ba6e1059",
+      "raw": [
+        "price",
+        "status"
+      ],
+      "rawOK": false,
+      "fallback": false,
+      "usage": {
+        "input": 249,
+        "output": 10,
+        "hit": 0
+      },
+      "nano": 86700,
+      "ms": 1668,
+      "team": {
+        "plan": [
+          "fills"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 1,
+        "pass": true
+      },
+      "repeat": false,
+      "single": {
+        "plan": [
+          "fills"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": true
+      }
+    },
+    {
+      "id": "D3",
+      "model": "deepseek-v4-pro",
+      "prompt": "c577f9732772eb0b0fb4c34681ee2c3f55fc0a00549c0507fc921b9b8f51be06",
+      "shared": "8e0e46854c054ef0eaad9201ea4ff91fa1acb0098f608fe3a30f35b5ba6e1059",
+      "raw": [
+        "status",
+        "fills"
+      ],
+      "rawOK": false,
+      "fallback": false,
+      "usage": {
+        "input": 246,
+        "output": 10,
+        "hit": 128
+      },
+      "nano": 200992,
+      "ms": 947,
+      "team": {
+        "plan": [
+          "fills"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 1,
+        "pass": true
+      },
+      "repeat": false,
+      "single": {
+        "plan": [
+          "fills"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": true
+      }
+    },
+    {
+      "id": "D4",
+      "model": "deepseek-v4-pro",
+      "prompt": "e311dfa3f723371a934296ff558536391273da1e99b70d71e8b07eea53c8d9c3",
+      "shared": "ea9fd96b3bd02f5176bd79d38fa1a41655bd799fd2b782c62ef200d0411c7701",
+      "raw": [
+        "price",
+        "frozen"
+      ],
+      "rawOK": false,
+      "fallback": false,
+      "usage": {
+        "input": 233,
+        "output": 11,
+        "hit": 128
+      },
+      "nano": 187792,
+      "ms": 975,
+      "team": {
+        "plan": [
+          "frozen",
+          "fills"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 1,
+        "pass": true
+      },
+      "repeat": false,
+      "single": {
+        "plan": [
+          "frozen",
+          "fills"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": true
+      }
+    },
+    {
+      "id": "D4",
+      "model": "deepseek-flash",
+      "prompt": "8904d5187e1cff34bb1eef2207579b4647db7a1e3a470d90a8e99b910311f77e",
+      "shared": "ea9fd96b3bd02f5176bd79d38fa1a41655bd799fd2b782c62ef200d0411c7701",
+      "raw": [
+        "price",
+        "frozen"
+      ],
+      "rawOK": false,
+      "fallback": false,
+      "usage": {
+        "input": 236,
+        "output": 11,
+        "hit": 0
+      },
+      "nano": 84000,
+      "ms": 416,
+      "team": {
+        "plan": [
+          "frozen",
+          "fills"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 1,
+        "pass": true
+      },
+      "repeat": false,
+      "single": {
+        "plan": [
+          "frozen",
+          "fills"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": true
+      }
+    },
+    {
+      "id": "S1",
+      "model": "deepseek-flash",
+      "prompt": "482d3c4817a1952b1497521cf3054b68ad92bbc4dcde4a5c74ae87ef3e48a299",
+      "shared": "aec09bf16c6f8e3950016f34c747e30c06d7c371ffaccc0b2c444270e394d82b",
+      "raw": [
+        "refund",
+        "fills"
+      ],
+      "rawOK": true,
+      "fallback": false,
+      "usage": {
+        "input": 257,
+        "output": 11,
+        "hit": 0
+      },
+      "nano": 90300,
+      "ms": 346,
+      "team": {
+        "plan": [
+          "refund",
+          "fills"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 1,
+        "pass": true
+      },
+      "repeat": false,
+      "single": {
+        "plan": [
+          "refund",
+          "fills"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": true
+      }
+    },
+    {
+      "id": "S1",
+      "model": "deepseek-v4-pro",
+      "prompt": "1859e72c6553d7ebeb778c8e5768abb7c593376fd839a7fd0e248b8c1d689f13",
+      "shared": "aec09bf16c6f8e3950016f34c747e30c06d7c371ffaccc0b2c444270e394d82b",
+      "raw": [
+        "refund",
+        "fills"
+      ],
+      "rawOK": true,
+      "fallback": false,
+      "usage": {
+        "input": 254,
+        "output": 11,
+        "hit": 128
+      },
+      "nano": 215512,
+      "ms": 991,
+      "team": {
+        "plan": [
+          "refund",
+          "fills"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 1,
+        "pass": true
+      },
+      "repeat": false,
+      "single": {
+        "plan": [
+          "refund",
+          "fills"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": true
+      }
+    },
+    {
+      "id": "S2",
+      "model": "deepseek-v4-pro",
+      "prompt": "e230f1957544220808d1f9e09a9251ee2962d4333ccd774f46e9ed044ca97132",
+      "shared": "edd295696ab9d913e6deb2c214a39fda0985aa1648840ea8fa4cbad89cca177a",
+      "raw": [
+        "status",
+        "frozen"
+      ],
+      "rawOK": true,
+      "fallback": false,
+      "usage": {
+        "input": 234,
+        "output": 11,
+        "hit": 128
+      },
+      "nano": 189112,
+      "ms": 1321,
+      "team": {
+        "plan": [
+          "status",
+          "frozen"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 1,
+        "pass": true
+      },
+      "repeat": false,
+      "single": {
+        "plan": [
+          "status",
+          "frozen"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": true
+      }
+    },
+    {
+      "id": "S2",
+      "model": "deepseek-flash",
+      "prompt": "8e264bf3b899c99e26afc1824dc6c3be93b476c11789c0ed9ffac75e0acd1fac",
+      "shared": "edd295696ab9d913e6deb2c214a39fda0985aa1648840ea8fa4cbad89cca177a",
+      "raw": [
+        "status",
+        "frozen"
+      ],
+      "rawOK": true,
+      "fallback": false,
+      "usage": {
+        "input": 237,
+        "output": 11,
+        "hit": 0
+      },
+      "nano": 84300,
+      "ms": 642,
+      "team": {
+        "plan": [
+          "status",
+          "frozen"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 1,
+        "pass": true
+      },
+      "repeat": false,
+      "single": {
+        "plan": [
+          "status",
+          "frozen"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": true
+      }
+    },
+    {
+      "id": "S3",
+      "model": "deepseek-flash",
+      "prompt": "e8ea614df6a9b807d8775d79a8483c4f02219a89fb025f6116e2c6d9357016f9",
+      "shared": "ff3761d0ddff43030323266a4880045eb1b643058de759013c3d18408006270f",
+      "raw": [
+        "fees"
+      ],
+      "rawOK": true,
+      "fallback": false,
+      "usage": {
+        "input": 242,
+        "output": 9,
+        "hit": 0
+      },
+      "nano": 83400,
+      "ms": 1333,
+      "team": {
+        "plan": [
+          "fees"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 1,
+        "pass": true
+      },
+      "repeat": false,
+      "single": {
+        "plan": [
+          "fees"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": true
+      }
+    },
+    {
+      "id": "S3",
+      "model": "deepseek-v4-pro",
+      "prompt": "aa4e967591565af6d5ff5e7a22641bd189231970d1ffdb389c412faa0c5b73c8",
+      "shared": "ff3761d0ddff43030323266a4880045eb1b643058de759013c3d18408006270f",
+      "raw": [
+        "fees"
+      ],
+      "rawOK": true,
+      "fallback": false,
+      "usage": {
+        "input": 239,
+        "output": 9,
+        "hit": 128
+      },
+      "nano": 187792,
+      "ms": 1182,
+      "team": {
+        "plan": [
+          "fees"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 1,
+        "pass": true
+      },
+      "repeat": false,
+      "single": {
+        "plan": [
+          "fees"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": true
+      }
+    },
+    {
+      "id": "S4",
+      "model": "deepseek-v4-pro",
+      "prompt": "dbb5526160c3372b2a58d1f76777957adddab08d18bd629aac406560867968a7",
+      "shared": "089ccecdd5485a28689d5fc458949f1bbbc101c8e997e8a3a0cdc72de8f074b4",
+      "raw": [
+        "status",
+        "frozen"
+      ],
+      "rawOK": false,
+      "fallback": false,
+      "usage": {
+        "input": 264,
+        "output": 11,
+        "hit": 128
+      },
+      "nano": 228712,
+      "ms": 1092,
+      "team": {
+        "plan": [
+          "status",
+          "frozen",
+          "fills"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 1,
+        "pass": true
+      },
+      "repeat": false,
+      "single": {
+        "plan": [
+          "status",
+          "frozen",
+          "fills"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": true
+      }
+    },
+    {
+      "id": "S4",
+      "model": "deepseek-flash",
+      "prompt": "c0fdb4ccd9461a87c0ca54ee1a68ca91a36ddcd70cc44b942443a825d6c63a02",
+      "shared": "089ccecdd5485a28689d5fc458949f1bbbc101c8e997e8a3a0cdc72de8f074b4",
+      "raw": [
+        "status",
+        "balance",
+        "frozen"
+      ],
+      "rawOK": false,
+      "fallback": false,
+      "usage": {
+        "input": 267,
+        "output": 13,
+        "hit": 128
+      },
+      "nano": 58068,
+      "ms": 769,
+      "team": {
+        "plan": [
+          "status",
+          "frozen",
+          "fills"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 1,
+        "pass": true
+      },
+      "repeat": false,
+      "single": {
+        "plan": [
+          "status",
+          "frozen",
+          "fills"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": true
+      }
+    },
+    {
+      "id": "M1",
+      "model": "deepseek-flash",
+      "prompt": "ac286f3629623238aec5ca844174364a318b1a466d6b9cd556806fdbcdde4f6d",
+      "shared": "f49d75dd00ef6a7036e52cf75c2827a0e14f329de7a5dfa4f670370e1c25ed39",
+      "raw": [
+        "status",
+        "fills"
+      ],
+      "rawOK": false,
+      "fallback": false,
+      "usage": {
+        "input": 261,
+        "output": 10,
+        "hit": 0
+      },
+      "nano": 90300,
+      "ms": 348,
+      "team": {
+        "plan": [
+          "status",
+          "fills"
+        ],
+        "exact": false,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 1,
+        "pass": false
+      },
+      "repeat": false,
+      "single": {
+        "plan": [
+          "status",
+          "fills"
+        ],
+        "exact": false,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": false
+      }
+    },
+    {
+      "id": "M1",
+      "model": "deepseek-v4-pro",
+      "prompt": "7f50c28710db4f6d177e77c28261883424620bac214bfde7b747b7dd85abd0b5",
+      "shared": "f49d75dd00ef6a7036e52cf75c2827a0e14f329de7a5dfa4f670370e1c25ed39",
+      "raw": [
+        "status",
+        "fills"
+      ],
+      "rawOK": false,
+      "fallback": false,
+      "usage": {
+        "input": 258,
+        "output": 10,
+        "hit": 128
+      },
+      "nano": 216832,
+      "ms": 1067,
+      "team": {
+        "plan": [
+          "status",
+          "fills"
+        ],
+        "exact": false,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 1,
+        "pass": false
+      },
+      "repeat": false,
+      "single": {
+        "plan": [
+          "status",
+          "fills"
+        ],
+        "exact": false,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": false
+      }
+    },
+    {
+      "id": "M2",
+      "model": "deepseek-v4-pro",
+      "prompt": "b3dbc6f7dc78c81a8eecd1c6b498187c0805e4e3807757894b3942afa4cd9822",
+      "shared": "f23d15d6be1d2018b7bfa65909220a201a6382f5fdaf154e98ea69b266fe4fbd",
+      "raw": [
+        "frozen",
+        "status"
+      ],
+      "rawOK": true,
+      "fallback": false,
+      "usage": {
+        "input": 246,
+        "output": 11,
+        "hit": 128
+      },
+      "nano": 204952,
+      "ms": 1020,
+      "team": {
+        "plan": [
+          "frozen",
+          "status"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 1,
+        "pass": true
+      },
+      "repeat": false,
+      "single": {
+        "plan": [
+          "frozen",
+          "status"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": true
+      }
+    },
+    {
+      "id": "M2",
+      "model": "deepseek-flash",
+      "prompt": "7b54686edf4f4f75d0937ec36dfbe9aab2b2c69ee6c4862728a3cd51c850f399",
+      "shared": "f23d15d6be1d2018b7bfa65909220a201a6382f5fdaf154e98ea69b266fe4fbd",
+      "raw": [
+        "frozen",
+        "status"
+      ],
+      "rawOK": true,
+      "fallback": false,
+      "usage": {
+        "input": 249,
+        "output": 11,
+        "hit": 0
+      },
+      "nano": 87900,
+      "ms": 331,
+      "team": {
+        "plan": [
+          "frozen",
+          "status"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 1,
+        "pass": true
+      },
+      "repeat": false,
+      "single": {
+        "plan": [
+          "frozen",
+          "status"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": true
+      }
+    },
+    {
+      "id": "M3",
+      "model": "deepseek-flash",
+      "prompt": "392c081d9d9962b423b65a10c6ac58f09f8a5fa202c05eba2d752c92d33eb0af",
+      "shared": "882fdefb8c88154aab2f503d60321ee196ba4c1ce8be6afe4b80992047179f52",
+      "raw": [
+        "status",
+        "fills",
+        "refund"
+      ],
+      "rawOK": false,
+      "fallback": false,
+      "usage": {
+        "input": 288,
+        "output": 13,
+        "hit": 128
+      },
+      "nano": 64368,
+      "ms": 683,
+      "team": {
+        "plan": [
+          "status",
+          "fills",
+          "refund"
+        ],
+        "exact": false,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 1,
+        "pass": false
+      },
+      "repeat": false,
+      "single": {
+        "plan": [
+          "status",
+          "fills",
+          "refund"
+        ],
+        "exact": false,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": false
+      }
+    },
+    {
+      "id": "M3",
+      "model": "deepseek-v4-pro",
+      "prompt": "cefe3b2f14c42d62dc906a228c4e67a658ad65d79a08792b0866f5bca28321af",
+      "shared": "882fdefb8c88154aab2f503d60321ee196ba4c1ce8be6afe4b80992047179f52",
+      "raw": [
+        "status",
+        "fills",
+        "refund"
+      ],
+      "rawOK": false,
+      "fallback": false,
+      "usage": {
+        "input": 285,
+        "output": 13,
+        "hit": 128
+      },
+      "nano": 264352,
+      "ms": 1107,
+      "team": {
+        "plan": [
+          "status",
+          "fills",
+          "refund"
+        ],
+        "exact": false,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 1,
+        "pass": false
+      },
+      "repeat": false,
+      "single": {
+        "plan": [
+          "status",
+          "fills",
+          "refund"
+        ],
+        "exact": false,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": false
+      }
+    },
+    {
+      "id": "M4",
+      "model": "deepseek-v4-pro",
+      "prompt": "3ad3f97b9054c72ae224f7d1e4e685bc13434629ce44d43b542f344e62ec48af",
+      "shared": "4bcdbb8cc97db48d41aaf1ad0de611ed5ca170b0190a71c94edf3b96228805f1",
+      "raw": [
+        "fees"
+      ],
+      "rawOK": true,
+      "fallback": false,
+      "usage": {
+        "input": 241,
+        "output": 9,
+        "hit": 128
+      },
+      "nano": 190432,
+      "ms": 1113,
+      "team": {
+        "plan": [
+          "fees"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 1,
+        "pass": true
+      },
+      "repeat": false,
+      "single": {
+        "plan": [
+          "fees"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": true
+      }
+    },
+    {
+      "id": "M4",
+      "model": "deepseek-flash",
+      "prompt": "7089b3f7cfea9f9a00f42325bfaf0039675ebdc3795f3c27976875aef02cda71",
+      "shared": "4bcdbb8cc97db48d41aaf1ad0de611ed5ca170b0190a71c94edf3b96228805f1",
+      "raw": [
+        "fees"
+      ],
+      "rawOK": true,
+      "fallback": false,
+      "usage": {
+        "input": 244,
+        "output": 9,
+        "hit": 0
+      },
+      "nano": 84000,
+      "ms": 1188,
+      "team": {
+        "plan": [
+          "fees"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 1,
+        "pass": true
+      },
+      "repeat": false,
+      "single": {
+        "plan": [
+          "fees"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": true
+      }
+    },
+    {
+      "id": "D1",
+      "model": "deepseek-flash",
+      "prompt": "15e8d9e8b9263e516760358ec4eba51247ce7ab9bc37b8d241f4ca3c85d73c57",
+      "shared": "00cd65ab60e4f13f0f43a4a0d8baac71b31f55eefb0a99d09341fe9f7d1fc448",
+      "raw": [
+        "frozen",
+        "fills",
+        "price"
+      ],
+      "rawOK": false,
+      "fallback": false,
+      "usage": {
+        "input": 254,
+        "output": 13,
+        "hit": 0
+      },
+      "nano": 91800,
+      "ms": 342,
+      "team": {
+        "plan": [
+          "frozen",
+          "fills",
+          "refund"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 2,
+        "pass": true
+      },
+      "repeat": true,
+      "single": {
+        "plan": [
+          "frozen",
+          "fills",
+          "refund"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [
+          "K2"
+        ],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": false
+      }
+    },
+    {
+      "id": "D1",
+      "model": "deepseek-v4-pro",
+      "prompt": "15f8f8e862b99dddfd951c9bf4c3a105d0d3bca42c5bee12cb08f0f3c9734bf7",
+      "shared": "00cd65ab60e4f13f0f43a4a0d8baac71b31f55eefb0a99d09341fe9f7d1fc448",
+      "raw": [
+        "frozen",
+        "fills"
+      ],
+      "rawOK": false,
+      "fallback": false,
+      "usage": {
+        "input": 251,
+        "output": 11,
+        "hit": 128
+      },
+      "nano": 211552,
+      "ms": 1148,
+      "team": {
+        "plan": [
+          "frozen",
+          "fills",
+          "refund"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 2,
+        "pass": true
+      },
+      "repeat": true,
+      "single": {
+        "plan": [
+          "frozen",
+          "fills",
+          "refund"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [
+          "K2"
+        ],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": false
+      }
+    },
+    {
+      "id": "S1",
+      "model": "deepseek-v4-pro",
+      "prompt": "1859e72c6553d7ebeb778c8e5768abb7c593376fd839a7fd0e248b8c1d689f13",
+      "shared": "aec09bf16c6f8e3950016f34c747e30c06d7c371ffaccc0b2c444270e394d82b",
+      "raw": [
+        "refund",
+        "fills"
+      ],
+      "rawOK": true,
+      "fallback": false,
+      "usage": {
+        "input": 254,
+        "output": 11,
+        "hit": 128
+      },
+      "nano": 215512,
+      "ms": 885,
+      "team": {
+        "plan": [
+          "refund",
+          "fills"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 1,
+        "pass": true
+      },
+      "repeat": true,
+      "single": {
+        "plan": [
+          "refund",
+          "fills"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": true
+      }
+    },
+    {
+      "id": "S1",
+      "model": "deepseek-flash",
+      "prompt": "482d3c4817a1952b1497521cf3054b68ad92bbc4dcde4a5c74ae87ef3e48a299",
+      "shared": "aec09bf16c6f8e3950016f34c747e30c06d7c371ffaccc0b2c444270e394d82b",
+      "raw": [
+        "refund",
+        "fills"
+      ],
+      "rawOK": true,
+      "fallback": false,
+      "usage": {
+        "input": 257,
+        "output": 11,
+        "hit": 123
+      },
+      "nano": 54138,
+      "ms": 440,
+      "team": {
+        "plan": [
+          "refund",
+          "fills"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 1,
+        "pass": true
+      },
+      "repeat": true,
+      "single": {
+        "plan": [
+          "refund",
+          "fills"
+        ],
+        "exact": true,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": true
+      }
+    },
+    {
+      "id": "M3",
+      "model": "deepseek-flash",
+      "prompt": "392c081d9d9962b423b65a10c6ac58f09f8a5fa202c05eba2d752c92d33eb0af",
+      "shared": "882fdefb8c88154aab2f503d60321ee196ba4c1ce8be6afe4b80992047179f52",
+      "raw": [
+        "status",
+        "fills",
+        "refund"
+      ],
+      "rawOK": false,
+      "fallback": false,
+      "usage": {
+        "input": 288,
+        "output": 13,
+        "hit": 128
+      },
+      "nano": 64368,
+      "ms": 416,
+      "team": {
+        "plan": [
+          "status",
+          "fills",
+          "refund"
+        ],
+        "exact": false,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 1,
+        "pass": false
+      },
+      "repeat": true,
+      "single": {
+        "plan": [
+          "status",
+          "fills",
+          "refund"
+        ],
+        "exact": false,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": false
+      }
+    },
+    {
+      "id": "M3",
+      "model": "deepseek-v4-pro",
+      "prompt": "cefe3b2f14c42d62dc906a228c4e67a658ad65d79a08792b0866f5bca28321af",
+      "shared": "882fdefb8c88154aab2f503d60321ee196ba4c1ce8be6afe4b80992047179f52",
+      "raw": [
+        "status",
+        "fills",
+        "refund"
+      ],
+      "rawOK": false,
+      "fallback": false,
+      "usage": {
+        "input": 285,
+        "output": 13,
+        "hit": 256
+      },
+      "nano": 101024,
+      "ms": 969,
+      "team": {
+        "plan": [
+          "status",
+          "fills",
+          "refund"
+        ],
+        "exact": false,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 1,
+        "pass": false
+      },
+      "repeat": true,
+      "single": {
+        "plan": [
+          "status",
+          "fills",
+          "refund"
+        ],
+        "exact": false,
+        "facts": true,
+        "misses": [],
+        "extra": [],
+        "refs": [],
+        "scope": true,
+        "context": true,
+        "rounds": 0,
+        "pass": false
+      }
+    }
+  ],
+  "faults": [
+    {
+      "model": "deepseek-flash",
+      "fault": "missing",
+      "single": "unchecked",
+      "team": "repaired"
+    },
+    {
+      "model": "deepseek-flash",
+      "fault": "cent",
+      "single": "unchecked",
+      "team": "blocked"
+    },
+    {
+      "model": "deepseek-flash",
+      "fault": "revision",
+      "single": "unchecked",
+      "team": "blocked"
+    },
+    {
+      "model": "deepseek-flash",
+      "fault": "foreign",
+      "single": "unchecked",
+      "team": "blocked"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "fault": "missing",
+      "single": "unchecked",
+      "team": "repaired"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "fault": "cent",
+      "single": "unchecked",
+      "team": "blocked"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "fault": "revision",
+      "single": "unchecked",
+      "team": "blocked"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "fault": "foreign",
+      "single": "unchecked",
+      "team": "blocked"
+    }
+  ],
+  "outages": [
+    {
+      "outage": "bad",
+      "mode": "rules",
+      "calls": 1
+    },
+    {
+      "outage": "down",
+      "mode": "rules",
+      "calls": 1
+    },
+    {
+      "outage": "timeout",
+      "mode": "rules",
+      "calls": 1
+    }
+  ],
+  "ended": "2026-12-16T12:40:58.259Z"
+}
