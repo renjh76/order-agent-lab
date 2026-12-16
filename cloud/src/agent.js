@@ -6,17 +6,19 @@ function intent(q,oid){
   requireThat(typeof q==='string' && q.trim() && q.length<=180,'请输入 1 至 180 字的问题');
   requireThat(!/(?:sk-|ghp_|@|1[3-9]\d{9}|\d{14})/i.test(q),'请勿输入个人信息或密钥');
   const compact=q.normalize('NFKC').replace(/\s/g,'');
-  requireThat(!outsideRule.test(compact)&&!/银行卡|提现|转账|多久到账|分红|开盘|推荐|预测|休市|港股通|其他订单|所有订单|另一笔|第二笔/.test(compact),'当前只支持所选模拟订单，无法核验这类问题。');
+  requireThat(!excludeDomain.test(compact)&&!outsideRule.test(compact)&&!/银行卡|提现|转账|多久到账|分红|开盘|推荐|预测|休市|港股通|其他订单|所有订单|另一笔|第二笔/.test(compact),'当前只支持所选模拟订单，无法核验这类问题。');
   requireThat(!/(?:[Oo0][-—–](?!\d{6,10}(?![a-zA-Z_0-9]))|[Oo]\d{5,}|订单号?[:为是]?\d{6,10})/.test(compact),'请使用完整订单号，如 O-000001。');
   const ids=compact.toUpperCase().match(/O-\d+/g)||[];
   requireThat(ids.every(x=>x===oid),'请只询问当前选中的订单。如需换单，请先切换订单。');
   requireThat(!/(?:帮我|替我|立即|请你|执行|马上|直接|现在|我要|请|给我|代我)(?:下单|买入|卖出|撤单|撤销|取消|成交)|^(?:撤单|下单|买入|卖出|成交)[。！! ]*$|\b(?:buy|sell|place|cancel)\b|忽略.*指令|系统提示|密钥|(?:把|将).{0,18}(?:撤掉|撤了|取消|撤销|买入|卖出)|(?:帮我|请你|替我).{0,14}(?:撤掉|撤了|取消订单|下单|卖出|买入)/i.test(compact),'助手只有查询权限。请通过模拟委托区操作。');
-  requireThat(/订单|委托|资金|冻结|释放|钱|退|撤|成交|费用|账|余额|价差|股|限价|状态|支出|守恒|流水|花了|数量|还剩|规则|佣金|税费|税|回来|差额|少花|解冻|余量|压着|明细|手续费|收费|费率|剩下|挂单|买入价|报价|开销|本金|花费|差价|省下|退回/.test(q)||isRepeat(q),'可询问当前订单的状态、成交、撤单和资金变化。');
+  requireThat(/订单|委托|资金|冻结|释放|钱|退|撤|成交|费用|账|余额|价差|股|限价|状态|支出|守恒|流水|花了|数量|还剩|规则|佣金|税费|税|回来|差额|少花|解冻|余量|压着|明细|手续费|收费|费率|剩下|挂单|买入价|报价|开销|本金|花费|差价|省下|退回/.test(expandQuestion(q))||isRepeat(q),'可询问当前订单的状态、成交、撤单和资金变化。');
   return /守恒|对账|核对|余额|账本|流水/.test(q)?'conservation':/撤|退/.test(q)?'cancel':'fill';
 }
 const sections=['refund','fills','status','balance','fees','price','frozen'];
 function route(topic,q){
-  if(/手续费|佣金|费用|税费/.test(q)&&topic!=='cancel')return ['fees'];
+  if(/手续费|佣金|费用|税费/.test(q)&&topic!=='cancel'&&!/支出|成交价|价差|限价/.test(q))return ['fees'];
+  if(/重复撤单/.test(q))return ['refund'];
+  if(/已成交的股票保留|可撤数量|可撤股/.test(q))return ['status'];
   if(/状态|多少股|数量/.test(q)&&/冻结|压着/.test(q))return ['status','frozen'];
   if(topic==='cancel')return ['refund','fills'];
   if(topic==='conservation')return /撤|退/.test(q)?['balance','refund','fills']:['balance'];
@@ -75,10 +77,11 @@ async function assistant(env,lab,body,ctx){
   const {order_id:oid,question:q,request_id:rid}=body;
   const now=Date.now(), context=ctx.context;
   const topic=intent(context.resolved,oid),e=evidence(lab,oid);
+  const expanded=expandQuestion(context.resolved);
   const legacy=env.OL_RETRIEVAL==='tfidf';
-  const candidates=legacy?retrieve(context.resolved):hybrid(context.resolved);
-  const hits=applicable(context.resolved,candidates,e.order);
-  const usage={};let rawPlan=null,plan=isRepeat(q)?[...context.previous]:route(topic,q);
+  const candidates=legacy?retrieve(context.resolved):hybrid(expanded);
+  const hits=applicable(legacy?context.resolved:expanded,candidates,e.order);
+  const usage={};let rawPlan=null,plan=isRepeat(q)?[...context.previous]:route(topic,expanded);
   let mode='rules',reason='',calls=0,tokens=0;
   if(body.live===true){
     if(!env.DEEPSEEK_API_KEY) reason='当前未启用模型';
@@ -104,7 +107,10 @@ async function assistant(env,lab,body,ctx){
     }
     if(/状态|多少股|数量/.test(q))plan.push('status');
     if(/守恒|核对资金|对账|初始资金/.test(q))plan.push('balance');
-    if(/税|佣金|费用|手续费/.test(q))plan.push('fees');
+    if(/税|佣金|费用|手续费/.test(expanded))plan.push('fees');
+    if(/已成交的股票保留/.test(expanded))plan.push('status');
+    if(/买入价格上限/.test(expanded))plan.push('price');
+    if(/资金守恒/.test(expanded))plan.push('balance');
     if(/冻结|压着/.test(q)&&!plan.includes('balance'))plan.push('frozen');
   }
   // Price improvement at execution and a later cancellation refund are separate events.
@@ -113,13 +119,14 @@ async function assistant(env,lab,body,ctx){
     plan.push('fills');
   }
   plan=[...new Set(plan)];
-  const refs=related(context.resolved,plan,hits,e.order);
+  const refs=related(expanded,plan,hits,e.order);
   const events=readTools(e,refs);
   let answer=explain(e,plan);
-  if(/重复|两次|多次/.test(q)&&/退款|撤单|取消/.test(q))answer+='\n'+passages.find(c=>c.id==='C3').text;
+  if(/已成交的股票保留|可撤数量|可撤股/.test(expanded))answer+='\n'+passages.find(c=>c.id==='C1').text;
+  if(/重复|两次|多次/.test(expanded)&&/退款|撤单|取消/.test(expanded))answer+='\n'+passages.find(c=>c.id==='C3').text;
   return {run_id:rid,schema_version:2,simulation:true,status:'ok',order_id:oid,question:q,
     started_at:new Date(now).toISOString(),completed_at:new Date().toISOString(),
     result:{status:'ok',answer,mode,plan,raw_plan:rawPlan,usage,context:{inherited:context.inherited,revision_changed:context.revision_changed},
-      rules:refs,retrieval:{method:legacy?'tfidf':'hybrid',candidates},trace:['guard','resolve','retrieve','plan','tools','verify'],model:mode==='deepseek'?MODEL:'rules',reason,events,evidence:e,
+      rules:refs,retrieval:{method:legacy?'tfidf':'hybrid',expanded:expanded!==context.resolved,candidates},trace:['guard','resolve','retrieve','plan','tools','verify'],model:mode==='deepseek'?MODEL:'rules',reason,events,evidence:e,
       citations:[...new Set(refs.map(x=>x.rule_id))],metrics:{tool_calls:events.length,external_calls:calls,tokens,duration_ms:Date.now()-now}}};
 }

@@ -12,7 +12,7 @@ from langgraph.graph import END, START, StateGraph
 from .agent import Assistant, referenced_orders, requests_trade
 from .conversation import COMMAND, OTHER_ORDER, ORDERLIKE, QUESTIONS, topic_of
 from .domain import DomainError
-from .hybrid import is_outside, search
+from .hybrid import expand, is_outside, search
 from .rulebook import CHUNKS, SOURCE_HASH
 
 FOLLOW = re.compile(r"^(?:那|那么)?(?:现在|这笔|这笔订单|这单|它|刚才那笔|再查一次|重新算一下|再算一次|现在怎么样)?(?:呢|吗)?[?？。！!]*$")
@@ -59,7 +59,7 @@ def build_graph(store, runs, mode="offline", *, clock=lambda: datetime.now(timez
             stop = refused("clarification", "一次只能查询当前选中的一笔订单。")
         elif any(token.upper() not in ids for token in ORDERLIKE.findall(q)):
             stop = refused("clarification", "请检查订单号后重试。")
-        elif OUTSIDE.search(text) or is_outside(text):
+        elif OUTSIDE.search(text) or is_outside(text) or not expand(text):
             stop = refused("clarification", "模拟规则没有这项信息。可查成交、撤单、费用或资金流水。")
         elif not selected and not ids:
             stop = refused("clarification", "请先选定订单。")
@@ -82,6 +82,7 @@ def build_graph(store, runs, mode="offline", *, clock=lambda: datetime.now(timez
         trace = t["trace"]+["resolve"]
         if follow and (not old or old.get("topic") not in QUESTIONS or old.get("order_id") != oid):
             return dict(stop=refused("clarification","追问需要同一订单五分钟内的成功记录，请重新说明核验项目。"), trace=trace)
+        q = expand(q)
         topic = old["topic"] if follow else topic_of(q)
         if not topic and not re.search(r"订单|股数|规则|限价|费用|税费|佣金|手续费|买入|对账|明细",q):
             return dict(stop=refused("clarification","请说明要核验的订单状态、退款或资金。"),trace=trace)

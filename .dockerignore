@@ -3,6 +3,7 @@
 !orderlab/*.py
 !orderlab/rulebook.json
 !orderlab/intent_signals.json
+!orderlab/query_terms.json
 !web/
 !web/*.js
 !web/*.html

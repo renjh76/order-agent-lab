@@ -1,4 +1,12 @@
 // Search all eight public rule fragments. Keep this CPU-only path aligned with orderlab/hybrid.py.
+const excludeDomain=new RegExp(TERMS.exclude);
+const aliases=TERMS.aliases.map(([pattern,value,scope])=>[new RegExp(pattern),value,scope&&new RegExp(scope)]);
+function expandQuestion(question){
+  const compact=question.replace(/\s+/g,'');
+  if(excludeDomain.test(compact))return '';
+  return [question,...aliases.filter(([p,value,scope])=>p.test(compact)&&(!scope||scope.test(compact))&&
+    !(value==='成交价差释放'&&features.find(([k])=>k==='F2')[1].test(compact))).map(([,value])=>value)].join(' ');
+}
 const outsideRule = new RegExp(SIGNALS.exclude);
 const features = Object.entries(SIGNALS.rules).map(([id,list])=>[id,new RegExp(list.join('|'))]);
 function hybrid(question,rerank=true){

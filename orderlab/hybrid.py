@@ -14,6 +14,20 @@ PATTERNS = {key: re.compile("|".join(parts)) for key, parts in DATA["rules"].ite
 assert CHUNKS.keys() == PATTERNS.keys()
 
 
+TERMS = json.loads(Path(__file__).with_name("query_terms.json").read_text(encoding="utf8"))
+OUTSIDE = re.compile(TERMS["exclude"])
+
+
+def expand(q):
+    compact = re.sub(r"\s+", "", q)
+    if OUTSIDE.search(compact):
+        return ""
+    additions = [value for pattern, value, *condition in TERMS["aliases"]
+                 if re.search(pattern,compact) and (not condition or re.search(condition[0],compact))
+                 and not (value == "成交价差释放" and PATTERNS["F2"].search(compact))]
+    return " ".join([q, *additions])
+
+
 def is_outside(q):
     return bool(BLOCK.search(re.sub(r"\s+", "", q)))
 

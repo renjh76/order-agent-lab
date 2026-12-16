@@ -63,7 +63,7 @@ function applicable(q,hits,order){
 function related(q,plan,hits,order){
   const rules=[...hits.map(h=>h.id)];
   if(/重复|两次|多次/.test(q)&&/退款|撤单|取消/.test(q))rules.unshift('C3');
-  if(/可撤|撤销多少股/.test(q))rules.unshift('C1');
+  if(/可撤|撤销多少股|已成交的股票保留/.test(q))rules.unshift('C1');
   if(plan.includes('fees'))rules.push('C4');
   if(plan.includes('refund'))rules.push('C2');
   if(plan.includes('price'))rules.push('F1');

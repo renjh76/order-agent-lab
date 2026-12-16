@@ -1,12 +1,20 @@
 # Order Lab · 模拟订单核验与只读 AI 助手
 
-**v1.1.0**　Cloudflare Workers · D1 · Python 3.12 · FastAPI · SQLite · LangGraph · LangChain · pytest · Playwright
+**v1.2.0**　Cloudflare Workers · D1 · Python 3.12 · FastAPI · SQLite · LangGraph · LangChain · pytest · Playwright
 
 [**在线体验**](https://order-lab-replay.fanghao378077.chatgpt.site/) · [**真实模型评测**](https://order-lab-replay.fanghao378077.chatgpt.site/evaluation) · [交易逻辑](orderlab/domain.py) · [只读工具](orderlab/agent.py) · [评测题库](bench/cases.json) · [MIT](LICENSE)
 
 按限价 10 元买入 100 股，冻结 1,000 元。40 股以 9.80 元成交，撤单时只退 600 元。成交支出 392 元，另外 8 元在成交时已经释放。Order Lab 把这笔账落实到逐笔流水，让助手引用证据解释金额，并支持脱离服务独立复算。
 
-## 从一次多答看模型评测
+## v1.2 · 检索更准，答复也会更好吗？
+
+在 48 道预先固定的合成检索题上，TF-IDF 完整命中 34 道，加入词组匹配和意图重排序后命中 48 道。用另外 24 道订单问题逐题对照，每题分别调用两次 DeepSeek Flash。**检索返回规则的题数从 14 道增加到 18 道，最终答复仍各通过 21 道。** 两组都在同样的三道题上失分，包括两道评分有争议的题。
+
+换成更口语化的短问题，重排序首次只命中 9/24。补充口语表达和业务范围检查后，同题回放命中 23/24。这批题参与了修正，不能代表新问题的效果。
+
+[逐题比较](https://order-lab-replay.fanghao378077.chatgpt.site/evaluation) · [实验设计与局限](docs/Agent-v1.2.md) · [48 次调用记录](cloud/bench/paired.json) · [检索实验](cloud/bench/blind.json)
+
+## v1.1 · 从一次多答看模型评测
 
 “两笔各自多少钱成交，返还的差额算在哪里？” 首轮 DeepSeek Flash 实测中，三组配置都额外选择了撤单退款。账本金额正确，答复范围仍然超出了问题。现在助手把成交价差和撤单释放分开处理，分别列出每笔成交的支出。
 
@@ -14,7 +22,7 @@
 - **修正后回放**　把同一批原始核验项送入更新后的程序，24/24 通过。回放使用已知的失败样本，不能估计新问题的通过率。
 - **检索实验**　26 道开发题选阈值，16 道留出题检验。关键词、TF-IDF、BGE 分别完整命中 6、5、8 道。三组均包含 4 道正确拒答。
 
-[逐题对照和费用](https://order-lab-replay.fanghao378077.chatgpt.site/evaluation) · [实验过程与复现](docs/Agent-v1.1.md) · [原始实测记录](cloud/bench/results.json) · [LangGraph 节点](orderlab/workflow.py)
+[逐题对照和费用](https://order-lab-replay.fanghao378077.chatgpt.site/evaluation/v1-1) · [实验过程与复现](docs/Agent-v1.1.md) · [原始实测记录](cloud/bench/results.json) · [LangGraph 节点](orderlab/workflow.py)
 
 ## 在线操作
 

@@ -1,6 +1,6 @@
 # Order Lab v1.1 · 多轮核验和真实模型实验
 
-[在线工作台](https://order-lab-replay.fanghao378077.chatgpt.site/) · [逐题评测](https://order-lab-replay.fanghao378077.chatgpt.site/evaluation) · [8 道问题](../cloud/bench/cases.json) · [首轮逐次记录](../cloud/bench/results.json)
+[在线工作台](https://order-lab-replay.fanghao378077.chatgpt.site/) · [逐题评测](https://order-lab-replay.fanghao378077.chatgpt.site/evaluation/v1-1) · [8 道问题](../cloud/bench/cases.json) · [首轮逐次记录](../cloud/bench/results.json)
 
 ## 一次追问的生命周期
 

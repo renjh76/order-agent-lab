@@ -21,7 +21,7 @@ packages = ["orderlab", "orderlab.web"]
 package-dir = {"orderlab.web" = "web"}
 
 [tool.setuptools.package-data]
-orderlab = ["rulebook.json", "intent_signals.json"]
+orderlab = ["rulebook.json", "intent_signals.json", "query_terms.json"]
 "orderlab.web" = ["index.html", "app.js", "style.css"]
 
 [tool.pytest.ini_options]

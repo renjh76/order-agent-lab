@@ -23,8 +23,11 @@ jobs:
           node check.mjs ../snapshot.json
           node bench/experiment.mjs
           node bench/experiment.mjs --replay
+          node bench/validate.mjs
+          cmp bench/sealed.json ../bench/round2/sealed.json
           cmp bench/retrieval.json ../bench/reference/p1-retrieval.json
           cd ..
+          node bench/round2/paired.mjs --replay
           python3 -m tools.verify_export snapshot.json
   container:
     runs-on: ubuntu-latest

@@ -15,7 +15,7 @@
 
 当提问需要上下文时，Worker 根据当前访客、订单号和前一条成功问答编号查找 5 分钟内的核验项。历史金额不传入模型。重新读取当前版本的订单、成交与资金明细，展示检索结果和补充规则。选择历史记录时可查看旧版快照。
 
-[模型评测](https://order-lab-replay.fanghao378077.chatgpt.site/evaluation) 在构建时读取固定的合成订单实验记录。查看页面、运行测试和回放不发起真实模型请求。详见[可复现实验](../docs/Agent-v1.1.md)。
+[模型评测](https://order-lab-replay.fanghao378077.chatgpt.site/evaluation) 在构建时读取固定的合成订单实验记录。查看页面、运行测试和回放不发起真实模型请求。详见[混合检索与同题对照](../docs/Agent-v1.2.md)和[首轮实验](https://order-lab-replay.fanghao378077.chatgpt.site/evaluation/v1-1)。
 
 ### 本地复现
 
