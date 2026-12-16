@@ -66,7 +66,7 @@ async function refresh(){
   }
 }
 function save(){
-  const data=tab==='mine'?sample:tab==='load'?{runAt:BENCH.runAt,node:BENCH.node,load:BENCH.load,races:BENCH.races}:
+  const data=tab==='mine'?sample:tab==='retrieval'?BENCH.coverage:tab==='load'?{runAt:BENCH.runAt,node:BENCH.node,load:BENCH.load,races:BENCH.races}:
     {started:BENCH.started,rateDate:BENCH.rateDate,arms:BENCH.arms,examples:BENCH.examples};
   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   const a=document.createElement('a');a.href=url;a.download='orderlab-'+tab+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
@@ -92,16 +92,54 @@ function panels(){
     table(['配置','原始选择','最终选择','结果'],x.choices.map((v,j)=>[names[arms[j].name],phrase(v.raw),phrase(v.plan),v.passed?v.correct?'通过':'修正后通过':'未通过']))+'</details>').join('')+'</section>'+
     '<p class="foot">'+BENCH.started.slice(0,10)+' UTC · DeepSeek Flash 与 V4 Pro，32 道合成题，每种配置每题采样一次。已知场景用于工程回归，不能代表真实用户通过率。按 '+BENCH.rateDate+' 峰时单价估算，实际费用以账单为准。</p>');
 }
+function retrievalPanel(){
+  const {rows,legacy,groups,overall,history,structural}=BENCH.coverage;
+  const [base,,latest]=overall;
+  const label={base:'原版 · 最多 2 条',wide:'仅放宽到 4 条',scope:'新版 · 按需检索'};
+  const topics={C1:'可撤数量',C2:'撤单退款',C3:'重复撤单',C4:'费用',F1:'限价上限',F2:'成交价差',K1:'资金守恒',K2:'流水核对'};
+  const names=ids=>ids.map(id=>id+' '+topics[id]).join('、')||'无';
+  const pct=n=>(100*n).toFixed(1)+'%';
+  const exact=x=>x.correct+' / '+x.n;
+  const cohorts=[['单主题',groups.S],['三个及以上主题',groups.M],['明确排除',groups.N],['反问与边界',groups.B],['历史回归',history],['三主题排列验证',structural]];
+  const misses=legacy.filter(r=>!r.scope.ok);
+  write('retrieval','<div class="numbers4">'+cards([['原版完整命中',exact(base)],['新版完整命中',exact(latest)],
+    ['历史回归',exact(history[2])],['组合验证',exact(structural[2])]])+'</div>'+
+    '<section class="card"><h2>一次问四件事，检索会漏掉哪一条？</h2>'+
+    '<p>“请列出手续费、最高买入价、成交价差和撤单退款。” 原版只带回两条规则。新版根据问题中的独立主题增加检索条数，最多四条。</p>'+
+    '<p>40 道合成题逐题比较送入模型前的规则集合，多选或漏选都算未命中。核验时补充的规则另记。</p>'+
+    table(['检索方式','完整命中','漏检','误引','精确率','召回率','平均字符'],overall.map(m=>[label[m.arm],exact(m),m.miss,m.extra,pct(m.precision),pct(m.recall),m.avg.toFixed(2)]))+
+    '<p>按规则条数计算精确率和召回率。平均字符只统计入选的规则正文，不能直接折算成模型费用。</p></section>'+
+    '<section class="card"><h2>分组表现</h2>'+table(['题组',...overall.map(m=>label[m.arm])],cohorts.map(([name,stats])=>[name,...stats.map(exact)]))+
+    '<p>历史回归沿用原标签。组合验证把 8 条规则每次取 3 条，按正序和逆序提问，检查顺序是否改变结果。各组独立展示，不合并计算总分。</p></section>'+
+    '<section class="card"><div class="line"><h2>逐题核对</h2><select id="cohort" aria-label="检索题组">'+
+    [['M','多主题'],['N','明确排除'],['S','单主题'],['B','反问与边界'],['H','历史未命中（'+misses.length+'）'],['all','全部 40 道压力题']].map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+
+    '</select></div><div id="scopeCases"></div></section>'+
+    '<section class="card"><h2>仍有两道历史题未命中</h2><p>“报十元的买单，能按十元零一分成交吗？”需要理解两个中文金额的大小关系。另一题只提到“两毛”，缺少说明款项来源的上下文。旧题把它标为价差，新题 B10 要求先澄清。两套标准各自保留。</p>'+
+    '<a href="/">'+esc('去工作台试试「同时核对四项规则」 →')+'</a></section>'+
+    '<p class="foot">v1.5 · 开发者自拟回归题，涉及调试和模板复用。数据只衡量规则选择，不代表真实用户问答准确率。'+
+    '<a href="https://github.com/renjh76/order-agent-lab/blob/main/docs/Retrieval-v1.5.md">查看方法与局限</a></p>');
+  function cases(){
+    const key=$('cohort').value;
+    const items=key==='H'?misses:rows.filter(r=>key==='all'||r.id[0]===key);
+    write('scopeCases',items.map((row,i)=>'<details class="case" '+(row.id==='M04'||(i===0&&key!=='M')?'open':'')+'><summary>'+
+      esc(row.id+'　'+row.q)+'</summary><p>应检索　'+esc(names(row.target))+'</p>'+
+      table(['方案','实际检索','结果'],overall.map(({arm})=>[label[arm],names(row[arm].ids),row[arm].ok?'命中':
+        [row[arm].miss.length?'漏 '+row[arm].miss.join('、'):'',row[arm].extra.length?'多 '+row[arm].extra.join('、'):''].filter(Boolean).join(' / ')]))+'</details>').join(''));
+  }
+  $('cohort').onchange=cases;cases();
+}
 function change(){
-  tab=location.hash==='#load'?'load':location.hash==='#models'?'models':'mine';
-  for(const name of ['mine','load','models'])$(name).hidden=tab!==name;
+  tab=['load','models','retrieval'].includes(location.hash.slice(1))?location.hash.slice(1):'mine';
+  for(const name of ['mine','load','models','retrieval'])$(name).hidden=tab!==name;
   for(const link of document.querySelectorAll('.switch a'))link.setAttribute('aria-current',link.hash==='#'+tab?'page':'false');
-  $('scope').textContent={mine:'当前模拟账户 · 最近 24 小时的操作记录',load:'本地隔离压测 · 独立模拟账户，不含公网流量',models:'真实 API 实验 · 固定样本，浏览报告不消耗额度'}[tab];
+  $('scope').textContent={retrieval:'规则检索实验 · 观察模型接收了哪些依据',mine:'当前模拟账户 · 最近 24 小时的操作记录',load:'本地隔离压测 · 独立模拟账户，不含公网流量',models:'真实 API 实验 · 固定样本，浏览报告不消耗额度'}[tab];
   $('notice').hidden=true;$('refresh').hidden=tab!=='mine';
+  document.querySelector('footer a[href*="/docs/"]').href='https://github.com/renjh76/order-agent-lab/blob/main/docs/'+
+    (tab==='retrieval'?'Retrieval-v1.5.md':'Operations-v1.4.md');
   if(tab==='mine')refresh();else{serial++;$('save').disabled=false}
 }
 for(const btn of document.querySelectorAll('[data-op]'))btn.onclick=()=>{filter=btn.dataset.op;draw()};
 $('unusual').onchange=draw;$('refresh').onclick=refresh;$('save').onclick=save;
 window.addEventListener('hashchange',()=>{change();window.scrollTo(0,0)});
 window.addEventListener('load',()=>window.scrollTo(0,0));
-panels();change();
+panels();retrievalPanel();change();

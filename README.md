@@ -1,10 +1,16 @@
 # Order Lab · 模拟订单核验与只读 AI 助手
 
-**v1.4.0**　Cloudflare Workers · D1 · Python 3.12 · FastAPI · SQLite · LangGraph · LangChain · pytest · Playwright
+**v1.5.0**　Cloudflare Workers · D1 · Python 3.12 · FastAPI · SQLite · LangGraph · LangChain · pytest · Playwright
 
 [**在线体验**](https://order-lab-replay.fanghao378077.chatgpt.site/) · [**运行监控**](https://order-lab-replay.fanghao378077.chatgpt.site/ops) · [**真实模型评测**](https://order-lab-replay.fanghao378077.chatgpt.site/ops#models) · [交易逻辑](orderlab/domain.py) · [只读工具](orderlab/agent.py) · [评测题库](bench/cases.json) · [MIT](LICENSE)
 
 按限价 10 元买入 100 股，冻结 1,000 元。40 股以 9.80 元成交，撤单时只退 600 元。成交支出 392 元，另外 8 元在成交时已经释放。Order Lab 把这笔账落实到逐笔流水，让助手引用证据解释金额，并支持脱离服务独立复算。
+
+## v1.5 · 问题里有四个主题时，检索漏了什么？
+
+在[工作台](https://order-lab-replay.fanghao378077.chatgpt.site/)运行撤单示例，选择「同时核对四项规则」并查询。展开执行轨迹，可以分开查看检索命中与账本核验时补充的规则。再试「不用说手续费，只想看撤单退款」，观察问题范围如何变化。
+
+[检索对照](https://order-lab-replay.fanghao378077.chatgpt.site/ops#retrieval)中，40 道自拟压力题的规则集合完整命中从 20 道提高到 40 道。只放宽返回数量时命中 29 道。另测历史题从 85/88 变为 86/88。压力题用于调试，不代表线上准确率。[实验方法与失败案例](docs/Retrieval-v1.5.md)
 
 ## v1.4 · 核对模型选择、运行成本与并发写入
 

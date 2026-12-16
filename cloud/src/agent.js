@@ -31,16 +31,16 @@ function route(topic,q){
   if(/冻结|余额/.test(q))return ['frozen','status'];
   return ['status','fills'];
 }
-function explain(e,plan){
+function explain(e,plan,suppressed){
   const o=e.order,a=e.audit.account,fs=e.audit.fills;
   const fills=fs.length?'实际成交 '+fs.slice(0,4).map(f=>f.quantity+' 股 × '+f.price+' 元（支出 '+money(f.quantity*price(f.price))+' 元）').join('、')+
       (fs.length>4?' 等 '+fs.length+' 笔':'')+'，支出 '+o.spent+' 元。成交时已释放价差 '+o.price_improvement_released+' 元。':'尚未成交，成交支出和价差释放均为 0.00 元。';
   const parts={
     refund:o.cancelled_quantity?'撤单只释放未成交部分的冻结款。'+o.cancelled_quantity+' 股 × 限价 '+o.limit_price+' 元 = '+o.cancel_released+' 元。':'这笔订单尚未发生撤单退款。',
     fills,status:'订单'+zhStatus[o.status]+'。委托 '+o.quantity+' 股，已成交 '+o.filled_quantity+' 股，待成交 '+o.open_quantity+' 股，已撤销 '+o.cancelled_quantity+' 股。',
-    balance:'账户可用 '+a.available+' 元 ＋ 冻结 '+a.frozen+' 元 ＋ 累计支出 '+a.spent+' 元 ＝ 初始资金 '+a.initial+' 元。逐笔流水核对一致。',
+    balance:'账户可用 '+a.available+' 元 ＋ 冻结 '+a.frozen+' 元 ＋ 累计支出 '+a.spent+' 元 ＝ 初始资金 '+a.initial+' 元。'+(suppressed?.has('K2')?'':'逐笔流水核对一致。'),
     fees:'本模拟不计手续费、汇率和交收，费用为 0.00 元。',
-    price:'限价 '+o.limit_price+' 元是买入的价格上限。实际成交按成交明细计算，低于限价的差额当场解冻。',
+    price:'限价 '+o.limit_price+' 元是买入的价格上限。'+(suppressed?.has('F2')?'':'实际成交按成交明细计算，低于限价的差额当场解冻。'),
     frozen:'本单初始冻结 '+money(o.quantity*price(o.limit_price))+' 元，当前剩余冻结 '+o.reserved+' 元。'
   };
   return [...new Set(plan)].map(k=>parts[k]).join('\n');
@@ -66,7 +66,7 @@ async function generate(env,q,e,context,hits,usage){
   const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),15000);
   let response;
   try{response=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',redirect:'manual',signal:ctrl.signal,
-    headers:{'Content-Type':'application/json','Accept':'application/json','User-Agent':'OrderLab/1.4','Authorization':'Bearer '+env.DEEPSEEK_API_KEY.trim()},
+    headers:{'Content-Type':'application/json','Accept':'application/json','User-Agent':'OrderLab/1.5','Authorization':'Bearer '+env.DEEPSEEK_API_KEY.trim()},
     body:JSON.stringify({model:selected,messages,thinking:{type:'disabled'},temperature:Number(env.OL_TEMPERATURE||0),response_format:{type:"json_object"},max_tokens:120,stream:false})});
   if(!response.ok){
     const raw=await response.text();

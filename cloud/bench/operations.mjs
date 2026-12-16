@@ -1,3 +1,4 @@
+import {coverage} from './coverage.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -28,5 +29,5 @@ const examples=tests.map(([id,q,target])=>({id,q,target,choices:arms.map(a=>{
   assert.ok(x&&x.http===200);
   return {raw:x.raw,plan:x.plan,correct:x.rawOK,passed:x.pass};
 })}));
-export const publicBench={load,arms,examples,runAt:performanceRun.runAt,started:matrix.start,
+export const publicBench={coverage,load,arms,examples,runAt:performanceRun.runAt,started:matrix.start,
   rateDate:matrix.rates.asOf,node:performanceRun.node,races:performanceRun.races};

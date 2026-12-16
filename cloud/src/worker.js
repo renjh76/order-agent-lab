@@ -1,4 +1,4 @@
-const TTL=86400000,VERSION='1.4.0';
+const TTL=86400000,VERSION='1.5.0';
 const digest=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),n=>n.toString(16).padStart(2,'0')).join('');
 const sql=(db,s,...params)=>params.length?db.prepare(s).bind(...params):db.prepare(s);
 const headers={'cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer','x-robots-tag':'noindex'};
@@ -65,7 +65,7 @@ async function ask(ctx,env,body,fp){
   ctx.steps=[];
   const row=await readStep(ctx,'snapshot',()=>loadLab(ctx));
   if(env.OL_ARCHIVE){intent(body.question,body.order_id);selectOrder(row.lab,body.order_id)}
-  else inspectQuestion(body,row.lab);
+  else inspectQuestion(body,row.lab,env.OL_RAG_V14);
   ctx.steps.push({name:'guard',state:'ok'});
   const found=await sql(db,'SELECT digest,outcome FROM requests WHERE lab=? AND rid=?',id,rid).first();
   if(found){

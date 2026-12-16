@@ -23,4 +23,11 @@ dt,dd{border-bottom:1px solid #eef2f4;padding:8px 0}dt{color:var(--sub)}dd{text-
 .band em{display:block;height:100%;background:#158773;border-radius:5px}.band:nth-child(even) em{background:#235479}
 .case{border-top:1px solid var(--line);padding:12px 0}.case summary{margin:0;font-weight:550}.case p{white-space:pre-line;font-size:15px}
 @media(max-width:750px){.numbers4{grid-template-columns:1fr 1fr}.numbers4 div{padding:0 14px}.numbers4 div:nth-child(3){border-left:0}
-.split{display:block}.switch{gap:17px}.band{grid-template-columns:52px 1fr 90px;gap:8px}.actions{flex-direction:row!important}.numbers4 strong{font-size:22px}.switch a{font-size:15px}.card{padding:15px}}
+.split{display:block}.switch{justify-content:space-between;gap:6px}.band{grid-template-columns:52px 1fr 90px;gap:8px}.actions{flex-direction:row!important}.numbers4 strong{font-size:22px}.switch a{font-size:clamp(12px,3.65vw,15px)}.card{padding:15px}}
+#retrieval .case summary{line-height:1.7}
+#retrieval select{width:auto;max-width:100%;padding:7px;font-size:14px}
+#retrieval .line{flex-wrap:wrap}
+#retrieval .case td{white-space:normal;line-height:1.6}
+#retrieval .case td:first-child{min-width:92px}
+#retrieval .case table{min-width:0;width:100%}
+#retrieval a{color:var(--teal);font-weight:600}

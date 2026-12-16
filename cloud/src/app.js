@@ -75,11 +75,23 @@ function show(record){
   const list=$('evidence');list.replaceChildren();
   timeline(r,list);
   if(r.context?.inherited)list.append(mk('p',r.context.revision_changed?'沿用上一轮话题，已重新读取变化后的账本。':'沿用相同订单范围最近五分钟内的话题。'));
+  if(r.retrieval?.method==='scoped'){
+    const {selected,excluded,supplements,limit,expanded}=r.retrieval;
+    const info=mk('div');info.className='ruleTrace';
+    info.append(mk('b','规则检索 · '+selected.length+' 条'+(limit?' / 本次上限 '+limit+' 条':'')));
+    if(excluded)info.append(mk('p','已跳过 '+excluded+' 段明确排除的内容。'));
+    if(expanded)info.append(mk('p','已识别口语表达。'));
+    const labels={C1:'撤销范围',C2:'撤单退款',C3:'重复撤单',C4:'费用',F1:'买入限价',F2:'成交价差',K1:'资金守恒',K2:'流水核对'};
+    const names=ids=>ids.map(id=>id+' '+labels[id]).join('、');
+    info.append(mk('p','检索命中　'+(names(selected)||'无直接匹配')));
+    if(supplements.length)info.append(mk('p','核验补充　'+names(supplements)));
+    const more=mk('a','查看检索对照实验 →');more.href='/ops#retrieval';info.append(more);list.append(info);
+  }
   if(r.retrieval?.method==='hybrid'){
     const hits=r.retrieval.candidates;
     list.append(mk('p','混合检索 · '+(r.retrieval.expanded?'已识别口语表达 · ':'')+(hits.length?'候选 '+hits.map(v=>v.id+(v.signal?'（意图匹配）':'')).join('、')+'。按订单事件筛选后引用。':'未达到阈值，本次使用核验项对应的规则。')));
   }
-  if(r.rules)list.append(mk('p','依据 · '+r.rules.map(h=>h.id+(h.score==null?'（规则校验）':'（检索 '+h.score.toFixed(2)+'）')).join('、')));
+  if(r.rules&&r.retrieval?.method!=='scoped')list.append(mk('p','依据 · '+r.rules.map(h=>h.id+(h.score==null?'（规则校验）':'（检索 '+h.score.toFixed(2)+'）')).join('、')));
   if(r.plan)list.append(mk('p','核验顺序 · '+r.plan.map(k=>({refund:'撤单',fills:'成交',status:'状态',balance:'账户守恒',fees:'费用',price:'限价',frozen:'冻结'}[k])).join(' / ')));
   for(const item of r.events){
     const o=item.output, key=item.args.order_id||'';
@@ -213,7 +225,7 @@ $('examplePair').onclick=async()=>{
     toast('已完成两单核验，可展开执行轨迹');
   });
 };
-$('prompts').onclick=e=>{if(e.target.tagName==='BUTTON'){choosePrompt(e.target.textContent)}};
+$('prompts').onclick=e=>{if(e.target.tagName==='BUTTON'){choosePrompt(e.target.dataset.prompt||e.target.textContent)}};
 $('questionForm').onsubmit=e=>{e.preventDefault();run(async()=>{txt('ask','核验中');try{
   await act('ask',{question:$('question').value.trim(),order_id:oid,compare_order_id:peer||undefined,live:$('liveMode').checked});
 }finally{txt('ask','查询')}})};

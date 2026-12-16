@@ -66,7 +66,7 @@ details.case summary{display:flex;align-items:baseline;justify-content:space-bet
 @media(max-width:850px){.scale{width:55px}.panel{padding:18px}.intro{gap:14px;padding:22px}.intro div+div{padding-left:18px}.intro strong{font-size:28px}}
 @media(max-width:700px){.intro{grid-template-columns:1fr 1fr;padding:18px;gap:14px}.intro div:first-child{grid-column:1/-1;border-bottom:1px solid #456178;padding-bottom:12px}.intro div+div{padding:0;border:none}.intro small,.intro span{font-size:14px}.panel h2{font-size:19px}.panel{padding:16px}.answers{grid-template-columns:1fr}.heading{display:block}.heading a{display:inline-block;margin-top:7px}.panel .scroll{border:1px solid var(--line)}.panel tbody th{max-width:210px}.case summary small{display:block}.case summary b{align-self:center}.panel .scroll table{min-width:630px}.scale{width:42px}.panel td,.panel th{padding:10px 8px}}
 </style></head><body>${nav}
-<main class="wrap"><section class="heading"><div><h1>模型评测</h1><p>v1.2　·　${experiment.started.slice(0,10)}　·　DeepSeek Flash 同题对照</p></div><div class="links"><a href="/ops#models">v1.4 模型对照</a><a href="/scenarios">v1.3 场景回归与参考答案 →</a><a href="/evaluation/v1-1">v1.1 提示词实验</a></div></section>
+<main class="wrap"><section class="heading"><div><h1>模型评测</h1><p>v1.2　·　${experiment.started.slice(0,10)}　·　DeepSeek Flash 同题对照</p></div><div class="links"><a href="/ops#retrieval">v1.5 检索对照</a><a href="/ops#models">v1.4 模型对照</a><a href="/scenarios">v1.3 场景回归与参考答案 →</a><a href="/evaluation/v1-1">v1.1 提示词实验</a></div></section>
 <section class="intro">
 <div><span>订单问答 · 两组各通过</span><strong>21 / 24</strong><small>通过率均为 87.5%，没有提升</small></div>
 <div><span>有匹配规则的订单题</span><strong>14 → 18</strong><small>相同的 24 道题</small></div>

@@ -60,7 +60,8 @@ async function trial(test,arm){
   const previous=prior?.rows.find(x=>x.id===id&&x.arm===name);
   if(prior)assert.ok(previous);
   const t=current={id,arm:name,model,previous,need:keys.split(' ')};
-  const db=localDB(),env={DB:db,DEEPSEEK_API_KEY:key,OL_EXPERIMENT_MODEL:model,OL_POLICY:policy};
+  // Reconstruct the historical prompts only for replay. Fresh trials use today's retrieval.
+  const db=localDB(),env={DB:db,OL_RAG_V14:!!prior,DEEPSEEK_API_KEY:key,OL_EXPERIMENT_MODEL:model,OL_POLICY:policy};
   let revision=0;
   async function call(op,data){
     const res=await worker.fetch(new Request('https://local.test/api/'+op,{method:'POST',

@@ -9,7 +9,7 @@ function expandQuestion(question){
 }
 const outsideRule = new RegExp(SIGNALS.exclude);
 const features = Object.entries(SIGNALS.rules).map(([id,list])=>[id,new RegExp(list.join('|'))]);
-function hybrid(question,rerank=true){
+function hybrid(question,rerank=true,limit=2,independentRefund=false){
   const compact=question.replace(/\s+/g,'');
   if(outsideRule.test(compact))return [];
   const q=normalize(counts(question));
@@ -22,10 +22,10 @@ function hybrid(question,rerank=true){
     const longest=Math.max(0,...terms.split(' ').filter(t=>compact.includes(t)).map(t=>t.length));
     let score=.60*cosine+.22*Math.min(1,longest/3);
     if(rerank){
-      if(id==='C2'&&repeated)score=0;
+      if(id==='C2'&&repeated&&!independentRefund)score=0;
       else if(match.has(id))score+=.51;
       else if(match.size)score*=.5;
     }
     return {id,score:Math.min(1,+score.toFixed(8)),signal:match.has(id)};
-  }).filter(x=>x.score>=cut).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id)).slice(0,2);
+  }).filter(x=>x.score>=cut).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id)).slice(0,limit);
 }

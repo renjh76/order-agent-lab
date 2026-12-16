@@ -35,23 +35,27 @@ function decompose(q){
   if(!plan.length&&/成交/.test(q))plan.push('status','fills');
   return plan;
 }
-function inspectQuestion(body,lab){
+function inspectQuestion(body,lab,archive=false){
   const {order_id:oid,compare_order_id:other,question}=body;
-  const q=validateInput(question,oid,other);
+  const original=validateInput(question,oid,other);
+  const focus=archive?null:topicScope(original);
+  const q=focus?.positive??original;
   selectOrder(lab,oid);
   if(other!==undefined){
     requireThat(typeof other==='string'&&/^O-\d{6,10}$/.test(other)&&other!==oid,'请选择两笔不同的订单。');
     selectOrder(lab,other);
   }
+  if(focus?.excluded&&!scopePlan(expandQuestion(q)).length)
+    clarify('请说明还需要核对哪一项。',['查看订单状态','查询成交支出','核对账户余额']);
   const scope=q.replace(/(?:两笔|第二笔|另一笔|哪一?笔)(?:成交|流水|退款|支出明细)/g,'明细');
   const wantsTwo=/两笔|两单|两个订单|这俩|对比|比较|另一笔|第二笔|上一单|哪一?笔|两张/.test(scope);
   if(wantsTwo&&!other)clarify('先在「对比订单」里选择另一笔，再查询两单。',['比较两单的成交支出和剩余冻结','比较两单的状态']);
-  if(!isRepeat(q)&&!decompose(expandQuestion(q)).length){
+  if(!isRepeat(q)&&!(archive?decompose:scopePlan)(expandQuestion(q)).length){
     if(other&&/加起来|合计|一共|两笔|两单|比较|对比/.test(q))
       clarify('要比较两笔订单的哪一项？',['两单合计成交支出','两单合计冻结金额','两单合计成交股数']);
     if(/那笔钱|这笔钱|那部分|那点钱|那笔款|那笔金额|这笔款|那.{1,3}[毛角块元].{0,8}(能用|可用|退回)/.test(q))
       clarify('你想核对哪一笔资金？',['撤单退回多少钱？','成交价差是多少？','还有多少资金冻结？']);
-    intent(question,oid,other);
+    intent(q,oid,other);
   }
 }
 const cents=s=>Number(s.replace('.',''));
@@ -103,8 +107,10 @@ function confirmReleases(order,rows){
 async function assistant(env,lab,body,ctx){
   const {order_id:oid,compare_order_id:other,question:q,request_id:rid}=body;
   const start=ctx.now,context=ctx.context,steps=ctx.steps,events=[];
-  const expanded=expandQuestion(context.resolved.normalize('NFKC').replace(/\s/g,''));
-  const required=isRepeat(q)?context.previous:decompose(expanded);
+  const scope=env.OL_RAG_V14?null:topicScope(context.resolved);
+  const normalized=context.resolved.normalize('NFKC').replace(/\s/g,'');
+  const expanded=expandQuestion(scope?.positive??normalized);
+  const required=isRepeat(q)?context.previous:(scope?scopePlan:decompose)(expanded);
   const ids=other?[oid,other]:[oid];
   const call=(name,args,fn)=>{
     const output=fn();
@@ -114,18 +120,27 @@ async function assistant(env,lab,body,ctx){
   };
   steps.push({name:'decompose',state:'ok',sections:required});
   const orders=ids.map(order_id=>call('lookup_order',{order_id},()=>publicOrder(selectOrder(lab,order_id))));
-  const candidates=hybrid(expanded);
-  const hits=applicable(expanded,candidates,orders.find(o=>o.cancelled_quantity)||orders[0]);
+  const relevant=orders.find(o=>o.cancelled_quantity)||orders[0];
+  const result=scope?scopedSearch(normalized,relevant,scope):null;
+  const candidates=result?.candidates??hybrid(expanded);
+  const hits=result?.hits??applicable(expanded,candidates,relevant);
   steps.push({name:'retrieve',state:hits.length?'ok':'fallback',ids:hits.map(h=>h.id)});
   // Check accounting before spending the single model allowance.
   if(other)context.peerStatus=orders[1].status;
-  const {usage,mode,reason,calls,tokens,rawPlan}=await chooseSections(env,body,ctx,{order:orders[0]},hits);
+  const request=scope?.excluded?{...body,question:scope.positive}:body;
+  const {usage,mode,reason,calls,tokens,rawPlan}=await chooseSections(env,request,ctx,{order:orders[0]},hits);
   const plan=planSections(q,context.previous,required,rawPlan,orders);
+  if(scope?.excluded&&scope.suppressed.has('F2')&&!required.includes('fills')&&plan.includes('fills'))
+    plan.splice(plan.indexOf('fills'),1);
   const adjusted=!!rawPlan&&rawPlan.join()!==plan.join();
   steps.push({name:'plan',state:reason?'fallback':adjusted?'replan':'ok',sections:plan});
-  const refs=related(expanded,plan,hits,orders[0]);
+  let refs=related(expanded,plan,hits,orders[0]);
   if(other){
     for(const ref of related(expanded,plan,hits,orders[1]))if(!refs.some(x=>x.id===ref.id))refs.push(ref);
+  }
+  if(scope?.excluded){
+    const direct=refs.filter(r=>!scope.suppressed.has(r.id));
+    if(direct.length)refs=direct;
   }
   call('lookup_rule',{ids:refs.map(r=>r.id)},()=>({
     rule_id:refs[0].rule_id,text:refs.map(r=>'['+r.id+'] '+passages.find(p=>p.id===r.id).text).join(' ')
@@ -151,19 +166,21 @@ async function assistant(env,lab,body,ctx){
     const summaryText=comparisonText(plan,summary);
     if(summaryText)parts.push(summaryText);
   }
-  if(each.length)for(const e of snapshots)parts.push((other?e.order.order_id+' · '+e.order.symbol+'\n':'')+explain(e,each));
+  if(each.length)for(const e of snapshots)parts.push((other?e.order.order_id+' · '+e.order.symbol+'\n':'')+explain(e,each,scope?.suppressed));
   if(other){
     const common=plan.filter(k=>!each.includes(k));
-    if(common.length)parts.push(explain(snapshots[0],common));
+    if(common.length)parts.push(explain(snapshots[0],common,scope?.suppressed));
   }
-  if(/已成交的股票保留|可撤数量|可撤股/.test(expanded))parts.push(passages.find(c=>c.id==='C1').text);
-  if(/重复|两次|多次/.test(expanded)&&/退款|撤单|撤销|取消/.test(expanded))parts.push(passages.find(c=>c.id==='C3').text);
+  if((scope&&hits.some(h=>h.id==='C1'))||/已成交的股票保留|可撤数量|可撤股/.test(expanded))parts.push(passages.find(c=>c.id==='C1').text);
+  if((scope&&hits.some(h=>h.id==='C3'))||(/重复|两次|多次/.test(expanded)&&/退款|撤单|撤销|取消/.test(expanded)))parts.push(passages.find(c=>c.id==='C3').text);
   steps.push({name:'verify',state:'ok',revision:lab.ledger.length});
   return {run_id:rid,schema_version:2,simulation:true,status:'ok',order_id:oid,compare_order_id:other,question:q,
     started_at:new Date(start).toISOString(),completed_at:new Date().toISOString(),
     result:{status:'ok',answer:parts.join('\n\n'),mode,plan,raw_plan:rawPlan,usage,comparison,
       context:{inherited:context.inherited,revision_changed:context.revision_changed},steps,
-      rules:refs,retrieval:{method:'hybrid',expanded:expanded!==context.resolved.normalize('NFKC').replace(/\s/g,''),candidates},
+      rules:refs,retrieval:scope?{method:'scoped',expanded:expanded!==scope.positive,candidates,
+        selected:hits.map(h=>h.id),limit:result.limit,excluded:scope.excluded,supplements:refs.filter(r=>r.score==null).map(r=>r.id)}:
+        {method:'hybrid',expanded:expanded!==normalized,candidates},
       trace:steps.map(x=>x.name),model:mode==='deepseek'?MODEL:'rules',reason,events,evidence:snapshots[0],
       citations:[...new Set(refs.map(x=>x.rule_id))],metrics:{tool_calls:events.length,external_calls:calls,tokens,
         retries:steps.filter(x=>x.state==='retry').length,duration_ms:Date.now()-start}}};
