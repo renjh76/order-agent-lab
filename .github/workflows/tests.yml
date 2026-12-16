@@ -6,6 +6,38 @@ permissions:
   contents: read
 
 jobs:
+  cloud:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Exercise the Worker, then verify the resulting export in Python
+        run: |
+          cd cloud
+          node build.mjs
+          node check.mjs ../snapshot.json
+          cd ..
+          python3 -m tools.verify_export snapshot.json
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify Dockerized FastAPI service
+        run: |
+          docker compose up --build --wait --wait-timeout 90
+          curl --fail -sS http://127.0.0.1:8767/api/ready
+          curl --fail -sS -H 'Content-Type: application/json' --data '{"symbol":"DEMO","quantity":100,"limit_price":"10.00","request_id":"smoke"}' http://127.0.0.1:8767/api/orders
+          curl --fail -sS http://127.0.0.1:8767/api/state | python3 -c "import json,sys; assert json.load(sys.stdin)['account']['frozen']=='1000.00'"
+      - if: always()
+        run: docker compose down
   regression:
     runs-on: ubuntu-latest
     timeout-minutes: 15

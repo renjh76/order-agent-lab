@@ -1,0 +1,12 @@
+**
+!orderlab/
+!orderlab/*.py
+!orderlab/rulebook.json
+!web/
+!web/*.js
+!web/*.html
+!web/*.css
+!requirements.lock.txt
+**/.env*
+**/__pycache__/
+**/*.db*

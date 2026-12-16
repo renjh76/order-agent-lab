@@ -1,12 +1,24 @@
 # Order Lab · 模拟订单核验与只读 AI 助手
 
-**v0.6.0**　Python 3.12 · SQLite · LangChain · Pytest · Playwright
+**v1.0.0**　Cloudflare Workers · D1 · Python 3.12 · FastAPI · SQLite · LangChain · pytest · Playwright
 
 [**在线体验**](https://order-lab-replay.fanghao378077.chatgpt.site/) · [交易逻辑](orderlab/domain.py) · [只读工具](orderlab/agent.py) · [评测题库](bench/cases.json) · [MIT](LICENSE)
 
 按限价 10 元买入 100 股，冻结 1,000 元。40 股以 9.80 元成交，撤单时只退 600 元。成交支出 392 元，另外 8 元在成交时已经释放。Order Lab 把这笔账落实到逐笔流水，让助手引用证据解释金额，并支持脱离服务独立复算。
 
-## 三种体验方式
+## 在线操作
+
+打开 [模拟交易工作台](https://order-lab-replay.fanghao378077.chatgpt.site/)，点击「运行撤单示例」，或自行提交一笔限价委托、分笔成交，再撤销剩余数量。示例执行真实的模拟账本写入，默认使用免费规则核验。可选 DeepSeek 分析问题。金额和价格由服务端从订单、成交记录、流水复算。下载的 JSON 可交给 `python -m tools.verify_export 文件名.json` 独立检查。
+
+[云端实现及使用边界](cloud/README.md) · [旧版回放和故障示例](https://order-lab-replay.fanghao378077.chatgpt.site/replay) · [自动化测试](https://github.com/renjh76/order-agent-lab/actions)
+
+| 运行方式 | 技术与职责 |
+| --- | --- |
+| 公共工作台 | Worker + D1。匿名浏览器隔离，限额 5 次/访客/日、30 次/全站/日，累计 150 次。 |
+| Python 本地服务 | FastAPI + SQLite + LangChain。在本机运行完整工具调用实验，不要作为多人服务公开。 |
+| 静态回放 | 浏览器离线展示固定测试样例，不调用模型。 |
+
+## 其他体验方式
 
 | 目标 | 入口 | 运行条件 |
 | --- | --- | --- |
@@ -32,9 +44,13 @@ flowchart LR
 
 **可复现实验**　用 10,000 元初始资金运行 [撤单故障注入](tools/bug_experiment.py)。在隔离环境中关闭守恒校验，误退整笔冻结金额会让余额达到 10,008 元。恢复保护并按剩余冻结额退款后，余额为 9,608 元。
 
-**验证范围**　Windows、Python 3.12 和 Edge 下运行 232 项测试，另有 58 道离线行为评测。可在 [Actions](https://github.com/renjh76/order-agent-lab/actions) 查看 Linux 运行结果。评测使用合成订单及固定离线适配器，真实模型效果需单独测量。
+**验证范围**　v0.6.0 曾在 Windows、Python 3.12 和 Edge 下运行 232 项测试，另有 58 道离线行为评测。可在 [Actions](https://github.com/renjh76/order-agent-lab/actions) 查看 Linux 运行结果。评测使用合成订单及固定离线适配器，真实模型效果需单独测量。
 
 ## 本地部署
+
+安装 Docker 后，在仓库根目录运行 `docker compose up --build -d`。浏览器访问 [本地模拟器](http://127.0.0.1:8767) 或 [FastAPI 接口文档](http://127.0.0.1:8767/docs)。停止用 `docker compose down`，默认保留名为 labdata 的卷。仅绑定本机，默认全离线，未挂载工作站密钥。需要换端口时只改 compose.yaml 中的宿主端口。
+
+不使用 Docker 时，安装下方依赖后可运行 `python -m uvicorn orderlab.asgi:create_app --factory --host 127.0.0.1 --port 8767`。默认账本是 data/api.db，与原桌面版分开。
 
 建议在新目录中使用 Python 3.12 和锁定依赖。Windows PowerShell 可执行以下命令。
 
