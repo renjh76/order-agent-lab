@@ -103,7 +103,7 @@ async function serve(req,env,sample){
   }
   if(path==='/api/health')return json({version:VERSION,ok:true,simulation:true});
   if(path==='/api/ready'){
-    await sql(db,'SELECT 1 FROM labs,requests,windows,credits LIMIT 0').all();
+    await sql(db,'SELECT 1 FROM labs,requests,windows,credits,observations LIMIT 0').all();
     return json({version:VERSION,ok:true,model:!!env.DEEPSEEK_API_KEY});
   }
   const write=method==='POST';

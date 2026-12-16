@@ -88,6 +88,28 @@ def test_pair_workbench(cloud, browser, tmp_path, width):
         page.locator("#pair summary").first.click()
         expect(page.locator("#pair details").first).to_contain_text("612.00")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.goto(cloud + "/ops")
+        expect(page.locator("#historyTable")).to_contain_text("问答")
+        page.locator('[data-op="ask"]').click()
+        expect(page.locator("#historyTable")).not_to_contain_text("提交委托")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        with page.expect_download() as metrics_download:
+            page.locator("#save").click()
+        metrics = metrics_download.value.path().read_text(encoding="utf8")
+        assert "O-00000" not in metrics and "两笔" not in metrics
+        assert json.loads(metrics)["records"]
+        assert not any(r["external"] for r in json.loads(metrics)["records"])
+        page.locator('.switch [href="#load"]').click()
+        expect(page.locator("#load")).to_contain_text("4,608")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.locator('.switch [href="#models"]').click()
+        expect(page.locator("#models details")).to_have_count(32)
+        expect(page.locator("#models")).to_contain_text("31/32")
+        page.locator("#models details summary").last.click()
+        expect(page.locator("#models details").last.locator("table")).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.locator('.switch [href="#mine"]').click()
+        expect(page.locator("#refresh")).to_be_enabled()
         assert not errors
     finally:
         context.close()

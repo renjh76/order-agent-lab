@@ -1,4 +1,5 @@
 import {readFile,writeFile,mkdir,copyFile,rm} from 'node:fs/promises';
+import {publicBench} from './bench/operations.mjs';
 import {scenarios} from './bench/scenarios.mjs';
 import {comparison} from './bench/comparison.mjs';
 import {reportHtml} from './bench/report.mjs';
@@ -11,6 +12,11 @@ await writeFile('dist/.openai/hosting.json',JSON.stringify(config));
 const files={'/':'index.html','/app.js':'app.js','/style.css':'style.css','/replay':'replay.html'};
 const assets={};
 for(const [path,f] of Object.entries(files))assets[path]=await read('src/'+f);
+const header=assets['/'].slice(assets['/'].indexOf('<header>'),assets['/'].indexOf('</header>')+9)
+  .replace('class="active" href="/"','href="/"').replace('href="/ops"','class="active" aria-current="page" href="/ops"');
+assets['/ops']=(await read('src/ops.html')).replace('<!-- NAV -->',header);
+assets['/ops.css']=await read('src/ops.css');
+assets['/ops.js']="'use strict';\nconst BENCH="+JSON.stringify(publicBench)+";\n"+await read('src/ops.js');
 assets['/evaluation/v1-1']=reportHtml(assets['/']);
 assets['/scenarios']=scenarios(assets['/']);
 assets['/evaluation']=comparison(assets['/']);

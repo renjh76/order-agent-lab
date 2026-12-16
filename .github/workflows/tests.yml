@@ -1,6 +1,9 @@
 name: Order Lab offline tests
 
-on: [push, pull_request]
+on:
+  push:
+    branches: ['**']
+  pull_request:
 
 permissions:
   contents: read
@@ -24,6 +27,9 @@ jobs:
           node bench/experiment.mjs
           node bench/experiment.mjs --replay
           node bench/validate.mjs
+          node bench/monitor.mjs
+          node bench/load.mjs --smoke
+          node bench/matrix.mjs --replay
           node bench/planning.mjs --export ../paired-export.json
           cmp bench/sealed.json ../bench/round2/sealed.json
           cmp bench/retrieval.json ../bench/reference/p1-retrieval.json

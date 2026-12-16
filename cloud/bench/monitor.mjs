@@ -10,6 +10,11 @@ async function call(op,data,id=a,status=200){
     headers:{'x-lab-key':id,'content-type':'application/json'},body:data?JSON.stringify(data):undefined}),env);
   assert.equal(r.status,status);return r.json();
 }
+for(const [url,type,marker] of [['/ops','text/html','运行监控'],['/ops.css','text/css','.numbers4'],['/ops.js','text/javascript','const BENCH=']]){
+  const r=await worker.fetch(new Request('https://local.test'+url),env);
+  assert.equal(r.status,200);assert.ok(r.headers.get('content-type').startsWith(type));
+  assert.ok((await r.text()).includes(marker));
+}
 let calls=0;
 globalThis.fetch=async()=>{
   calls++;

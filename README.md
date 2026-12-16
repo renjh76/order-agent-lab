@@ -1,10 +1,18 @@
 # Order Lab · 模拟订单核验与只读 AI 助手
 
-**v1.3.0**　Cloudflare Workers · D1 · Python 3.12 · FastAPI · SQLite · LangGraph · LangChain · pytest · Playwright
+**v1.4.0**　Cloudflare Workers · D1 · Python 3.12 · FastAPI · SQLite · LangGraph · LangChain · pytest · Playwright
 
-[**在线体验**](https://order-lab-replay.fanghao378077.chatgpt.site/) · [**真实模型评测**](https://order-lab-replay.fanghao378077.chatgpt.site/evaluation) · [交易逻辑](orderlab/domain.py) · [只读工具](orderlab/agent.py) · [评测题库](bench/cases.json) · [MIT](LICENSE)
+[**在线体验**](https://order-lab-replay.fanghao378077.chatgpt.site/) · [**运行监控**](https://order-lab-replay.fanghao378077.chatgpt.site/ops) · [**真实模型评测**](https://order-lab-replay.fanghao378077.chatgpt.site/ops#models) · [交易逻辑](orderlab/domain.py) · [只读工具](orderlab/agent.py) · [评测题库](bench/cases.json) · [MIT](LICENSE)
 
 按限价 10 元买入 100 股，冻结 1,000 元。40 股以 9.80 元成交，撤单时只退 600 元。成交支出 392 元，另外 8 元在成交时已经释放。Order Lab 把这笔账落实到逐笔流水，让助手引用证据解释金额，并支持脱离服务独立复算。
+
+## v1.4 · 核对模型选择、运行成本与并发写入
+
+运行双单示例后，在[我的操作](https://order-lab-replay.fanghao378077.chatgpt.site/ops)查看当前账户的请求耗时、规则回退、计划修正、模型用量与预估费用。重复提交时可以核对是否复用了原结果。
+
+- [模型对照](https://order-lab-replay.fanghao378077.chatgpt.site/ops#models)展示 32 道合成题的 96 次真实 API 调用。Flash 原提示词、Flash 精简提示词、V4 Pro 原提示词分别准确选中 28、31、26 题的全部核验项。经过服务端规则校正，三组均通过 32 题。可展开 B07 查看多选如何被纠正。
+- [并发测试](https://order-lab-replay.fanghao378077.chatgpt.site/ops#load)覆盖 4,608 次本地 HTTP 请求。另测 12 个相同委托同时提交，验证只记账一次。内存 SQLite 数据不代表公网 D1 容量。
+- [复现与限制](docs/Operations-v1.4.md) · [结果采集](cloud/src/telemetry.js) · [离线回放](cloud/bench/matrix.mjs) · [自动发布](.github/workflows/release.yml)
 
 ## v1.3 · 让助手同时核对两笔订单
 

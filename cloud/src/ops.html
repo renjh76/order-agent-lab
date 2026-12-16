@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>运行监控 · Order Lab</title>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/ops.css">
+<script src="/ops.js" defer></script></head><body>
+<!-- NAV -->
+<main class="wrap">
+<section class="heading"><div><h1>运行监控</h1><p id="scope">仅显示当前模拟账户最近 24 小时内的操作。</p></div>
+<div class="actions"><button class="outline" id="refresh">刷新数据</button><button id="save" disabled>导出指标</button></div></section>
+<div class="switch" aria-label="查看数据"><a href="#mine">我的操作</a><a href="#load">并发测试</a><a href="#models">模型对照</a></div>
+<p role="status" id="notice" hidden></p>
+<section id="mine">
+<div class="line"><span class="caption" id="asof"></span>
+<div class="filter"><button data-op="all">全部</button><button data-op="ask">问答</button><button data-op="trade">模拟委托</button></div></div>
+<div class="numbers4" id="metrics"></div>
+<div class="split">
+<section class="card"><div class="line"><h2>请求耗时</h2><small id="p50"></small></div>
+<div id="bars"></div><small id="axis"></small></section>
+<section class="card"><h2>模型用量</h2><div id="usage"></div></section>
+</div>
+<section class="card"><div class="line"><h2>操作记录</h2><label><input type="checkbox" id="unusual"> 仅看异常、澄清、重试与修正</label></div><p id="breakdown"></p><div id="historyTable"></div></section>
+<p class="foot">统计提交、成交、撤单和问答，最多保留最近 120 条供查看。加载页面、重置、未通过鉴权或限流的请求不计入。耗时截至业务响应生成，不含指标写入和浏览器传输。费用以有用量记录的调用按峰时单价估算。重置会清空指标，不恢复模型额度。</p>
+</section>
+<section id="load" hidden></section><section id="models" hidden></section>
+<footer><a href="/">返回工作台</a><a href="https://github.com/renjh76/order-agent-lab/blob/main/docs/Operations-v1.4.md">复现方法</a><a href="https://api-docs.deepseek.com/quick_start/pricing/">DeepSeek 官方定价</a></footer>
+</main></body></html>

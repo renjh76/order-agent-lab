@@ -2,6 +2,10 @@
 
 [访问工作台](https://order-lab-replay.fanghao378077.chatgpt.site/)　·　[回放 v0.6.0 的固定样例](https://order-lab-replay.fanghao378077.chatgpt.site/replay)
 
+### v1.4 运行监控
+
+[我的操作](https://order-lab-replay.fanghao378077.chatgpt.site/ops)展示当前账户最近 24 小时内最多 120 条指标。部署时按顺序应用 drizzle 目录下的 0000 与 0001 迁移。已有 0000 时仅追加 0001。使用 Node 24 执行 `npm test` 可以离线验证监控、并发写入与 96 条真实模型记录。[复现步骤、付费限制及测量边界](../docs/Operations-v1.4.md)
+
 ### 请求链路
 
 - 浏览器生成一个随机体验凭证，保存在当前浏览器的站点存储。服务端按凭证摘要划分模拟账本。同一浏览器的不同标签页共享账户。请勿分享凭证或输入真实交易信息。

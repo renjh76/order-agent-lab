@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f3f6f8"><title>Order Lab · 模拟交易工作台</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
 <body>
 <header><div class="wrap top"><a class="logo" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#10324b"/><path d="M8 20h5c7 0 7-9 13-9h5M8 20h23M8 20h5c7 0 7 9 13 9h5" stroke="#69e7c1" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>Order Lab</a>
-<nav><a class="active" href="/">工作台</a><a href="/evaluation">模型评测</a><a href="/replay">案例回放</a><a href="https://github.com/renjh76/order-agent-lab" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M7 3H3v10h10V9M9 2h5v5M7 9l7-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></nav></div></header>
+<nav><a class="active" href="/">工作台</a><a href="/evaluation">模型评测</a><a href="/ops">运行监控</a><a href="/replay">案例回放</a><a href="https://github.com/renjh76/order-agent-lab" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M7 3H3v10h10V9M9 2h5v5M7 9l7-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></nav></div></header>
 <main class="wrap">
 <section class="heading"><div><h1>模拟交易工作台</h1><p>从一笔限价买单开始，跟踪每一笔资金变化。</p></div>
 <div class="actions"><button class="muted" id="reset">重置账户</button><button class="outline" id="example"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path d="M4 2l9 6-9 6z" fill="currentColor"/></svg>运行撤单示例</button></div></section>
@@ -47,7 +47,7 @@
 <div id="path"></div><details><summary>展开执行轨迹与核验依据</summary><div id="evidence"></div></details></div>
 <div id="history"></div><a href="/scenarios" class="cases">查看 24 道场景题和参考答案 →</a></section>
 </div></div>
-<footer>Order Lab v1.3　·　模拟数据，无真实交易。账户仅限当前浏览器，24 小时后过期。<a href="/replay">查看故障复现与测试结果</a></footer>
+<footer>Order Lab v1.4　·　模拟数据，无真实交易。账户仅限当前浏览器，24 小时后过期。<a href="/replay">查看故障复现与测试结果</a></footer>
 </main><div id="toast" role="status" hidden></div>
 <dialog id="confirm"><form method="dialog"><h2 id="confirmTitle"></h2><p id="confirmText"></p><div class="actions"><button value="cancel">返回</button><button class="primary" value="yes" id="accept">确认</button></div></form></dialog>
 </body></html>

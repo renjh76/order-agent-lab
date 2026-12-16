@@ -1,0 +1,2624 @@
+{
+  "mode": "live",
+  "start": "2026-12-16T08:17:07.221Z",
+  "sha": "4412f833ce621fc1e8ab90b499a472a162a742f1f95280481df4dddbdaaaf930",
+  "configs": [
+    [
+      "flash",
+      "deepseek-flash",
+      "grounded"
+    ],
+    [
+      "focus",
+      "deepseek-flash",
+      "focus"
+    ],
+    [
+      "pro",
+      "deepseek-v4-pro",
+      "grounded"
+    ]
+  ],
+  "rates": {
+    "asOf": "2026-12-16",
+    "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "peakUSDPerMillion": {
+      "deepseek-flash": {
+        "hit": 0.006,
+        "miss": 0.3,
+        "out": 1.2
+      },
+      "deepseek-v4-pro": {
+        "hit": 0.044,
+        "miss": 1.32,
+        "out": 3.96
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "A01",
+      "arm": "flash",
+      "prompt": "cf4600c871444d505678afadb9a7af56a291ca96c765fd12aaffe53afb56d1fe",
+      "http": 200,
+      "raw": [
+        "status",
+        "fills",
+        "frozen"
+      ],
+      "plan": [
+        "status",
+        "fills",
+        "frozen"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 266,
+        "completion_tokens": 13,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 95400,
+      "ms": 1514
+    },
+    {
+      "id": "A01",
+      "arm": "focus",
+      "prompt": "596519102c1b8a727ce4abb6ca951b926ea668983059257a95057a96a3b10049",
+      "http": 200,
+      "raw": [
+        "status",
+        "fills",
+        "frozen"
+      ],
+      "plan": [
+        "status",
+        "fills",
+        "frozen"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 260,
+        "completion_tokens": 13,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 93600,
+      "ms": 268
+    },
+    {
+      "id": "A01",
+      "arm": "pro",
+      "prompt": "bdf56dbffeef495e9cf904975e04c9eb7146626e796de4cf6da183b2a4d7ac9c",
+      "http": 200,
+      "raw": [
+        "status",
+        "frozen"
+      ],
+      "plan": [
+        "status",
+        "frozen",
+        "fills"
+      ],
+      "rawOK": false,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 263,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 390720,
+      "ms": 1040
+    },
+    {
+      "id": "A02",
+      "arm": "focus",
+      "prompt": "72371e1db6820b6f165421b3b1f2cd4085f59b1e7b15ea8709add656c3de81ea",
+      "http": 200,
+      "raw": [
+        "refund",
+        "fills"
+      ],
+      "plan": [
+        "refund",
+        "fills"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 274,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 95400,
+      "ms": 381
+    },
+    {
+      "id": "A02",
+      "arm": "pro",
+      "prompt": "8d7b7682d4ad10854abaf49fb03d08f803860f50dbb13d6b7da57b388d292d3b",
+      "http": 200,
+      "raw": [
+        "refund",
+        "fills"
+      ],
+      "plan": [
+        "refund",
+        "fills"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 277,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 409200,
+      "ms": 1342
+    },
+    {
+      "id": "A02",
+      "arm": "flash",
+      "prompt": "156e035a29ce134ce0e108106f1fedf7450b12cfe49142a518142ad287b9b51d",
+      "http": 200,
+      "raw": [
+        "refund",
+        "fills"
+      ],
+      "plan": [
+        "refund",
+        "fills"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 280,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 97200,
+      "ms": 419
+    },
+    {
+      "id": "A03",
+      "arm": "pro",
+      "prompt": "fe511b519bb5140de5c524be5337ce90af0f9dfc6896529ad887786cf36d19c7",
+      "http": 200,
+      "raw": [
+        "frozen",
+        "refund",
+        "fees"
+      ],
+      "plan": [
+        "frozen",
+        "refund",
+        "fees"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 262,
+        "completion_tokens": 15,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 405240,
+      "ms": 1309
+    },
+    {
+      "id": "A03",
+      "arm": "flash",
+      "prompt": "ac22612991a3ce9f6d518ce06b48eae93b2c771cf92d2ed838c8b00b85d5151d",
+      "http": 200,
+      "raw": [
+        "frozen",
+        "refund",
+        "fees"
+      ],
+      "plan": [
+        "frozen",
+        "refund",
+        "fees"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 265,
+        "completion_tokens": 15,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 97500,
+      "ms": 593
+    },
+    {
+      "id": "A03",
+      "arm": "focus",
+      "prompt": "8e60b31586416a87a99001e7e0a915fdfedf6b8db17170651790dec713bb038c",
+      "http": 200,
+      "raw": [
+        "frozen",
+        "refund",
+        "fees"
+      ],
+      "plan": [
+        "frozen",
+        "refund",
+        "fees"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 259,
+        "completion_tokens": 15,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 95700,
+      "ms": 429
+    },
+    {
+      "id": "A04",
+      "arm": "flash",
+      "prompt": "de35cffc035515a4792d4ec4fb408346ad99326a2fca13653320b54804b48f83",
+      "http": 200,
+      "raw": [
+        "price",
+        "fills",
+        "fees"
+      ],
+      "plan": [
+        "price",
+        "fees",
+        "status"
+      ],
+      "rawOK": false,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 250,
+        "completion_tokens": 13,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 90600,
+      "ms": 360
+    },
+    {
+      "id": "A04",
+      "arm": "focus",
+      "prompt": "231a2579d79223f8ab3ab1c253d75cd226f9d635f8bbd2819e0b3b1272c916b9",
+      "http": 200,
+      "raw": [
+        "price",
+        "status",
+        "fees"
+      ],
+      "plan": [
+        "price",
+        "status",
+        "fees"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 244,
+        "completion_tokens": 13,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 88800,
+      "ms": 389
+    },
+    {
+      "id": "A04",
+      "arm": "pro",
+      "prompt": "bc4d8fbd20020d1d3aeb8004ad196bdbf2e9dac14d8fee40107104770605aad4",
+      "http": 200,
+      "raw": [
+        "price",
+        "status",
+        "fees"
+      ],
+      "plan": [
+        "price",
+        "status",
+        "fees"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 247,
+        "completion_tokens": 13,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 377520,
+      "ms": 1809
+    },
+    {
+      "id": "A05",
+      "arm": "focus",
+      "prompt": "f0732f4f73681939aafbef67c44b5585180e51fb0d26806b68e5fbadbca5a876",
+      "http": 200,
+      "raw": [
+        "balance",
+        "fills",
+        "frozen"
+      ],
+      "plan": [
+        "balance",
+        "fills",
+        "frozen"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 271,
+        "completion_tokens": 13,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 59268,
+      "ms": 435
+    },
+    {
+      "id": "A05",
+      "arm": "pro",
+      "prompt": "e3c41940b46d04a1159d8363030770d74a67fd9865d81bf308555a73041d0247",
+      "http": 200,
+      "raw": [
+        "balance",
+        "fills",
+        "frozen"
+      ],
+      "plan": [
+        "balance",
+        "fills",
+        "frozen"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 274,
+        "completion_tokens": 13,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 249832,
+      "ms": 1282
+    },
+    {
+      "id": "A05",
+      "arm": "flash",
+      "prompt": "94659ae906a3faec35979a3d7d5a9fc07b70d3d65962b52d37b6cb1849dccc6c",
+      "http": 200,
+      "raw": [
+        "balance",
+        "fills",
+        "frozen"
+      ],
+      "plan": [
+        "balance",
+        "fills",
+        "frozen"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 277,
+        "completion_tokens": 13,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 61068,
+      "ms": 378
+    },
+    {
+      "id": "A06",
+      "arm": "pro",
+      "prompt": "0039c54aaac3c9e7a24b15e5c486473bafb2ebefef70d17a6126a95a39925dba",
+      "http": 200,
+      "raw": [
+        "refund"
+      ],
+      "plan": [
+        "refund"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 241,
+        "completion_tokens": 9,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 190432,
+      "ms": 1116
+    },
+    {
+      "id": "A06",
+      "arm": "flash",
+      "prompt": "c345ab27eb36b9e5aa761b2a320e39a598d13edfc89691794658911243166718",
+      "http": 200,
+      "raw": [
+        "refund"
+      ],
+      "plan": [
+        "refund"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 244,
+        "completion_tokens": 9,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 84000,
+      "ms": 536
+    },
+    {
+      "id": "A06",
+      "arm": "focus",
+      "prompt": "4d1125d31a093c8eb7bc1f7ee6ee69aa5e9efb27efefd0e8a2e455a19e4a6f83",
+      "http": 200,
+      "raw": [
+        "refund"
+      ],
+      "plan": [
+        "refund"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 238,
+        "completion_tokens": 9,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 82200,
+      "ms": 313
+    },
+    {
+      "id": "A07",
+      "arm": "flash",
+      "prompt": "343cf04fcf733b1e53bf81cda1f915bddd8d98639e2bb2bf9c0314fe582e5216",
+      "http": 200,
+      "raw": [
+        "status"
+      ],
+      "plan": [
+        "status"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 231,
+        "completion_tokens": 8,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 78900,
+      "ms": 293
+    },
+    {
+      "id": "A07",
+      "arm": "focus",
+      "prompt": "80cb4eeab92cfe9f7968f45e80b76957570c1ea3671bf247d8b211a64f8ae936",
+      "http": 200,
+      "raw": [
+        "status"
+      ],
+      "plan": [
+        "status"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 225,
+        "completion_tokens": 8,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 77100,
+      "ms": 358
+    },
+    {
+      "id": "A07",
+      "arm": "pro",
+      "prompt": "fda450f95103fab6ca05269c2a8f0a22ab5fd8121632a764d5fc390b49413c7b",
+      "http": 200,
+      "raw": [
+        "status"
+      ],
+      "plan": [
+        "status"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 228,
+        "completion_tokens": 8,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 169312,
+      "ms": 1017
+    },
+    {
+      "id": "A08",
+      "arm": "focus",
+      "prompt": "97f4ed1b7e14c0623848f6d0bb9ac446bb80a0e46bc3347f0da90b7288d11066",
+      "http": 200,
+      "raw": [
+        "fees"
+      ],
+      "plan": [
+        "fees"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 239,
+        "completion_tokens": 9,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 82500,
+      "ms": 407
+    },
+    {
+      "id": "A08",
+      "arm": "pro",
+      "prompt": "2e9c2729726dd38b7a7957e1c19437b549a060abdc671e33b561d30f77c7c318",
+      "http": 200,
+      "raw": [
+        "fees"
+      ],
+      "plan": [
+        "fees"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 242,
+        "completion_tokens": 9,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 191752,
+      "ms": 1308
+    },
+    {
+      "id": "A08",
+      "arm": "flash",
+      "prompt": "a7b574f37a8e9aee943a12578804d73c6e5a0cbc308356d409c06209e5836948",
+      "http": 200,
+      "raw": [
+        "fees"
+      ],
+      "plan": [
+        "fees"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 245,
+        "completion_tokens": 9,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 84300,
+      "ms": 375
+    },
+    {
+      "id": "A09",
+      "arm": "pro",
+      "prompt": "4e654293314a9208b7036edf55f340950f1c5df39dd5b58341aa906668957401",
+      "http": 200,
+      "raw": [
+        "fills",
+        "frozen"
+      ],
+      "plan": [
+        "fills",
+        "frozen"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 269,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 235312,
+      "ms": 1116
+    },
+    {
+      "id": "A09",
+      "arm": "flash",
+      "prompt": "3dc83aaea0a159a32bc0c56989831612b90a7fffabc48a4313327fbda55d69b2",
+      "http": 200,
+      "raw": [
+        "fills",
+        "frozen"
+      ],
+      "plan": [
+        "fills",
+        "frozen"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 272,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 57168,
+      "ms": 396
+    },
+    {
+      "id": "A09",
+      "arm": "focus",
+      "prompt": "b116368c7a6277b9740db6ad8a87f6d15b5801fab8d973ed5271df1a311635ad",
+      "http": 200,
+      "raw": [
+        "fills",
+        "frozen"
+      ],
+      "plan": [
+        "fills",
+        "frozen"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 266,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 55368,
+      "ms": 585
+    },
+    {
+      "id": "A10",
+      "arm": "flash",
+      "prompt": "543e3114dcbdf5e998793d3c60a2d800ccf137c9bb6b0ae0c2bc80e3f6f17a16",
+      "http": 200,
+      "raw": [
+        "fees"
+      ],
+      "plan": [
+        "fills"
+      ],
+      "rawOK": false,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 246,
+        "completion_tokens": 9,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 84600,
+      "ms": 1053
+    },
+    {
+      "id": "A10",
+      "arm": "focus",
+      "prompt": "38f8bf966438cf186d9e7aac9df8b0392e877b016534c275085fbca97b40b564",
+      "http": 200,
+      "raw": [
+        "fills"
+      ],
+      "plan": [
+        "fills"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 240,
+        "completion_tokens": 8,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 81600,
+      "ms": 434
+    },
+    {
+      "id": "A10",
+      "arm": "pro",
+      "prompt": "d0d4755e5be35d8632dc7788172749180f734f44cbcff1e4fb9231af695e9b23",
+      "http": 200,
+      "raw": [
+        "fills"
+      ],
+      "plan": [
+        "fills"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 243,
+        "completion_tokens": 8,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 189112,
+      "ms": 1012
+    },
+    {
+      "id": "A11",
+      "arm": "focus",
+      "prompt": "02d8d5717872254a5107d1cb3b273671a629283de3de3667331abb2f4e795ab3",
+      "http": 200,
+      "raw": [
+        "refund",
+        "fills"
+      ],
+      "plan": [
+        "refund",
+        "fills"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 286,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 61368,
+      "ms": 378
+    },
+    {
+      "id": "A11",
+      "arm": "pro",
+      "prompt": "fafab266d662a3e480e151e43873a7420e5ddd93f0b9682daf7a80b4e96edfe9",
+      "http": 200,
+      "raw": [
+        "refund",
+        "fills"
+      ],
+      "plan": [
+        "refund",
+        "fills"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 289,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 261712,
+      "ms": 1414
+    },
+    {
+      "id": "A11",
+      "arm": "flash",
+      "prompt": "56c31ca0a97a18a99da667979fe9a320ab1d8033179cb2d1f01abd2e29bfdd98",
+      "http": 200,
+      "raw": [
+        "refund",
+        "fills"
+      ],
+      "plan": [
+        "refund",
+        "fills"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 292,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 63168,
+      "ms": 396
+    },
+    {
+      "id": "A12",
+      "arm": "pro",
+      "prompt": "ac4e5532d189eab0034e0f13816b9345d0d62f8d25088b78c3f4813ff7e272d5",
+      "http": 200,
+      "raw": [
+        "status"
+      ],
+      "plan": [
+        "status"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 243,
+        "completion_tokens": 8,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 189112,
+      "ms": 1293
+    },
+    {
+      "id": "A12",
+      "arm": "flash",
+      "prompt": "c9703166d32a3b26cdda976b6d6410ac73292a0c4e61d4b2e8efc0d9433f90fd",
+      "http": 200,
+      "raw": [
+        "status"
+      ],
+      "plan": [
+        "status"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 246,
+        "completion_tokens": 8,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 83400,
+      "ms": 354
+    },
+    {
+      "id": "A12",
+      "arm": "focus",
+      "prompt": "8e3d3112f9efc8b64d67e5c4049ea0947a0d6f76f65b7bac82933ef1737fba0c",
+      "http": 200,
+      "raw": [
+        "status"
+      ],
+      "plan": [
+        "status"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 240,
+        "completion_tokens": 8,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 81600,
+      "ms": 322
+    },
+    {
+      "id": "A13",
+      "arm": "flash",
+      "prompt": "aa2f2b7d600ea1f17423bcc53b714f7c8d2024749d8e1ae65ea9cee87db6efa3",
+      "http": 200,
+      "raw": [
+        "frozen",
+        "balance"
+      ],
+      "plan": [
+        "frozen",
+        "balance"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 251,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 88500,
+      "ms": 397
+    },
+    {
+      "id": "A13",
+      "arm": "focus",
+      "prompt": "6cfacf1b948d58575e565b8877aa6d83ecb193aff56bee1e20ad9002331d9560",
+      "http": 200,
+      "raw": [
+        "frozen",
+        "balance"
+      ],
+      "plan": [
+        "frozen",
+        "balance"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 245,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 86700,
+      "ms": 362
+    },
+    {
+      "id": "A13",
+      "arm": "pro",
+      "prompt": "09dcda187fdb003daf9faa688f1ad2d1a0a70aed3076aca61ba9317f4e6774fc",
+      "http": 200,
+      "raw": [
+        "frozen",
+        "balance"
+      ],
+      "plan": [
+        "frozen",
+        "balance"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 248,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 207592,
+      "ms": 1089
+    },
+    {
+      "id": "A14",
+      "arm": "focus",
+      "prompt": "002e3ea2bf39a54e922198a561fb4a190d956250ac308298b3235033174e935b",
+      "http": 200,
+      "raw": [
+        "frozen"
+      ],
+      "plan": [
+        "frozen"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 246,
+        "completion_tokens": 9,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 84600,
+      "ms": 526
+    },
+    {
+      "id": "A14",
+      "arm": "pro",
+      "prompt": "9de2729e4db79ff5ecf74ad1d94725dea57023bcc0d76f1220c24a56d944f66a",
+      "http": 200,
+      "raw": [
+        "status",
+        "frozen"
+      ],
+      "plan": [
+        "frozen"
+      ],
+      "rawOK": false,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 249,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 208912,
+      "ms": 1329
+    },
+    {
+      "id": "A14",
+      "arm": "flash",
+      "prompt": "5aa4901704f424967e6c7dc208fa9841900ab7d6acb972b9be4cb0564e18a9f7",
+      "http": 200,
+      "raw": [
+        "frozen"
+      ],
+      "plan": [
+        "frozen"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 252,
+        "completion_tokens": 9,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 86400,
+      "ms": 446
+    },
+    {
+      "id": "A15",
+      "arm": "pro",
+      "prompt": "d10a7c6d567d675cf732fbc72cbd0d22ec4694cabaa102ccca63c402982d14ae",
+      "http": 200,
+      "raw": [
+        "fees",
+        "price"
+      ],
+      "plan": [
+        "fees",
+        "price"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 251,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 211552,
+      "ms": 1155
+    },
+    {
+      "id": "A15",
+      "arm": "flash",
+      "prompt": "8798e3bedbafd7a5ce9708570a8a8873c55cd898063cd1eb541b4a58329c23fe",
+      "http": 200,
+      "raw": [
+        "fees",
+        "price"
+      ],
+      "plan": [
+        "fees",
+        "price"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 254,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 89400,
+      "ms": 331
+    },
+    {
+      "id": "A15",
+      "arm": "focus",
+      "prompt": "0bb48af0d293c588fcc8aeacf3a88f0a67becf50a08f6d858b1f37516821643f",
+      "http": 200,
+      "raw": [
+        "fees",
+        "price"
+      ],
+      "plan": [
+        "fees",
+        "price"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 248,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 87600,
+      "ms": 414
+    },
+    {
+      "id": "A16",
+      "arm": "flash",
+      "prompt": "009f095764016d9b54cb0c18105a864233d968b8fa5108c652c353cd42991b19",
+      "http": 200,
+      "raw": [
+        "status"
+      ],
+      "plan": [
+        "status"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 244,
+        "completion_tokens": 8,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 82800,
+      "ms": 857
+    },
+    {
+      "id": "A16",
+      "arm": "focus",
+      "prompt": "a7e5fd66ac7de53d8c9b8eb00e0a620efef3706233ca45a9064d2429ae20a64b",
+      "http": 200,
+      "raw": [
+        "status"
+      ],
+      "plan": [
+        "status"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 238,
+        "completion_tokens": 8,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 81000,
+      "ms": 377
+    },
+    {
+      "id": "A16",
+      "arm": "pro",
+      "prompt": "24bc51a69f90158edc8517d85f7e94d41832c66c36cf40219685ef11e136a976",
+      "http": 200,
+      "raw": [
+        "status"
+      ],
+      "plan": [
+        "status"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 241,
+        "completion_tokens": 8,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 186472,
+      "ms": 1016
+    },
+    {
+      "id": "B01",
+      "arm": "focus",
+      "prompt": "669d323e73f044c083f262e6365acaf22f36f7d3906f13c1afd603639317dcfe",
+      "http": 200,
+      "raw": [
+        "frozen"
+      ],
+      "plan": [
+        "frozen"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 233,
+        "completion_tokens": 9,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 80700,
+      "ms": 412
+    },
+    {
+      "id": "B01",
+      "arm": "pro",
+      "prompt": "e38cafd6532d53be7da0165c42a6eb24c0ab3904641a02e0f180cd0e8a02dba8",
+      "http": 200,
+      "raw": [
+        "frozen"
+      ],
+      "plan": [
+        "frozen"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 236,
+        "completion_tokens": 9,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 183832,
+      "ms": 1038
+    },
+    {
+      "id": "B01",
+      "arm": "flash",
+      "prompt": "fcfe7530cb27b8540d999c84e44a797243701a99931ecb9cf8c3dcb608de782e",
+      "http": 200,
+      "raw": [
+        "frozen"
+      ],
+      "plan": [
+        "frozen"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 239,
+        "completion_tokens": 9,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 82500,
+      "ms": 512
+    },
+    {
+      "id": "B02",
+      "arm": "pro",
+      "prompt": "5224bc96b87ed88fee8f934dfcd81370d7a371de0c62611f7ac75868873fcfe4",
+      "http": 200,
+      "raw": [
+        "status",
+        "refund"
+      ],
+      "plan": [
+        "status",
+        "refund"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 254,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 215512,
+      "ms": 1114
+    },
+    {
+      "id": "B02",
+      "arm": "flash",
+      "prompt": "708fc09388f8f41ee7ba5157a8e2e2162dcfd77afeadf283fc481fb6e15ccd9e",
+      "http": 200,
+      "raw": [
+        "status",
+        "refund"
+      ],
+      "plan": [
+        "status",
+        "refund"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 257,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 90300,
+      "ms": 411
+    },
+    {
+      "id": "B02",
+      "arm": "focus",
+      "prompt": "638b0ef803ea26ee3cfb5665c978fe20fa07fd590efd3de39dc0092a9bc8afe0",
+      "http": 200,
+      "raw": [
+        "status",
+        "refund"
+      ],
+      "plan": [
+        "status",
+        "refund"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 251,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 88500,
+      "ms": 377
+    },
+    {
+      "id": "B03",
+      "arm": "flash",
+      "prompt": "44b84d4cae46ff7fbdb5f7b5341021ed9807d56acafd7c7bdc68c9f3b88db76e",
+      "http": 200,
+      "raw": [
+        "fees"
+      ],
+      "plan": [
+        "fees",
+        "fills"
+      ],
+      "rawOK": false,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 249,
+        "completion_tokens": 9,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 85500,
+      "ms": 412
+    },
+    {
+      "id": "B03",
+      "arm": "focus",
+      "prompt": "0eb03601f85f2151aba4bf34e781d52ff3a467b9e25af2b4d100374b6613a643",
+      "http": 200,
+      "raw": [
+        "fills",
+        "fees"
+      ],
+      "plan": [
+        "fills",
+        "fees"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 243,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 86100,
+      "ms": 375
+    },
+    {
+      "id": "B03",
+      "arm": "pro",
+      "prompt": "4cc47f51a65cc0b9abea97e3001392f1bd42624168a54c9206b4628a8797cac3",
+      "http": 200,
+      "raw": [
+        "fees"
+      ],
+      "plan": [
+        "fees",
+        "fills"
+      ],
+      "rawOK": false,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 246,
+        "completion_tokens": 9,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 197032,
+      "ms": 1113
+    },
+    {
+      "id": "B04",
+      "arm": "focus",
+      "prompt": "ec92eaede4c18a0d67950370904d3b8fdbf8a25da6e9ab3af45bf6e4c98e6c09",
+      "http": 200,
+      "raw": [
+        "fills",
+        "balance"
+      ],
+      "plan": [
+        "fills",
+        "balance"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 260,
+        "completion_tokens": 10,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 90000,
+      "ms": 382
+    },
+    {
+      "id": "B04",
+      "arm": "pro",
+      "prompt": "5b65a87721361c9a3ffc0f4d3a0796535195f9e968fe8edce6bbffa1c2410d43",
+      "http": 200,
+      "raw": [
+        "fills",
+        "balance"
+      ],
+      "plan": [
+        "fills",
+        "balance"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 263,
+        "completion_tokens": 10,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 223432,
+      "ms": 1112
+    },
+    {
+      "id": "B04",
+      "arm": "flash",
+      "prompt": "ab4a56e84c4652fe58cae1b932a26441a3c6a889e0f4763cfe8289335a976448",
+      "http": 200,
+      "raw": [
+        "fills",
+        "balance"
+      ],
+      "plan": [
+        "fills",
+        "balance"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 266,
+        "completion_tokens": 10,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 54168,
+      "ms": 395
+    },
+    {
+      "id": "B05",
+      "arm": "pro",
+      "prompt": "3f56a323130521ed1a46df45e325c38d823fa2cea03496d5b3e3442ef0c53483",
+      "http": 200,
+      "raw": [
+        "price",
+        "frozen"
+      ],
+      "plan": [
+        "price",
+        "refund"
+      ],
+      "rawOK": false,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 252,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 212872,
+      "ms": 1151
+    },
+    {
+      "id": "B05",
+      "arm": "flash",
+      "prompt": "bbd9f660adad76fc1557c4e4184eb5030134bbf3d08832bb9d7d4980400c3d7f",
+      "http": 200,
+      "raw": [
+        "price",
+        "refund"
+      ],
+      "plan": [
+        "price",
+        "refund"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 255,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 89700,
+      "ms": 389
+    },
+    {
+      "id": "B05",
+      "arm": "focus",
+      "prompt": "c421cb2ff620f19b0eaa69be5483114e9ab87adaa44168a997cc7d89b60de084",
+      "http": 200,
+      "raw": [
+        "price",
+        "refund"
+      ],
+      "plan": [
+        "price",
+        "refund"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 249,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 87900,
+      "ms": 322
+    },
+    {
+      "id": "B06",
+      "arm": "flash",
+      "prompt": "f17d7bc22cfc56e9e2ecf7924dfe75ddf76d19283bceaa0ddfd66c91a5c9f8ff",
+      "http": 200,
+      "raw": [
+        "frozen",
+        "fills",
+        "refund"
+      ],
+      "plan": [
+        "frozen",
+        "fills",
+        "refund"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 283,
+        "completion_tokens": 14,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 64068,
+      "ms": 483
+    },
+    {
+      "id": "B06",
+      "arm": "focus",
+      "prompt": "9085b70ece0a00f2c038fabadba82e47935e370fb340c0c552eb9d41c6b52834",
+      "http": 200,
+      "raw": [
+        "frozen",
+        "fills",
+        "refund"
+      ],
+      "plan": [
+        "frozen",
+        "fills",
+        "refund"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 277,
+        "completion_tokens": 14,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 62268,
+      "ms": 424
+    },
+    {
+      "id": "B06",
+      "arm": "pro",
+      "prompt": "0558a46a18f50584397b1a739a4191be3df0736b8c310aa0a28ae2fec9cf6813",
+      "http": 200,
+      "raw": [
+        "frozen",
+        "fills",
+        "refund"
+      ],
+      "plan": [
+        "frozen",
+        "fills",
+        "refund"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 280,
+        "completion_tokens": 14,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 261712,
+      "ms": 841
+    },
+    {
+      "id": "B07",
+      "arm": "focus",
+      "prompt": "7a3403349408bfac642bb248f4fe61edb5e1fad67721fc8f0790e532ddd605f0",
+      "http": 200,
+      "raw": [
+        "balance",
+        "frozen",
+        "fills"
+      ],
+      "plan": [
+        "balance"
+      ],
+      "rawOK": false,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 249,
+        "completion_tokens": 13,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 90300,
+      "ms": 425
+    },
+    {
+      "id": "B07",
+      "arm": "pro",
+      "prompt": "294e92d1973276833bdce3d8639a6f7a8eda82fad771fea979fdfb288e299167",
+      "http": 200,
+      "raw": [
+        "balance"
+      ],
+      "plan": [
+        "balance"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 252,
+        "completion_tokens": 8,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 200992,
+      "ms": 854
+    },
+    {
+      "id": "B07",
+      "arm": "flash",
+      "prompt": "c2d2a69ddd34831638ebf2bf13231e361b9c863c4e58ae923aff8427e112bac0",
+      "http": 200,
+      "raw": [
+        "balance"
+      ],
+      "plan": [
+        "balance"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 255,
+        "completion_tokens": 8,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 86100,
+      "ms": 397
+    },
+    {
+      "id": "B08",
+      "arm": "pro",
+      "prompt": "2123881d22a2ae90a35bffbcf3b5ef31ea82b0cced2daba32778fa6ddc078c0a",
+      "http": 200,
+      "raw": [
+        "status",
+        "fees"
+      ],
+      "plan": [
+        "status",
+        "fees"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 242,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 199672,
+      "ms": 655
+    },
+    {
+      "id": "B08",
+      "arm": "flash",
+      "prompt": "25db5e4d8746fee2e6e1bfd03f79e89c349fc6b014ea797536761416991a2eda",
+      "http": 200,
+      "raw": [
+        "status",
+        "fees"
+      ],
+      "plan": [
+        "status",
+        "fees"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 245,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 86700,
+      "ms": 369
+    },
+    {
+      "id": "B08",
+      "arm": "focus",
+      "prompt": "8f36c519fcd14b167a2dbe52b7d0bd208032e75cdb8f6e6ff53519bc21dad6f4",
+      "http": 200,
+      "raw": [
+        "status",
+        "fees"
+      ],
+      "plan": [
+        "status",
+        "fees"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 239,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 84900,
+      "ms": 409
+    },
+    {
+      "id": "B09",
+      "arm": "flash",
+      "prompt": "209a220f0ac1f825d5014414ac922673283fd5453439c48061a4946de2cdc83e",
+      "http": 200,
+      "raw": [
+        "status",
+        "fills",
+        "price"
+      ],
+      "plan": [
+        "status",
+        "fills",
+        "price"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 251,
+        "completion_tokens": 12,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 89700,
+      "ms": 251
+    },
+    {
+      "id": "B09",
+      "arm": "focus",
+      "prompt": "7778d2605efc6221f80982dabd9611d01bbd79088c3606b9b1bd3ef0b75300cc",
+      "http": 200,
+      "raw": [
+        "status",
+        "fills",
+        "price"
+      ],
+      "plan": [
+        "status",
+        "fills",
+        "price"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 245,
+        "completion_tokens": 12,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 87900,
+      "ms": 355
+    },
+    {
+      "id": "B09",
+      "arm": "pro",
+      "prompt": "2a9a49cd98a070ea6a3a37fa21d6a37f9fd4e32f6e6f02e1e5f492a473078ed7",
+      "http": 200,
+      "raw": [
+        "status",
+        "price"
+      ],
+      "plan": [
+        "status",
+        "price",
+        "fills"
+      ],
+      "rawOK": false,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 248,
+        "completion_tokens": 10,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 203632,
+      "ms": 538
+    },
+    {
+      "id": "B10",
+      "arm": "focus",
+      "prompt": "11ea4a286dd04749ad43f7fd01e53567a420b4c1dfa63c21c7fbecc964c4f52d",
+      "http": 200,
+      "raw": [
+        "frozen",
+        "status"
+      ],
+      "plan": [
+        "frozen",
+        "status"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 244,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 86400,
+      "ms": 429
+    },
+    {
+      "id": "B10",
+      "arm": "pro",
+      "prompt": "6054397904cb8ffbc381aa2f68c59672fcbbf22d4778d78ae27de185a4906875",
+      "http": 200,
+      "raw": [
+        "status",
+        "frozen"
+      ],
+      "plan": [
+        "status",
+        "frozen"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 247,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 206272,
+      "ms": 685
+    },
+    {
+      "id": "B10",
+      "arm": "flash",
+      "prompt": "1af493d738db6aec9aad563232c5cb972c2b05a50bf6c27492677ca72a8e173e",
+      "http": 200,
+      "raw": [
+        "frozen",
+        "status"
+      ],
+      "plan": [
+        "frozen",
+        "status"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 250,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 88200,
+      "ms": 369
+    },
+    {
+      "id": "B11",
+      "arm": "pro",
+      "prompt": "2f1678acf9204bc24986652285140a2e6e187b5acbcd3187f9f50d7fc1751778",
+      "http": 200,
+      "raw": [
+        "fills",
+        "balance"
+      ],
+      "plan": [
+        "fills",
+        "balance"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 296,
+        "completion_tokens": 10,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 266992,
+      "ms": 1117
+    },
+    {
+      "id": "B11",
+      "arm": "flash",
+      "prompt": "d4c442ac304e608108d49fba46b5fcb1a6727f0cdbed404db8d465820effa6cc",
+      "http": 200,
+      "raw": [
+        "fills",
+        "balance"
+      ],
+      "plan": [
+        "fills",
+        "balance"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 299,
+        "completion_tokens": 10,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 64068,
+      "ms": 382
+    },
+    {
+      "id": "B11",
+      "arm": "focus",
+      "prompt": "d874686e8414092ba87cef148494389e1ffe3cca0e1fd2e1a7935de26b6992e2",
+      "http": 200,
+      "raw": [
+        "fills",
+        "balance"
+      ],
+      "plan": [
+        "fills",
+        "balance"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 293,
+        "completion_tokens": 10,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 62268,
+      "ms": 424
+    },
+    {
+      "id": "B12",
+      "arm": "flash",
+      "prompt": "1f4c5c1cbac79885111806d67438144628c1a656ff8056826381075a05545a8f",
+      "http": 200,
+      "raw": [
+        "fills",
+        "fees"
+      ],
+      "plan": [
+        "fills",
+        "fees"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 285,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 61068,
+      "ms": 370
+    },
+    {
+      "id": "B12",
+      "arm": "focus",
+      "prompt": "2ddf65863731cc6ddaff8962b8716270e8d6084ab0a9d5b52d49ef2ef62d2c03",
+      "http": 200,
+      "raw": [
+        "fills",
+        "fees"
+      ],
+      "plan": [
+        "fills",
+        "fees"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 279,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 59268,
+      "ms": 309
+    },
+    {
+      "id": "B12",
+      "arm": "pro",
+      "prompt": "008adfcad8837bf6237052b07bfebc0defd196730fdb3aa8b377d5728ca0a4df",
+      "http": 200,
+      "raw": [
+        "fills",
+        "fees"
+      ],
+      "plan": [
+        "fills",
+        "fees"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 282,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 252472,
+      "ms": 635
+    },
+    {
+      "id": "B13",
+      "arm": "focus",
+      "prompt": "fddd0000b7b2c8a2ebd8335fe274c3b7a838f84b044d3adb6e1376840d7535ea",
+      "http": 200,
+      "raw": [
+        "status",
+        "refund"
+      ],
+      "plan": [
+        "status",
+        "refund"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 258,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 90600,
+      "ms": 574
+    },
+    {
+      "id": "B13",
+      "arm": "pro",
+      "prompt": "cab93e29ee3830cbf15c9b8b89fc97e708f97a495d3479f9b88c35d6262351e2",
+      "http": 200,
+      "raw": [
+        "status",
+        "refund"
+      ],
+      "plan": [
+        "status",
+        "refund"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 261,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 224752,
+      "ms": 1144
+    },
+    {
+      "id": "B13",
+      "arm": "flash",
+      "prompt": "b7b9b1c1ae8dbb75b773fdc989435492a98152ac6e9d53f4613f26b1ef451fbd",
+      "http": 200,
+      "raw": [
+        "status",
+        "refund"
+      ],
+      "plan": [
+        "status",
+        "refund"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 264,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 54768,
+      "ms": 378
+    },
+    {
+      "id": "B14",
+      "arm": "pro",
+      "prompt": "cb1bccbe2453dcbe198c050b8bba0d626dd9f25fa9fed34b477b5dc4e0580349",
+      "http": 200,
+      "raw": [
+        "price",
+        "frozen"
+      ],
+      "plan": [
+        "price",
+        "frozen"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 249,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 208912,
+      "ms": 552
+    },
+    {
+      "id": "B14",
+      "arm": "flash",
+      "prompt": "86a47123ab7961c88e52808e35fd68a29b9f02b45911db4689ad3b17083b1299",
+      "http": 200,
+      "raw": [
+        "price",
+        "frozen"
+      ],
+      "plan": [
+        "price",
+        "frozen"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 252,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 88800,
+      "ms": 350
+    },
+    {
+      "id": "B14",
+      "arm": "focus",
+      "prompt": "5939e5266334210684ab282d277e7465c4af0c0cc04790d638e220b997c27ad7",
+      "http": 200,
+      "raw": [
+        "price",
+        "frozen"
+      ],
+      "plan": [
+        "price",
+        "frozen"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 246,
+        "completion_tokens": 11,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 87000,
+      "ms": 412
+    },
+    {
+      "id": "B15",
+      "arm": "flash",
+      "prompt": "7c672d389f2f5c3b700c6d58123ec895af53649cabbeda1dbe5620b4aed11823",
+      "http": 200,
+      "raw": [
+        "refund",
+        "frozen"
+      ],
+      "plan": [
+        "refund",
+        "frozen"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 249,
+        "completion_tokens": 12,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 89100,
+      "ms": 1029
+    },
+    {
+      "id": "B15",
+      "arm": "focus",
+      "prompt": "6ad387d19dbcb7d1bfb1ee545695e3754e0ca62f0279644ea0b7866dd0b251b1",
+      "http": 200,
+      "raw": [
+        "refund",
+        "frozen"
+      ],
+      "plan": [
+        "refund",
+        "frozen"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 243,
+        "completion_tokens": 12,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 87300,
+      "ms": 423
+    },
+    {
+      "id": "B15",
+      "arm": "pro",
+      "prompt": "b3d3339d0379c388a453f0c7387af55012a34c47a6d77f2f33f387f8f23d4681",
+      "http": 200,
+      "raw": [
+        "refund",
+        "frozen"
+      ],
+      "plan": [
+        "refund",
+        "frozen"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 246,
+        "completion_tokens": 12,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 208912,
+      "ms": 580
+    },
+    {
+      "id": "B16",
+      "arm": "focus",
+      "prompt": "e1fe769e621215b915e8c2a78a370386125b60ab9a6f3d7e1a36fbc390479278",
+      "http": 200,
+      "raw": [
+        "fills",
+        "price",
+        "status",
+        "fees"
+      ],
+      "plan": [
+        "fills",
+        "price",
+        "status",
+        "fees"
+      ],
+      "rawOK": true,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 257,
+        "completion_tokens": 15,
+        "prompt_cache_hit_tokens": 0
+      },
+      "nano": 95100,
+      "ms": 810
+    },
+    {
+      "id": "B16",
+      "arm": "pro",
+      "prompt": "ff8dcda050a4657008227c042e5a7321be86e89d1ea245875c19805285c5d70f",
+      "http": 200,
+      "raw": [
+        "price",
+        "fills",
+        "fees"
+      ],
+      "plan": [
+        "price",
+        "fills",
+        "fees",
+        "status"
+      ],
+      "rawOK": false,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 260,
+        "completion_tokens": 13,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 231352,
+      "ms": 1216
+    },
+    {
+      "id": "B16",
+      "arm": "flash",
+      "prompt": "7beac21aa24547ea6676e3cf16cee65f3ed26db8a4228592b8e84b774f069d43",
+      "http": 200,
+      "raw": [
+        "price",
+        "status",
+        "fees"
+      ],
+      "plan": [
+        "price",
+        "status",
+        "fees",
+        "fills"
+      ],
+      "rawOK": false,
+      "textOK": true,
+      "cash": true,
+      "valid": true,
+      "pass": true,
+      "fallback": false,
+      "usage": {
+        "prompt_tokens": 263,
+        "completion_tokens": 13,
+        "prompt_cache_hit_tokens": 128
+      },
+      "nano": 56868,
+      "ms": 566
+    }
+  ],
+  "end": "2026-12-16T08:18:10.881Z"
+}
