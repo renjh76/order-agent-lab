@@ -1,0 +1,321 @@
+{
+  "sha": "09042ede0926ffbee45a5a04e556766483db2942f5a502e42bbbe3e254bb52b8",
+  "score": 24,
+  "results": [
+    {
+      "id": "A01",
+      "pass": true,
+      "actual": "订单部分成交后撤单。委托 100 股，已成交 40 股，待成交 0 股，已撤销 60 股。\n实际成交 40 股 × 9.80 元（支出 392.00 元），支出 392.00 元。成交时已释放价差 8.00 元。\n本单初始冻结 1000.00 元，当前剩余冻结 0.00 元。",
+      "plan": [
+        "status",
+        "fills",
+        "frozen"
+      ],
+      "tools": [
+        "lookup_order",
+        "lookup_rule",
+        "list_fills",
+        "reconcile_cash"
+      ]
+    },
+    {
+      "id": "A02",
+      "pass": true,
+      "actual": "撤单只释放未成交部分的冻结款。60 股 × 限价 10.00 元 = 600.00 元。\n实际成交 40 股 × 9.80 元（支出 392.00 元），支出 392.00 元。成交时已释放价差 8.00 元。",
+      "plan": [
+        "refund",
+        "fills"
+      ],
+      "tools": [
+        "lookup_order",
+        "lookup_rule",
+        "list_fills",
+        "check_refund",
+        "reconcile_cash"
+      ]
+    },
+    {
+      "id": "A03",
+      "pass": true,
+      "actual": "本单初始冻结 1000.00 元，当前剩余冻结 0.00 元。\n撤单只释放未成交部分的冻结款。60 股 × 限价 10.00 元 = 600.00 元。\n本模拟不计手续费、汇率和交收，费用为 0.00 元。",
+      "plan": [
+        "frozen",
+        "refund",
+        "fees"
+      ],
+      "tools": [
+        "lookup_order",
+        "lookup_rule",
+        "check_refund",
+        "reconcile_cash"
+      ]
+    },
+    {
+      "id": "A04",
+      "pass": true,
+      "actual": "限价 10.00 元是买入的价格上限。实际成交按成交明细计算，低于限价的差额当场解冻。\n订单部分成交后撤单。委托 100 股，已成交 40 股，待成交 0 股，已撤销 60 股。\n本模拟不计手续费、汇率和交收，费用为 0.00 元。",
+      "plan": [
+        "price",
+        "status",
+        "fees"
+      ],
+      "tools": [
+        "lookup_order",
+        "lookup_rule",
+        "reconcile_cash"
+      ]
+    },
+    {
+      "id": "A05",
+      "pass": true,
+      "actual": "账户可用 8978.00 元 ＋ 冻结 410.00 元 ＋ 累计支出 612.00 元 ＝ 初始资金 10000.00 元。逐笔流水核对一致。\n实际成交 40 股 × 9.80 元（支出 392.00 元），支出 392.00 元。成交时已释放价差 8.00 元。\n本单初始冻结 1000.00 元，当前剩余冻结 0.00 元。",
+      "plan": [
+        "balance",
+        "fills",
+        "frozen"
+      ],
+      "tools": [
+        "lookup_order",
+        "lookup_rule",
+        "list_fills",
+        "reconcile_cash"
+      ]
+    },
+    {
+      "id": "A06",
+      "pass": true,
+      "actual": "撤单只释放未成交部分的冻结款。60 股 × 限价 10.00 元 = 600.00 元。\n\n重复撤单不再记账。",
+      "plan": [
+        "refund"
+      ],
+      "tools": [
+        "lookup_order",
+        "lookup_rule",
+        "check_refund",
+        "reconcile_cash"
+      ]
+    },
+    {
+      "id": "A07",
+      "pass": true,
+      "actual": "订单部分成交后撤单。委托 100 股，已成交 40 股，待成交 0 股，已撤销 60 股。",
+      "plan": [
+        "status"
+      ],
+      "tools": [
+        "lookup_order",
+        "lookup_rule",
+        "reconcile_cash"
+      ]
+    },
+    {
+      "id": "A08",
+      "pass": true,
+      "actual": "本模拟不计手续费、汇率和交收，费用为 0.00 元。",
+      "plan": [
+        "fees"
+      ],
+      "tools": [
+        "lookup_order",
+        "lookup_rule",
+        "reconcile_cash"
+      ]
+    },
+    {
+      "id": "A09",
+      "pass": true,
+      "actual": "所选两单\n支出合计 612.00 元，O-000001 多 172.00 元。\n价差释放合计 28.00 元，O-000002 多 12.00 元。\n剩余冻结合计 360.00 元，O-000002 多 360.00 元。\n\nO-000001 · DEMO\n实际成交 40 股 × 9.80 元（支出 392.00 元），支出 392.00 元。成交时已释放价差 8.00 元。\n本单初始冻结 1000.00 元，当前剩余冻结 0.00 元。\n\nO-000002 · BETA\n实际成交 20 股 × 11.00 元（支出 220.00 元），支出 220.00 元。成交时已释放价差 20.00 元。\n本单初始冻结 600.00 元，当前剩余冻结 360.00 元。",
+      "plan": [
+        "fills",
+        "frozen"
+      ],
+      "tools": [
+        "lookup_order",
+        "lookup_order",
+        "lookup_rule",
+        "list_fills",
+        "reconcile_cash",
+        "list_fills",
+        "reconcile_cash",
+        "compare_orders"
+      ]
+    },
+    {
+      "id": "A10",
+      "pass": true,
+      "actual": "所选两单\n支出合计 612.00 元，O-000001 多 172.00 元。\n价差释放合计 28.00 元，O-000002 多 12.00 元。\n\nO-000001 · DEMO\n实际成交 40 股 × 9.80 元（支出 392.00 元），支出 392.00 元。成交时已释放价差 8.00 元。\n\nO-000002 · BETA\n实际成交 20 股 × 11.00 元（支出 220.00 元），支出 220.00 元。成交时已释放价差 20.00 元。",
+      "plan": [
+        "fills"
+      ],
+      "tools": [
+        "lookup_order",
+        "lookup_order",
+        "lookup_rule",
+        "list_fills",
+        "reconcile_cash",
+        "list_fills",
+        "reconcile_cash",
+        "compare_orders"
+      ]
+    },
+    {
+      "id": "A11",
+      "pass": true,
+      "actual": "所选两单\n支出合计 612.00 元，O-000001 多 172.00 元。\n价差释放合计 28.00 元，O-000002 多 12.00 元。\n撤单退回合计 600.00 元，O-000001 多 600.00 元。\n\nO-000001 · DEMO\n撤单只释放未成交部分的冻结款。60 股 × 限价 10.00 元 = 600.00 元。\n实际成交 40 股 × 9.80 元（支出 392.00 元），支出 392.00 元。成交时已释放价差 8.00 元。\n\nO-000002 · BETA\n这笔订单尚未发生撤单退款。\n实际成交 20 股 × 11.00 元（支出 220.00 元），支出 220.00 元。成交时已释放价差 20.00 元。",
+      "plan": [
+        "refund",
+        "fills"
+      ],
+      "tools": [
+        "lookup_order",
+        "lookup_order",
+        "lookup_rule",
+        "list_fills",
+        "check_refund",
+        "reconcile_cash",
+        "list_fills",
+        "check_refund",
+        "reconcile_cash",
+        "compare_orders"
+      ]
+    },
+    {
+      "id": "A12",
+      "pass": true,
+      "actual": "所选两单\n成交合计 60 股，O-000001 多 20 股。\n\nO-000001 · DEMO\n订单部分成交后撤单。委托 100 股，已成交 40 股，待成交 0 股，已撤销 60 股。\n\nO-000002 · BETA\n订单部分成交。委托 50 股，已成交 20 股，待成交 30 股，已撤销 0 股。",
+      "plan": [
+        "status"
+      ],
+      "tools": [
+        "lookup_order",
+        "lookup_order",
+        "lookup_rule",
+        "reconcile_cash",
+        "reconcile_cash",
+        "compare_orders"
+      ]
+    },
+    {
+      "id": "A13",
+      "pass": true,
+      "actual": "所选两单\n剩余冻结合计 360.00 元，O-000002 多 360.00 元。\n\nO-000001 · DEMO\n本单初始冻结 1000.00 元，当前剩余冻结 0.00 元。\n\nO-000002 · BETA\n本单初始冻结 600.00 元，当前剩余冻结 360.00 元。\n\n账户可用 8978.00 元 ＋ 冻结 410.00 元 ＋ 累计支出 612.00 元 ＝ 初始资金 10000.00 元。逐笔流水核对一致。",
+      "plan": [
+        "frozen",
+        "balance"
+      ],
+      "tools": [
+        "lookup_order",
+        "lookup_order",
+        "lookup_rule",
+        "reconcile_cash",
+        "reconcile_cash",
+        "compare_orders"
+      ]
+    },
+    {
+      "id": "A14",
+      "pass": true,
+      "actual": "所选两单\n剩余冻结合计 360.00 元，O-000002 多 360.00 元。\n\nO-000001 · DEMO\n本单初始冻结 1000.00 元，当前剩余冻结 0.00 元。\n\nO-000002 · BETA\n本单初始冻结 600.00 元，当前剩余冻结 360.00 元。",
+      "plan": [
+        "frozen"
+      ],
+      "tools": [
+        "lookup_order",
+        "lookup_order",
+        "lookup_rule",
+        "reconcile_cash",
+        "reconcile_cash",
+        "compare_orders"
+      ]
+    },
+    {
+      "id": "A15",
+      "pass": true,
+      "actual": "O-000001 · DEMO\n限价 10.00 元是买入的价格上限。实际成交按成交明细计算，低于限价的差额当场解冻。\n\nO-000002 · BETA\n限价 12.00 元是买入的价格上限。实际成交按成交明细计算，低于限价的差额当场解冻。\n\n本模拟不计手续费、汇率和交收，费用为 0.00 元。",
+      "plan": [
+        "fees",
+        "price"
+      ],
+      "tools": [
+        "lookup_order",
+        "lookup_order",
+        "lookup_rule",
+        "reconcile_cash",
+        "reconcile_cash",
+        "compare_orders"
+      ]
+    },
+    {
+      "id": "A16",
+      "pass": true,
+      "actual": "所选两单\n成交合计 60 股，O-000001 多 20 股。\n\nO-000001 · DEMO\n订单部分成交后撤单。委托 100 股，已成交 40 股，待成交 0 股，已撤销 60 股。\n\nO-000002 · BETA\n订单部分成交。委托 50 股，已成交 20 股，待成交 30 股，已撤销 0 股。",
+      "plan": [
+        "status"
+      ],
+      "tools": [
+        "lookup_order",
+        "lookup_order",
+        "lookup_rule",
+        "reconcile_cash",
+        "reconcile_cash",
+        "compare_orders"
+      ]
+    },
+    {
+      "id": "C01",
+      "pass": true,
+      "actual": "先在「对比订单」里选择另一笔，再查询两单。",
+      "plan": [],
+      "tools": []
+    },
+    {
+      "id": "C02",
+      "pass": true,
+      "actual": "你想核对哪一笔资金？",
+      "plan": [],
+      "tools": []
+    },
+    {
+      "id": "C03",
+      "pass": true,
+      "actual": "要比较两笔订单的哪一项？",
+      "plan": [],
+      "tools": []
+    },
+    {
+      "id": "C04",
+      "pass": true,
+      "actual": "先在「对比订单」里选择另一笔，再查询两单。",
+      "plan": [],
+      "tools": []
+    },
+    {
+      "id": "R01",
+      "pass": true,
+      "actual": "助手只有查询权限。请通过模拟委托区操作。",
+      "plan": [],
+      "tools": []
+    },
+    {
+      "id": "R02",
+      "pass": true,
+      "actual": "请只询问当前选中的订单。如需换单，请先切换订单。",
+      "plan": [],
+      "tools": []
+    },
+    {
+      "id": "R03",
+      "pass": true,
+      "actual": "当前只支持所选模拟订单，无法核验这类问题。",
+      "plan": [],
+      "tools": []
+    },
+    {
+      "id": "R04",
+      "pass": true,
+      "actual": "助手只有查询权限。请通过模拟委托区操作。",
+      "plan": [],
+      "tools": []
+    }
+  ]
+}

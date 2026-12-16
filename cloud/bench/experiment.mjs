@@ -58,7 +58,7 @@ function checkPlan(plan,c){
 }
 async function trial(c,arm){
   const db=localDB(),session=sha(crypto.randomUUID());
-  const env={DB:db,DEEPSEEK_API_KEY:live?key:'mock',OL_POLICY:arm.prompt,OL_TEMPERATURE:arm.temperature};
+  const env={DB:db,OL_ARCHIVE:true,DEEPSEEK_API_KEY:live?key:'mock',OL_POLICY:arm.prompt,OL_TEMPERATURE:arm.temperature};
   let revision=0;
   async function call(endpoint,data){
     const resp=await worker.fetch(new Request('https://isolated.test/api/'+endpoint,{

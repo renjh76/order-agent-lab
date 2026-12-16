@@ -1,4 +1,4 @@
-const TTL=86400000,VERSION='1.2.0';
+const TTL=86400000,VERSION='1.3.0';
 const digest=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),n=>n.toString(16).padStart(2,'0')).join('');
 const sql=(db,s,...params)=>params.length?db.prepare(s).bind(...params):db.prepare(s);
 const headers={'cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer','x-robots-tag':'noindex'};
@@ -60,8 +60,11 @@ async function writeOrder(ctx,env,action,body,fp){
 }
 async function ask(ctx,env,body,fp){
   const {db,id,now}=ctx, rid=body.request_id;
-  const row=await loadLab(ctx);
-  intent(body.question,body.order_id);selectOrder(row.lab,body.order_id);
+  ctx.steps=[];
+  const row=await readStep(ctx,'snapshot',()=>loadLab(ctx));
+  if(env.OL_ARCHIVE){intent(body.question,body.order_id);selectOrder(row.lab,body.order_id)}
+  else inspectQuestion(body,row.lab);
+  ctx.steps.push({name:'guard',state:'ok'});
   const found=await sql(db,'SELECT digest,outcome FROM requests WHERE lab=? AND rid=?',id,rid).first();
   if(found){
     requireThat(found.digest===fp,'请求内容冲突',409);
@@ -69,11 +72,20 @@ async function ask(ctx,env,body,fp){
     return json({record:JSON.parse(found.outcome),replayed:true,state:await snapshot(ctx,env,row)});
   }
   requireThat(row.rev===body.revision,'订单已变化，请刷新后重试',409);
-  ctx.context=await resolve(ctx,body,row.rev);
+  ctx.context=await readStep(ctx,'resolve',()=>resolve(ctx,body,row.rev));
+  requireThat(row.lab.ledger.length===row.rev,'账本版本不一致。',409);
+  audit(row.lab);
   const hold=await sql(db,'INSERT OR IGNORE INTO requests(lab,rid,digest,created) SELECT ?,?,?,? WHERE (SELECT count(*) FROM requests WHERE lab=?)<60',id,rid,fp,now,id).run();
   requireThat(hold.meta.changes===1,'重复请求或本次体验已达 60 条问答，请刷新记录',409);
-  const result=await assistant(env,row.lab,body,ctx);
-  await sql(db,'UPDATE requests SET outcome=? WHERE lab=? AND rid=?',JSON.stringify(result),id,rid).run();
+  let result;
+  try{
+    result=await (env.OL_ARCHIVE?archivedAssistant:assistant)(env,row.lab,body,ctx);
+    const saved=await sql(db,'UPDATE requests SET outcome=? WHERE lab=? AND rid=? AND digest=? AND outcome IS NULL',JSON.stringify(result),id,rid,fp).run();
+    requireThat(saved.meta.changes===1,'会话已重置，请重新查询。',409);
+  }catch(err){
+    await sql(db,'DELETE FROM requests WHERE lab=? AND rid=? AND digest=? AND outcome IS NULL',id,rid,fp).run();
+    throw err;
+  }
   return json({record:result,replayed:false,state:await snapshot(ctx,env,await loadLab(ctx))});
 }
 async function serve(req,env){
@@ -116,7 +128,7 @@ async function serve(req,env){
 export default {async fetch(req,env){
   try{return await serve(req,env)}
   catch(e){
-    if(e instanceof Problem)return json({error:e.message},e.status);
+    if(e instanceof Problem)return json({error:e.message,options:e.options},e.status);
     console.error('orderlab_unavailable',e?.name,String(e?.message||'').includes('no such table')?'schema':'runtime');
     return json({error:'服务暂时不可用，请稍后刷新。'},503);
   }

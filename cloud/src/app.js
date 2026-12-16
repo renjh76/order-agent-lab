@@ -4,12 +4,45 @@ const label={SUBMITTED:'已委托',FILLED_PART:'部分成交',FILLED_ALL:'全部
 const fmt=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const txt=(id,value)=>$(id).textContent=value;
 const mk=(tag,value)=>{const e=document.createElement(tag);e.textContent=value;return e};
-let session,db,oid,chosen,answer,timer,locked=false,pending;
+let session,db,oid,chosen,answer,timer,locked=false,pending,peer='';
+const topicLabels={status:'订单状态',fills:'成交与价差',frozen:'冻结金额',price:'限价',balance:'账户守恒',fees:'费用',refund:'撤单退回'};
+const toolLabels={snapshot:'读取账本',guard:'检查权限',resolve:'关联上下文',decompose:'拆分问题',lookup_order:'查询订单',retrieve:'检索规则',plan:'选择核验项',lookup_rule:'核对规则',list_fills:'复算成交明细',check_refund:'复核撤单流水',reconcile_cash:'验证资金守恒',compare_orders:'比较两单',verify:'核验完成'};
+const describe=list=>list.map(key=>topicLabels[key]).join(' · ');
+function choosePrompt(s){$('question').value=s;$('question').focus();$('clarify').hidden=true}
+function askForDetail(err){
+  const box=$('clarify');box.hidden=false;$('answer').hidden=true;
+  box.replaceChildren(mk('p',err.message));
+  for(const s of err.options){
+    const b=mk('button',s);b.type='button';b.onclick=()=>choosePrompt(s);box.append(b);
+  }
+  box.scrollIntoView({block:'nearest'});
+}
+function timeline(r,list){
+  const path=$('path');path.replaceChildren();
+  if(!r.steps)return;
+  const info=mk('div','');info.className='stepList';
+  for(const [i,s] of r.steps.entries()){
+    const line=mk('div','');line.className='step '+s.state;
+    const what=mk('div',toolLabels[s.name]||s.name);
+    const note=s.sections?.length?describe(s.sections):s.order_id||s.ids?.join(' · ')||(s.revision?'版本 '+s.revision:'');
+    if(note)what.append(mk('small',note));
+    line.append(mk('span',String(i+1).padStart(2,'0')),what,mk('small',s.state==='fallback'?(s.name==='retrieve'?'使用内置规则':'规则接管'):s.state==='retry'?'暂时失败，重试':s.state==='replan'?'已修正计划':s.attempt===2?'重试成功':'完成'));
+    info.append(line);
+  }
+  const correction=r.steps.some(s=>s.state==='replan');
+  for(const t of ['已拆解 '+r.plan.length+' 项',r.metrics.tool_calls+' 次工具调用',r.comparison?'两单已核对':'账本已核对'])path.append(mk('span',t));
+  if(correction)path.append(mk('span','已修正计划'));
+  if(r.metrics.retries)path.append(mk('span','已重试 '+r.metrics.retries+' 次'));
+  if(correction)list.append(mk('p','模型初选 · '+describe(r.raw_plan)+'。按提问范围调整为 '+describe(r.plan)+'。'));
+  list.append(info);
+}
 function toast(s){clearTimeout(timer);txt('toast',s);$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,3300)}
 function fail(msg){txt('error',msg);$('error').hidden=false;$('error').scrollIntoView({block:'nearest'})}
 function disable(){
   for(const id of ['submit','fill','example','cancel','reset','newTab','fillTab','ask','retry','refresh'])$(id).disabled=locked||(!db&&!['refresh','retry'].includes(id));
   $('ask').disabled=locked||!chosen;
+  $('examplePair').disabled=locked||!db;
+  $('peer').disabled=locked||!chosen||db.orders.length<2;
   $('fillTab').disabled=locked||!chosen;
   $('liveMode').disabled=locked||!db?.left;
 }
@@ -26,6 +59,7 @@ function askConfirm(title,msg,yes){
   return new Promise(resolve=>{d.onclose=()=>resolve(d.returnValue==='yes');d.showModal()});
 }
 function choose(order){
+  if(oid!==order){peer='';$('question').value=''}
   oid=order;localStorage.setItem('ol.selected',oid||'');render();
   tab(!!chosen?.open_quantity);
 }
@@ -33,13 +67,14 @@ function show(record){
   answer=record;$('answer').hidden=!record;
   $('follow').hidden=!record;
   $('context').hidden=!record?.result.context?.inherited;
-  if(record?.result.context?.inherited)txt('context',record.result.context.revision_changed?'同单追问 · 已按新的账本重新核验':'同单追问 · 沿用话题并重新核验');
+  if(record?.result.context?.inherited)txt('context',record.result.context.revision_changed?'已按新的账本重新核验':'沿用原话题并重新核验');
   if(!record)return;
   const r=record.result,e=r.evidence,stale=e.revision!==db.revision;
   txt('source',(r.mode==='deepseek'?'DeepSeek 实时选取核验项':'规则核验')+' · 版本 '+e.revision);
   txt('reply',(stale?'历史快照，账本已更新。\n':'')+(r.reason?r.reason+'，已改用规则核验。\n':'')+r.answer);
   const list=$('evidence');list.replaceChildren();
-  if(r.context?.inherited)list.append(mk('p',r.context.revision_changed?'沿用上一轮话题，已重新读取变化后的账本。':'沿用同一订单最近五分钟内的话题。'));
+  timeline(r,list);
+  if(r.context?.inherited)list.append(mk('p',r.context.revision_changed?'沿用上一轮话题，已重新读取变化后的账本。':'沿用相同订单范围最近五分钟内的话题。'));
   if(r.retrieval?.method==='hybrid'){
     const hits=r.retrieval.candidates;
     list.append(mk('p','混合检索 · '+(r.retrieval.expanded?'已识别口语表达 · ':'')+(hits.length?'候选 '+hits.map(v=>v.id+(v.signal?'（意图匹配）':'')).join('、')+'。按订单事件筛选后引用。':'未达到阈值，本次使用核验项对应的规则。')));
@@ -47,10 +82,14 @@ function show(record){
   if(r.rules)list.append(mk('p','依据 · '+r.rules.map(h=>h.id+(h.score==null?'（规则校验）':'（检索 '+h.score.toFixed(2)+'）')).join('、')));
   if(r.plan)list.append(mk('p','核验顺序 · '+r.plan.map(k=>({refund:'撤单',fills:'成交',status:'状态',balance:'账户守恒',fees:'费用',price:'限价',frozen:'冻结'}[k])).join(' / ')));
   for(const item of r.events){
-    list.append(mk('b',item.name));
-    list.append(mk('p',item.name==='lookup_order'?e.order.order_id+' · '+label[e.order.status]+' · '+e.order.filled_quantity+' / '+e.order.quantity+' 股':
-      item.name==='lookup_rule'?item.output.rule_id+' · '+item.output.text:
-      '支出 '+e.order.spent+' 元，剩余冻结 '+e.order.reserved+' 元，成交价差 '+e.order.price_improvement_released+' 元，撤单释放 '+e.order.cancel_released+' 元。'));
+    const o=item.output, key=item.args.order_id||'';
+    list.append(mk('b',item.name+'  '+key));
+    const detail=item.name==='lookup_order'?label[o.status]+' · '+o.filled_quantity+' / '+o.quantity+' 股':
+      item.name==='lookup_rule'?o.text:item.name==='list_fills'?o.length+' 笔成交已复算':
+      item.name==='check_refund'?o.count+' 笔退款，共 '+o.released+' 元':
+      item.name==='compare_orders'?'两单合计支出 '+o.totals.spent+' 元，冻结 '+o.totals.reserved+' 元。':
+      '支出 '+o.order.spent+' 元，剩余冻结 '+o.order.reserved+' 元，成交价差 '+o.order.price_improvement_released+' 元，撤单释放 '+o.order.cancel_released+' 元。';
+    list.append(mk('p',detail));
   }
   list.append(mk('small','模型请求 '+r.metrics.external_calls+' 次 · '+r.metrics.duration_ms+' ms · '+r.metrics.tokens+' tokens'));
 }
@@ -92,31 +131,41 @@ function render(){
     }
     txt('math','本单初始冻结 '+fmt(o.limit_price*o.quantity)+' 元 = 成交支出 '+fmt(o.spent)+' + 价差释放 '+fmt(o.price_improvement_released)+' + 撤单释放 '+fmt(o.cancel_released)+' + 剩余冻结 '+fmt(o.reserved));
   }
-  $('prompts').firstElementChild.textContent=o?.cancelled_quantity?'为什么撤单只退了 '+Number(o.cancel_released)+' 元？':'这笔订单还冻结了多少钱？';
+  if(!db.orders.some(t=>t.order_id===peer&&peer!==oid))peer='';
+  const selector=$('peer');
+  selector.replaceChildren(new Option(db.orders.length<2?'仅查当前订单':'不对比，仅查当前订单',''));
+  for(const t of db.orders)if(t.order_id!==oid)selector.add(new Option(t.order_id+' · '+t.symbol,t.order_id));
+  selector.value=peer;
+  sessionStorage.setItem('ol.peer',peer);
+  $('clarify').hidden=true;
+  $('question').placeholder=peer?'输入想对比的项目…':'输入关于当前订单的问题…';
+  $('prompts').children[1].textContent=peer?'哪笔花得更多？多多少？':'成交价差去哪了？';
+  $('prompts').firstElementChild.textContent=peer?'对比两单的成交支出和剩余冻结':o?.cancelled_quantity?'为什么撤单只退了 '+Number(o.cancel_released)+' 元？':'这笔订单还冻结了多少钱？';
   txt('quota',!chosen?'请先提交委托':oid);
   txt('remain',!db.model?'（当前仅开放规则核验）':db.left?'（今日最多还可用 '+db.left+' 次）':'（额度已用完，自动使用规则）');
   if(!db.left)$('liveMode').checked=false;
   const hist=$('history');hist.replaceChildren();
-  const records=db.history.filter(r=>r.order_id===oid);
+  const records=db.history.filter(r=>r.order_id===oid&&(r.compare_order_id||'')===peer);
   show(records[0]);
   for(const r of records){const b=mk('button',r.question);b.append(mk('small',new Date(r.completed_at).toLocaleTimeString()+' · 版本 '+r.result.evidence.revision));b.onclick=()=>show(r);hist.append(b)}
   amounts();disable();
 }
 async function api(path,body){
   const response=await fetch('/api/'+path,{method:body?'POST':'GET',cache:'no-store',headers:{'X-Lab-Key':session,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(24000)});
-  const res=await response.json();if(!response.ok){const e=Error(res.error||'请求失败');e.known=response.status<500;throw e}return res;
+  const res=await response.json();if(!response.ok){const e=Error(res.error||'请求失败');e.known=response.status<500;e.options=res.options;throw e}return res;
 }
 function remember(p){
   pending=p;$('pending').hidden=!p;
   if(p)sessionStorage.setItem('ol.retry',JSON.stringify(p));else sessionStorage.removeItem('ol.retry');
 }
 async function load(){
-  db=await api('state');oid=localStorage.getItem('ol.selected');render();tab(!!chosen?.open_quantity);
+  db=await api('state');oid=localStorage.getItem('ol.selected');peer=sessionStorage.getItem('ol.peer')||'';render();tab(!!chosen?.open_quantity);
 }
 async function run(fn){
   if(locked)return;locked=true;$('error').hidden=true;disable();
   try{await fn()}catch(e){
-    if(e.known){remember(null);try{await load()}catch{}}
+    if(e.options){remember(null);askForDetail(e);return}
+    if(e.known){remember(null);try{await load()}catch{}$('answer').hidden=true}
     fail(e.known?e.message:'未收到完整响应。请刷新账本，或使用原请求号重试。');
     if(!db){txt('connection','账户连接中断');$('pending').hidden=false;$('retry').hidden=!pending}
   }finally{locked=false;disable()}
@@ -127,9 +176,9 @@ async function act(path,data={},repeat=false){
   if(!repeat&&path==='ask'&&answer?.order_id===data.order_id)body.previous_run_id=answer.run_id;
   const p={path,body};remember(p);
   const res=await api(path,body);remember(null);
-  if(path==='reset'){localStorage.removeItem('ol.selected');await load();return}
+  if(path==='reset'){sessionStorage.removeItem('ol.peer');peer='';$('question').value='';localStorage.removeItem('ol.selected');await load();return}
   db=res.state;
-  if(path==='ask'){render();show(res.record);$('answer').scrollIntoView({block:'nearest'});return}
+  if(path==='ask'){oid=body.order_id;peer=body.compare_order_id||'';render();show(res.record);$('answer').scrollIntoView({block:'nearest'});return}
   choose(res.order_id);if(res.replayed)toast('已恢复原结果，没有重复记账');
 }
 $('newTab').onclick=()=>tab(false);$('fillTab').onclick=()=>tab(true);
@@ -146,9 +195,27 @@ $('example').onclick=()=>run(async()=>{
   await act('ask',{question:$('question').value,order_id:oid,live:false});
   $('detail').scrollIntoView({block:'start'});toast('示例已完成，可查看流水和规则核验结果');
 });
-$('prompts').onclick=e=>{if(e.target.tagName==='BUTTON'){$('question').value=e.target.textContent;$('question').focus()}};
+$('peer').onchange=()=>{peer=$('peer').value;render()};
+$('examplePair').onclick=async()=>{
+  if(!await askConfirm('创建两笔模拟订单？','将新增 2 笔模拟委托和 5 条流水。第一单部分成交后撤单，第二单保留 360 元冻结。原有订单保留，示例不调用付费模型。','创建并核对'))return;
+  run(async()=>{
+    if(Number(db.account.available)<1000||db.ledger.length>95){fail('示例需要至少 1,000 元可用模拟资金和 5 条流水空间。');return}
+    await act('submit',{symbol:'DEMO',quantity:100,limit_price:'10.00'});
+    const first=oid;
+    await act('fill',{order_id:first,quantity:40,price:'9.80'});
+    await act('cancel',{order_id:first});
+    await act('submit',{symbol:'BETA',quantity:50,limit_price:'12.00'});
+    const second=oid;
+    await act('fill',{order_id:second,quantity:20,price:'11.00'});
+    choose(first);peer=second;render();
+    $('question').value='对比两单的成交支出和剩余冻结';
+    await act('ask',{question:$('question').value,order_id:first,compare_order_id:second,live:false});
+    toast('已完成两单核验，可展开执行轨迹');
+  });
+};
+$('prompts').onclick=e=>{if(e.target.tagName==='BUTTON'){choosePrompt(e.target.textContent)}};
 $('questionForm').onsubmit=e=>{e.preventDefault();run(async()=>{txt('ask','核验中');try{
-  await act('ask',{question:$('question').value.trim(),order_id:oid,live:$('liveMode').checked});
+  await act('ask',{question:$('question').value.trim(),order_id:oid,compare_order_id:peer||undefined,live:$('liveMode').checked});
 }finally{txt('ask','查询')}})};
 $('export').onclick=()=>{if(!answer)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(answer,null,2)],{type:'application/json'}));a.download='orderlab-'+answer.order_id+'-'+answer.run_id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 $('retry').onclick=()=>run(()=>act(pending.path,pending.body,true));

@@ -1,0 +1,93 @@
+"""Run the actual Node Worker on ephemeral SQLite. Never use the deployed database."""
+import copy
+import json
+from pathlib import Path
+import shutil
+import subprocess
+
+import pytest
+from playwright.sync_api import expect
+from tools.verify_export import verify
+
+CLOUD = Path(__file__).resolve().parents[1] / "cloud"
+
+
+@pytest.fixture(scope="module")
+def cloud():
+    if not shutil.which("node") or not (CLOUD / "build.mjs").is_file():
+        pytest.skip("Requires full source checkout and Node.js 24")
+    subprocess.run(["node", "build.mjs"], cwd=CLOUD, check=True, timeout=30)
+    app = subprocess.Popen(["node", "local.mjs"], cwd=CLOUD, stdout=subprocess.PIPE, text=True)
+    try:
+        url = app.stdout.readline().strip().removeprefix("Local: ")
+        assert url.startswith("http://127.0.0.1:")
+        yield url
+    finally:
+        app.terminate()
+        app.wait(timeout=10)
+
+
+@pytest.mark.parametrize("width", [375, 1280])
+def test_pair_workbench(cloud, browser, tmp_path, width):
+    context = browser.new_context(viewport={"width": width, "height": 810}, locale="zh-CN")
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.set_default_timeout(6000)
+    try:
+        page.goto(cloud)
+        expect(page.locator("#verified")).to_contain_text("资金守恒")
+        page.locator("#examplePair").click()
+        page.locator("#accept").click()
+        expect(page.locator("#reply")).to_contain_text("支出合计 612.00")
+        expect(page.locator("#peer")).to_have_value("O-000002")
+        expect(page.locator("#path")).to_contain_text("两单已核对")
+        page.locator("#answer summary").click()
+        expect(page.locator("#evidence")).to_contain_text("比较两单")
+        expect(page.locator("#evidence")).to_contain_text("模型请求 0 次")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        with page.expect_download() as download:
+            page.locator("#export").click()
+        export = tmp_path / "pair.json"
+        download.value.save_as(export)
+        data = json.loads(export.read_text(encoding="utf8"))
+        assert "两单合计支出 612.00" in verify(data)
+        for key in ("different_revision", "total", "leader", "duplicate_id", "second_order", "omitted"):
+            tampered = copy.deepcopy(data)
+            comparison = tampered["result"]["comparison"]
+            if key == "different_revision":
+                comparison["evidence"]["revision"] += 1
+            elif key == "total":
+                comparison["totals"]["spent"] = "611.99"
+            elif key == "leader":
+                comparison["leaders"]["reserved"]["order_id"] = "O-000001"
+            elif key == "duplicate_id":
+                comparison["evidence"]["audit"]["ledger"][0]["id"] = 1
+            elif key == "omitted":
+                tampered["result"].pop("comparison")
+            else:
+                comparison["evidence"]["audit"]["fills"][0]["price"] = "9.50"
+            with pytest.raises(ValueError):
+                verify(tampered)
+        page.locator("#question").fill("两笔加起来多少？")
+        page.locator("#ask").click()
+        expect(page.locator("#clarify")).to_contain_text("哪一项")
+        page.locator("#clarify button").first.click()
+        page.locator("#ask").click()
+        expect(page.locator("#path")).to_contain_text("已拆解 1 项")
+        page.locator("#follow").click()
+        page.locator("#ask").click()
+        expect(page.locator("#context")).to_contain_text("沿用原话题")
+        page.reload()
+        expect(page.locator("#peer")).to_have_value("O-000002")
+        expect(page.locator("#reply")).to_contain_text("612.00")
+        page.locator("#peer").select_option("")
+        expect(page.locator("#answer")).to_be_hidden()
+        page.locator(".cases").click()
+        expect(page.locator("details")).to_have_count(24)
+        page.locator("#pair summary").first.click()
+        expect(page.locator("#pair details").first).to_contain_text("612.00")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert not errors
+    finally:
+        context.close()

@@ -1,4 +1,4 @@
-"""Offline arithmetic checks for a single exported Order Lab cash snapshot."""
+"""Offline checks for single and paired Order Lab cash snapshots."""
 import argparse
 import json
 import re
@@ -35,7 +35,55 @@ def ordered(rows, oid):
 
 
 def verify(record):
-    """Recompute from order + fills and compare with the stored ledger and tool trace."""
+    """Verify every selected order, and recompute comparison data from both snapshots."""
+    result = record['result'] or {}
+    comparison = result.get('comparison')
+    secondary = record.get('compare_order_id')
+    events = result.get('events', [])
+    pairs = [event for event in events if event.get('name') == 'compare_orders']
+    if comparison is None and secondary is None:
+        require(not pairs, '缺少第二笔订单的快照')
+        return verify_single(record)
+    primary = record['order_id']
+    require(secondary and secondary != primary and comparison and
+            comparison['order_id'] == secondary, '对比订单号不一致')
+    require(result['metrics']['tool_calls'] == len(events), '工具调用数量不一致')
+    require(len(pairs) == 1 and pairs[0]['ok'] is True and
+            pairs[0]['args']['order_ids'] == [primary, secondary], '缺少订单比较记录')
+    a, b = result['evidence'], comparison['evidence']
+    require(a['revision'] == b['revision'] and a['audit']['account'] == b['audit']['account'],
+            '两单不属于同一版账本')
+    require(not {x['id'] for x in a['audit']['ledger']} & {x['id'] for x in b['audit']['ledger']},
+            '两单流水重复')
+    for event in events:
+        require(event['ok'] is True and event['name'] in {
+            'lookup_order', 'lookup_rule', 'reconcile_cash', 'list_fills', 'check_refund', 'compare_orders'
+        }, '存在不支持的工具或失败记录')
+        if event['name'] not in {'lookup_rule', 'compare_orders'}:
+            require(event['args']['order_id'] in (primary, secondary), '工具引用了未选择的订单')
+    summaries = []
+    for oid, snapshot in [(primary, a), (secondary, b)]:
+        sub = [e for e in events if e['args'].get('order_id') == oid]
+        require(sum(e['name'] == 'lookup_order' for e in sub) == 1 and
+                sum(e['name'] == 'reconcile_cash' for e in sub) == 1, '单笔核验工具数量不一致')
+        subresult = dict(result, evidence=snapshot, events=sub, metrics={'tool_calls': len(sub)})
+        summaries.append(verify_single(dict(record, order_id=oid, result=subresult)))
+    totals, leaders = {}, {}
+    for key in ['spent', 'reserved', 'price_improvement_released', 'cancel_released', 'filled_quantity']:
+        is_qty = key == 'filled_quantity'
+        x, y = [item['order'][key] if is_qty else amount(item['order'][key]) for item in (a, b)]
+        totals[key] = x + y if is_qty else f'{Decimal(x+y)/100:.2f}'
+        leaders[key] = {'order_id': None if x == y else primary if x > y else secondary,
+                        'difference': abs(x-y) if is_qty else f'{Decimal(abs(x-y))/100:.2f}'}
+    require(comparison['totals'] == totals and comparison['leaders'] == leaders and
+            pairs[0]['output'] == {'totals': totals, 'leaders': leaders}, '两单合计或差额不一致')
+    for field, money_key in [('frozen', 'reserved'), ('spent', 'spent')]:
+        require(amount(a['audit']['account'][field]) >= amount(totals[money_key]),
+                '账户快照小于所选两单总额')
+    return '\n'.join(summaries + [f"两单合计支出 {totals['spent']} 元，冻结 {totals['reserved']} 元。"])
+
+
+def verify_single(record):
     require(record['schema_version'] == 2 and record['simulation'] is True, '不是支持的模拟记录')
     result = record['result'] or {}
     evidence = result.get('evidence') or {}
@@ -66,7 +114,8 @@ def verify(record):
     cash = evidence['cash']
     require(cash['order'] == order and amount(cash['fees']) == 0, '资金快照与订单或模拟规则不一致')
     for field, event in [('cancel_released', 'CANCEL'), ('price_improvement_released', 'FILL')]:
-        require(amount(cash[field]) == sum(row[1] for row in actual if row[0] == event),
+        require(order.get(field, cash[field]) == cash[field] and
+                amount(cash[field]) == sum(row[1] for row in actual if row[0] == event),
                 '释放金额与流水不一致')
     account = audit['account']
     initial, available, frozen, spent = (amount(account[k]) for k in ('initial','available','frozen','spent'))
@@ -83,6 +132,12 @@ def verify(record):
     require(outputs and all(e['args']['order_id'] == oid and e['output'] == cash for e in outputs),
             '资金核对工具记录与快照不一致')
     for e in events:
+        if e['ok'] and e['name'] == 'list_fills':
+            require(e['args']['order_id'] == oid and e['output'] == fills, '成交明细工具记录不一致')
+        if e['ok'] and e['name'] == 'check_refund':
+            require(e['args']['order_id'] == oid and e['output'] == {
+                'count': int(bool(order['cancelled_quantity'])), 'released': cash['cancel_released']
+            }, '撤单工具记录不一致')
         if e['ok'] and e['name'] == 'lookup_order':
             require(e['args']['order_id'] == oid and e['output'] == order, '查询工具与快照不一致')
     return (f"{oid} · 版本 {evidence['revision']} · {len(fills)} 笔成交 · {len(ledger)} 条流水\n"

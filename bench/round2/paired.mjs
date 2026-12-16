@@ -9,9 +9,10 @@ const sha=s=>createHash('sha256').update(s).digest('hex');
 const data=JSON.parse(read('bench/round2/sealed.json'));
 const sealed=sha(JSON.stringify(data));
 assert.equal(sealed,'d3c65c80ea92fd68f3445a62ada7399d7bab3f5473f8325ab90dd794537887d0');
-const code=sha(['ledger.js','search.js','hybrid.js','agent.js','worker.js','rulebook.json','intent_signals.json'].map(x=>read('cloud/src/'+x)).join(''));
+const code=sha(['ledger.js','search.js','hybrid.js','agent.js','planner.js','query_terms.json','worker.js','rulebook.json','intent_signals.json'].map(x=>read('cloud/src/'+x)).join(''));
 const [mode,cap]=process.argv.slice(2);
-const live=mode==='--live',replay=mode==='--replay';
+const current=mode==='--current';
+const live=mode==='--live',replay=mode==='--replay'||current;
 assert.ok(live||replay||mode==='--mock');
 const key=live?process.env.DEEPSEEK_API_KEY:'stub';
 const dir='artifacts/paired-'+mode.slice(2);
@@ -82,7 +83,7 @@ function grade(p,c){
   return new Set(p).size===p.length&&c.need.every(k=>p.includes(k))&&p.every(k=>c.need.includes(k)||c.allow.includes(k));
 }
 async function run(c,method){
-  const db=localDB(), env={DB:db,DEEPSEEK_API_KEY:key,OL_RETRIEVAL:method};
+  const db=localDB(), env={DB:db,OL_ARCHIVE:!current,DEEPSEEK_API_KEY:key,OL_RETRIEVAL:method};
   const visitor=sha(randomUUID());
   let revision=0;
   async function call(op,fields){
@@ -110,8 +111,12 @@ async function run(c,method){
     const r=body.record.result,e=r.evidence,ev=r.events;
     const cash=Object.entries(f.gold).every(([k,v])=>e.order[k]===v)&&e.audit.account.available===f.available&&
       e.cash.consistent&&e.revision===revision&&(!c.prior||(r.context.inherited&&r.context.revision_changed));
-    const tools=ev.length===3&&ev.every(x=>x.ok)&&ev.map(x=>x.name).join('|')==='lookup_order|lookup_rule|reconcile_cash'&&
-      ev[0].args.order_id===order_id&&ev[2].args.order_id===order_id&&ev[2].output.consistent&&
+    const expectedTools=['lookup_order','lookup_rule'];
+    if(current&&r.plan.includes('fills'))expectedTools.push('list_fills');
+    if(current&&r.plan.includes('refund'))expectedTools.push('check_refund');
+    expectedTools.push('reconcile_cash');
+    const tools=ev.every(x=>x.ok)&&ev.map(x=>x.name).join('|')===expectedTools.join('|')&&
+      ev.filter(x=>x.name!=='lookup_rule').every(x=>x.args.order_id===order_id)&&ev.at(-1).output.consistent&&
       ev[1].args.ids.length>0&&ev[1].args.ids.every(k=>r.rules.some(h=>h.id===k&&ev[1].output.text.includes(h.text)));
     const rawPass=grade(r.raw_plan,c),planOk=grade(r.plan,c);
     const answerOk=[...new Set([...c.need,...r.plan])].every(k=>f.text[k].every(v=>r.answer.includes(v)));
@@ -123,7 +128,7 @@ async function run(c,method){
 }
 const rows=[];
 for(const [i,c] of data.tasks.entries()){
-  for(const method of i%2?['hybrid','tfidf']:['tfidf','hybrid']){
+  for(const method of current?['hybrid']:i%2?['hybrid','tfidf']:['tfidf','hybrid']){
     const r=await run(c,method);
     rows.push(r);
     if(live){
@@ -131,7 +136,7 @@ for(const [i,c] of data.tasks.entries()){
       failed=r.status!=null&&r.status!==200?failed+1:0;
       if(failed>=2)throw Error('Two consecutive API errors. Stop without retries.');
     }
-    if(replay){
+    if(replay&&!current){
       const old=ref.rows.find(x=>x.id===c.id&&x.method===method);
       for(const k of ['plan','rawPass','pass','cash','tools','answerOk','retrieved','answer','reason'])
         assert.deepEqual(r[k],old[k],c.id+' '+method+' '+k);
@@ -140,8 +145,14 @@ for(const [i,c] of data.tasks.entries()){
 }
 const report={code,sealed,started,ended:new Date().toISOString(),mode,count,rows};
 writeFileSync(dir+'/report.json',JSON.stringify(report,null,2)+'\n');
-for(const method of ['tfidf','hybrid']){
+for(const method of current?['hybrid']:['tfidf','hybrid']){
   const list=rows.filter(x=>x.method===method);
   console.log(mode,method,'calls',list.filter(x=>x.status!==null).length,'raw',list.filter(x=>x.rawPass).length,'final',list.filter(x=>x.pass).length,'cash',list.filter(x=>x.cash).length);
 }
-console.log('identical inputs',rows.filter(r=>r.identical).length);
+if(current){
+  assert.equal(rows.length,24);
+  assert.ok(rows.every(r=>r.cash&&r.tools&&(!r.pass||r.answerOk)));
+  const failures=rows.filter(r=>!r.pass).map(r=>r.id);
+  assert.ok(failures.every(id=>['Q02','Q13'].includes(id)),JSON.stringify(failures));
+  console.log('Offline only, archived model outputs. Failed:',rows.filter(r=>!r.pass).map(r=>r.id));
+}else console.log('identical inputs',rows.filter(r=>r.identical).length);

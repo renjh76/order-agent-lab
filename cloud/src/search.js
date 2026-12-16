@@ -31,7 +31,8 @@ function retrieve(question){
 }
 const meaning={refund:'撤单退回和未成交余量',fills:'实际成交与价差释放',status:'已成交和待成交数量',balance:'账户余额与资金守恒',fees:'手续费和税费',price:'限价与成交价格',frozen:'初始冻结和剩余冻结'};
 const repeatRE=/^(?:那|那么)?(?:现在|它|这笔|这单|刚才那笔|现在怎么样|再算一次|再查一次|重新算一下)?(?:呢|吗)?[?？。！!]*$/;
-const isRepeat=q=>repeatRE.test(q.replace(/\s/g,''))&&/呢|再算|再查|重新算|现在/.test(q);
+const isRepeat=q=>/^(?:再核对一次|重新核对|再算一遍|再比较一次|刚才那两笔呢|那现在还有呢)[?？。！!]*$/.test(q.replace(/\s/g,''))||
+  repeatRE.test(q.replace(/\s/g,''))&&/呢|再算|再查|重新算|现在/.test(q);
 async function resolve(ctx,body,revision){
   const {question:q,order_id:oid,previous_run_id:prior}=body;
   const compact=q.replace(/\s/g,'');
@@ -41,11 +42,11 @@ async function resolve(ctx,body,revision){
   if((inherited||historyNeeded)&&typeof prior==='string'&&/^[a-zA-Z0-9-]{12,64}$/.test(prior)){
     const row=await sql(ctx.db,'SELECT outcome FROM requests WHERE lab=? AND rid=? AND created>?',ctx.id,prior,ctx.now-300000).first();
     const old=row?.outcome&&JSON.parse(row.outcome);
-    if(old?.status==='ok'&&old.order_id===oid&&old.result?.plan?.length){
+    if(old?.status==='ok'&&old.order_id===oid&&(old.compare_order_id??null)===(body.compare_order_id??null)&&old.result?.plan?.length){
       focus={sections:old.result.plan.filter(k=>Object.hasOwn(meaning,k)),revision:old.result.evidence.revision};
     }
   }
-  requireThat(!historyNeeded||focus,'请先询问同一订单的具体问题。追问上下文保留 5 分钟。');
+  requireThat(!historyNeeded||focus,'请先在相同的订单范围内提出具体问题。追问上下文保留 5 分钟。');
   const resolved=isRepeat(q)?focus.sections.map(k=>meaning[k]).join('，'):q;
   return {resolved,previous:focus?.sections||[],inherited:!!focus,revision_changed:!!focus&&focus.revision!==revision};
 }
@@ -62,7 +63,7 @@ function applicable(q,hits,order){
 }
 function related(q,plan,hits,order){
   const rules=[...hits.map(h=>h.id)];
-  if(/重复|两次|多次/.test(q)&&/退款|撤单|取消/.test(q))rules.unshift('C3');
+  if(/重复|两次|多次/.test(q)&&/退款|撤单|撤销|取消/.test(q))rules.unshift('C3');
   if(/可撤|撤销多少股|已成交的股票保留/.test(q))rules.unshift('C1');
   if(plan.includes('fees'))rules.push('C4');
   if(plan.includes('refund'))rules.push('C2');

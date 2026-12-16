@@ -1,10 +1,20 @@
 # Order Lab · 模拟订单核验与只读 AI 助手
 
-**v1.2.0**　Cloudflare Workers · D1 · Python 3.12 · FastAPI · SQLite · LangGraph · LangChain · pytest · Playwright
+**v1.3.0**　Cloudflare Workers · D1 · Python 3.12 · FastAPI · SQLite · LangGraph · LangChain · pytest · Playwright
 
 [**在线体验**](https://order-lab-replay.fanghao378077.chatgpt.site/) · [**真实模型评测**](https://order-lab-replay.fanghao378077.chatgpt.site/evaluation) · [交易逻辑](orderlab/domain.py) · [只读工具](orderlab/agent.py) · [评测题库](bench/cases.json) · [MIT](LICENSE)
 
 按限价 10 元买入 100 股，冻结 1,000 元。40 股以 9.80 元成交，撤单时只退 600 元。成交支出 392 元，另外 8 元在成交时已经释放。Order Lab 把这笔账落实到逐笔流水，让助手引用证据解释金额，并支持脱离服务独立复算。
+
+## v1.3 · 让助手同时核对两笔订单
+
+[运行工作台](https://order-lab-replay.fanghao378077.chatgpt.site/)里的「试试双单示例」，确认后助手会创建两笔模拟订单，回答“哪笔花得更多，还冻结了多少？” 第一单支出 392 元，第二单支出 220 元，前者多 172 元。两单共冻结 360 元。可以展开执行轨迹，逐步核对订单、规则和成交，再导出两单 JSON。
+
+- 依据提问范围选择只读步骤，核验模型计划，必要时修正漏选或多选。账本读取遇到暂时性错误最多重试一次。付费请求不自动重试。
+- 只在当前浏览器主动选择的两笔模拟订单之间比较。在 5 分钟内追问“那现在呢？”会沿用话题，按最新账本重算。
+- [24 道自拟场景与参考答案](https://order-lab-replay.fanghao378077.chatgpt.site/scenarios)均通过离线规则回归。将 v1.2 留存的 24 条混合检索模型选择交给新版回放，22 条通过。两个分数均来自已知样本，未重新请求模型。
+
+[设计与复现](docs/Agent-v1.3.md) · [规划与执行](cloud/src/planner.js) · [故障模拟](cloud/bench/planning.mjs) · [双单离线复算](tools/verify_export.py)
 
 ## v1.2 · 检索更准，答复也会更好吗？
 
@@ -35,7 +45,7 @@
 | 运行方式 | 技术与职责 |
 | --- | --- |
 | 公共工作台 | Worker + D1。匿名浏览器隔离，限额 5 次/访客/日、30 次/全站/日，累计 150 次。 |
-| Python 本地服务 | FastAPI + SQLite + LangGraph + LangChain。在本机运行完整工具调用实验，不要作为多人服务公开。 |
+| Python 本地服务 | FastAPI + SQLite + LangGraph + LangChain，保留单笔实验界面。双单功能在工作台或本地 Node 服务中体验。在本机运行完整工具调用实验，不要作为多人服务公开。 |
 | 静态回放 | 浏览器离线展示固定测试样例，不调用模型。 |
 
 ## 其他体验方式

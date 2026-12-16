@@ -78,9 +78,11 @@ assert.equal((await send('state',null,200,bob)).history.length,0);
 env.DEEPSEEK_API_KEY='mock-only';
 let attempts=0;
 globalThis.fetch=async()=>{attempts++;return Response.json({choices:[{message:{content:attempts===1?'{"sections":["refund","fills"]}':'退回999元'}}]})};
-for(const question of ['信用卡分期手续费怎么算？','开发票需要交什么税？','余额转入储蓄卡有费用吗？','九块八拿到的，那两毛啥时能用？']){
+for(const question of ['信用卡分期手续费怎么算？','开发票需要交什么税？','余额转入储蓄卡有费用吗？']){
   await send('ask',ask(question),400);
 }
+const ambiguous=await send('ask',ask('九块八拿到的，那两毛啥时能用？'),422);
+assert.ok(ambiguous.options.includes('成交价差是多少？'));
 assert.equal(attempts,0);
 const paid=ask('撤单退款');
 const checked=(await send('ask',paid)).record.result;

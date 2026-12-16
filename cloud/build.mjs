@@ -1,4 +1,5 @@
 import {readFile,writeFile,mkdir,copyFile,rm} from 'node:fs/promises';
+import {scenarios} from './bench/scenarios.mjs';
 import {comparison} from './bench/comparison.mjs';
 import {reportHtml} from './bench/report.mjs';
 const read=p=>readFile(p,'utf8');
@@ -11,12 +12,13 @@ const files={'/':'index.html','/app.js':'app.js','/style.css':'style.css','/repl
 const assets={};
 for(const [path,f] of Object.entries(files))assets[path]=await read('src/'+f);
 assets['/evaluation/v1-1']=reportHtml(assets['/']);
+assets['/scenarios']=scenarios(assets['/']);
 assets['/evaluation']=comparison(assets['/']);
 const rules=JSON.parse(await read('src/rulebook.json'));
 const signals=JSON.parse(await read('src/intent_signals.json'));
 const terms=JSON.parse(await read('src/query_terms.json'));
 const code=['const TERMS='+JSON.stringify(terms)+';', 'const SIGNALS='+JSON.stringify(signals)+';', 'const ASSETS='+JSON.stringify(assets)+';', 'const RULES='+JSON.stringify(rules)+';',
-  ...await Promise.all(['ledger','search','hybrid','agent','worker'].map(x=>read('src/'+x+'.js')))].join('\n');
+  ...await Promise.all(['ledger','search','hybrid','agent','planner','worker'].map(x=>read('src/'+x+'.js')))].join('\n');
 await writeFile('dist/server/index.js',code);
 await rm('dist/index.html',{force:true});
 await import('./scripts/validate-artifact.mjs');
