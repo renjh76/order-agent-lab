@@ -66,7 +66,7 @@ async function refresh(){
   }
 }
 function save(){
-  const data=tab==='mine'?sample:tab==='team'?BENCH.collaboration:tab==='retrieval'?BENCH.coverage:tab==='load'?{runAt:BENCH.runAt,node:BENCH.node,load:BENCH.load,races:BENCH.races}:
+  const data=tab==='mine'?sample:tab==='reliability'?BENCH.reliability:tab==='team'?BENCH.collaboration:tab==='retrieval'?BENCH.coverage:tab==='load'?{runAt:BENCH.runAt,node:BENCH.node,load:BENCH.load,races:BENCH.races}:
     {started:BENCH.started,rateDate:BENCH.rateDate,arms:BENCH.arms,examples:BENCH.examples};
   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   const a=document.createElement('a');a.href=url;a.download='orderlab-'+tab+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
@@ -162,18 +162,89 @@ function teamPanel(){
   }
   $('teamGroup').onchange=drawCases;drawCases();
 }
+function reliabilityPanel(){
+  const {sample,protocol,regression}=BENCH.reliability;
+  const {rows,models,baseline,faults}=sample;
+  const names={'deepseek-flash':'Flash','deepseek-v4-pro':'Pro'};
+  const terms={status:'股数与状态',fills:'成交与价差',refund:'撤单退款',frozen:'冻结',fees:'费用',price:'限价',balance:'守恒'};
+  const explain=values=>values?.map(k=>terms[k]).join('、')||'无';
+  const n=protocol.tasks.length,score=x=>x+' / '+n;
+  const primary=rows.filter(x=>!x.repeat);
+  const passed=items=>items.filter(x=>x.pass).length;
+  const summary=models.map(model=>{
+    const all=rows.filter(x=>x.model===model),main=all.filter(x=>!x.repeat);
+    const sorted=all.map(x=>x.ms).sort((a,b)=>a-b);
+    const times=q=>f(sorted[Math.ceil(q*all.length)-1])+' ms';
+    const repeats=all.filter(x=>x.repeat);
+    const matches=repeats.filter(x=>x.raw.slice().sort().join()===main.find(y=>y.id===x.id).raw.slice().sort().join()).length;
+    const revised=regression.rows.filter(r=>r.paired.find(p=>p.model===model).pass).length;
+    return {name:names[model],raw:main.filter(x=>x.rawOK).length,single:passed(main.map(x=>x.single)),
+      team:passed(main.map(x=>x.team)),revised,stable:matches+' / '+repeats.length,p50:times(.5),p95:times(.95),
+      input:sum(all.map(x=>x.usage),'input'),output:sum(all.map(x=>x.usage),'output'),fee:cost(sum(all,'nano'))};
+  });
+  const fixed=regression.rows.filter(x=>x.rules).length;
+  const delta=primary.filter(r=>!r.single.pass&&r.team.pass).length;
+  const stopped=faults.filter(x=>x.team==='blocked').length;
+  const repaired=faults.filter(x=>x.team==='repaired').length;
+  const changed=regression.rows.filter(r=>r.paired.some(p=>p.changed)).map(r=>r.id).join('、');
+  write('reliability','<div class="numbers4">'+cards([['主问题',n+' 道'],['真实模型调用',rows.length+' 次'],
+    ['补齐证据后通过',delta+' 例'],['峰时估算 · 美元',cost(sum(rows,'nano'))]])+'</div>'+
+    '<section class="card"><h2>独立复核多解决了哪道题？</h2>'+
+    '<p>D1 要求拆解两笔订单的资金去向，并计算成交均价。两款模型都漏选了撤单退款。程序补上步骤后，单遍流程仍缺少资金守恒依据 K2。复核器补查了这条规则，金额未变，也没有再次请求模型。</p>'+
+    table(['规划方式','原始规划命中','单遍回放','协作实测','修复后回放'],[
+      ['纯规则','—','未测',score(passed(baseline)),score(fixed)],
+      ...summary.map(s=>[s.name,score(s.raw),score(s.single),score(s.team),score(s.revised)])])+
+    '<p>原始规划只考核所选步骤。完整通过还要满足答案、引用、订单范围和追问上下文要求。单遍复用同一次模型输出，关闭独立复核。</p>'+
+    '<div class="finding"><strong>两道追问为什么失分？</strong> M1、M3 的金额正确，但继承了多余的订单状态。修复后仅在缺少计算目标时补默认步骤。'+
+    '回放使用旧输出，'+esc(changed)+' 的模型输入已变化。最后一列没有重新调用模型。</div></section>'+
+    '<section class="card"><div class="line"><h2>逐题查看规划与证据</h2><select id="reliabilityFilter" aria-label="可靠性题组">'+
+    '<option value="all">全部主问题</option><option value="fail">协作未通过</option><option value="delta">复核带来变化</option><option value="M">多轮追问</option><option value="guard">拒绝与澄清</option></select></div><div id="reliabilityCases"></div></section>'+
+    '<section class="card"><h2>响应时间与成本</h2>'+
+    table(['模型','中位耗时','P95','输入 tokens','输出 tokens','峰时估算','重复一致'],summary.map(s=>[s.name,s.p50,s.p95,f(s.input),f(s.output),s.fee,s.stable]))+
+    '<p>每款模型 12 次主测，另有 3 次重复采样。重复一致按原始步骤集合判断。耗时从本地发起问答到读取完响应，包含外部网络。每组只有 15 次，P95 等于本组最大值。估算考虑缓存命中，实际费用以账单为准。</p></section>'+
+    '<section class="card"><h2>出现异常时，系统如何处理？</h2>'+
+    '<p>两份 D1 计划分别注入四类故障。单遍均未复核，协作流程补齐 '+repaired+' 例缺项，拦截 '+stopped+' 例冲突。</p>'+
+    table(['离线注入','处理结果'],[['缺少均价','补算一次后通过'],['释放金额相差 0.01 元','停止回答'],['过期账本或混入其他订单','停止回答'],['无效规划、服务错误或超时','规则接管，不重复请求']])+
+    '<p>另有 '+sample.guards.length+' 道拒绝或澄清题在调用前拦截。模拟故障用于检查保护措施，不代表线上故障率。</p></section>'+
+    '<p class="foot">'+esc(sample.started.slice(0,10))+' UTC · v1.6 实测与 v1.7 离线回放。使用自拟问题和模拟订单，不代表真实用户准确率。导出可获得题目、逐次用量和回放结果。</p>');
+  function drawTrials(){
+    const group=$('reliabilityFilter').value;
+    if(group==='guard'){
+      write('reliabilityCases',protocol.guards.map(c=>{
+        const g=sample.guards.find(x=>x.id===c.id);
+        return '<details class="case"><summary>'+esc(c.id+'　'+c.q)+'</summary><p>'+g.status+
+          (g.status===422?' · 需要澄清':' · 拒绝请求')+'，模型调用 '+g.calls+' 次</p></details>';
+      }).join(''));
+      return;
+    }
+    const cases=protocol.tasks.filter(c=>group==='all'||group==='M'&&c.prior||primary.some(x=>x.id===c.id&&
+      (group==='fail'&&!x.team.pass||group==='delta'&&x.single.pass!==x.team.pass)));
+    write('reliabilityCases',cases.map((c,i)=>{
+      const rev=regression.rows.find(x=>x.id===c.id);
+      const lead=c.prior?'上一问　'+c.prior+(c.change==='fill'?'　随后按 10 元追加成交 5 股':c.change?'　随后撤销剩余委托':''):'';
+      const results=primary.filter(x=>x.id===c.id);
+      const label=results.some(x=>!x.team.pass)?'范围偏差':results.some(x=>!x.single.pass)?'补查通过':'通过';
+      return '<details class="case" '+(!i?'open':'')+'><summary><span>'+label+'</span>'+esc(c.id+'　'+c.q)+'</summary>'+
+        (lead?'<p>'+esc(lead)+'</p>':'')+'<p>预期步骤　'+esc(explain(c.plan.split(' ')))+'<br>核对内容　'+esc(c.facts.join(' · '))+'</p>'+
+        table(['模型','原始规划','程序修正后','单遍','复核结果','修复后规划'],results.map(x=>[
+          names[x.model],explain(x.raw),explain(x.team.plan),x.single.pass?'通过':x.single.refs.length?'缺 '+x.single.refs.join('、'):'范围偏差',
+          x.team.pass?(x.team.rounds===2?'补查通过':'通过'):'范围偏差',explain(rev.paired.find(p=>p.model===x.model).plan)]))+'</details>';
+    }).join(''));
+  }
+  $('reliabilityFilter').onchange=drawTrials;drawTrials();
+}
 function change(){
-  tab=['load','models','retrieval','team'].includes(location.hash.slice(1))?location.hash.slice(1):'mine';
-  for(const name of ['mine','load','models','retrieval','team'])$(name).hidden=tab!==name;
+  tab=['load','models','retrieval','team','reliability'].includes(location.hash.slice(1))?location.hash.slice(1):'mine';
+  for(const name of ['mine','load','models','retrieval','team','reliability'])$(name).hidden=tab!==name;
   for(const link of document.querySelectorAll('.switch a'))link.setAttribute('aria-current',link.hash==='#'+tab?'page':'false');
-  $('scope').textContent={team:'五个角色协作 · 合并核算、补查与异常拦截',retrieval:'规则检索实验 · 观察模型接收了哪些依据',mine:'当前模拟账户 · 最近 24 小时的操作记录',load:'本地隔离压测 · 独立模拟账户，不含公网流量',models:'真实 API 实验 · 固定样本，浏览报告不消耗额度'}[tab];
+  $('scope').textContent={reliability:'DeepSeek 双模型对照 · 查看和导出免费',team:'五个角色协作 · 合并核算、补查与异常拦截',retrieval:'规则检索实验 · 观察模型接收了哪些依据',mine:'当前模拟账户 · 最近 24 小时的操作记录',load:'本地隔离压测 · 独立模拟账户，不含公网流量',models:'真实 API 实验 · 固定样本，浏览报告不消耗额度'}[tab];
   $('notice').hidden=true;$('refresh').hidden=tab!=='mine';
   document.querySelector('footer a[href*="/docs/"]').href='https://github.com/renjh76/order-agent-lab/blob/main/docs/'+
-    (tab==='team'?'Team-v1.6.md':tab==='retrieval'?'Retrieval-v1.5.md':'Operations-v1.4.md');
+    (tab==='reliability'?'Reliability-v1.7.md':tab==='team'?'Team-v1.6.md':tab==='retrieval'?'Retrieval-v1.5.md':'Operations-v1.4.md');
   if(tab==='mine')refresh();else{serial++;$('save').disabled=false}
 }
 for(const btn of document.querySelectorAll('[data-op]'))btn.onclick=()=>{filter=btn.dataset.op;draw()};
 $('unusual').onchange=draw;$('refresh').onclick=refresh;$('save').onclick=save;
 window.addEventListener('hashchange',()=>{change();window.scrollTo(0,0)});
-window.addEventListener('load',()=>window.scrollTo(0,0));
-panels();retrievalPanel();teamPanel();change();
+window.addEventListener('load',()=>requestAnimationFrame(()=>window.scrollTo(0,0)));
+panels();retrievalPanel();teamPanel();reliabilityPanel();change();

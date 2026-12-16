@@ -29,6 +29,8 @@ jobs:
           node bench/validate.mjs
           node bench/scope.mjs
           node bench/team.mjs --export ../team-export.json
+          node bench/reliability.mjs --replay
+          node bench/reliability.mjs --mock
           node bench/monitor.mjs
           node bench/load.mjs --smoke
           node bench/matrix.mjs --replay

@@ -11,13 +11,16 @@ function requestedCalculations(question){
   const average=/(?:成交|买入|加权)?均价|平均(?:每股|成交价|买入价)|每股平均|一股平均|平均一股/.test(q);
   return objectives.filter(k=>({released:released||allocation,allocation,average})[k]);
 }
-function plannerTask(q,context,archive){
+function plannerTask(q,context,archive,legacyFill=false){
   const normalized=context.resolved.normalize('NFKC').replace(/\s/g,'');
   const scope=archive?null:topicScope(normalized);
   const expanded=expandQuestion(scope?.positive??normalized);
   const repeated=isRepeat(q);
   const goals=archive?[]:repeated?context.previousGoals:requestedCalculations(scope.positive);
-  const required=new Set(repeated?context.previous:(scope?scopePlan:decompose)(expanded));
+  // A concrete computation already determines the tools. Avoid turning "成交均价"
+  // into a status query that gets inherited by every subsequent turn.
+  const required=new Set(repeated?context.previous:scope?
+    scopePlan(expanded,legacyFill||!goals.length):decompose(expanded));
   if(goals.length)required.add('fills');
   if(goals.includes('released'))required.add('refund');
   if(goals.includes('allocation'))required.add('frozen');

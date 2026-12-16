@@ -162,6 +162,26 @@ def test_pair_workbench(cloud, browser, tmp_path, width):
         stats = json.loads(team_metrics.value.path().read_text(encoding="utf8"))
         assert [r["passed"] for r in stats["summary"]] == [8, 24, 24]
         assert len(stats["team"]) == 9
+        page.locator('.switch [href="#reliability"]').click()
+        panel = page.locator("#reliability")
+        expect(panel).to_contain_text("30 次")
+        expect(panel).to_contain_text("10 / 12")
+        expect(panel).to_contain_text("12 / 12")
+        expect(panel).to_contain_text("缺 K2")
+        assert panel.locator(".scroll").first.evaluate("el => el.scrollWidth <= el.clientWidth")
+        expect(panel).to_contain_text("0.004425")
+        expect(page.locator("#reliabilityCases details")).to_have_count(12)
+        for group, size in [("fail", 2), ("M", 4), ("delta", 1), ("guard", 6)]:
+            page.locator("#reliabilityFilter").select_option(group)
+            expect(page.locator("#reliabilityCases details")).to_have_count(size)
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        with page.expect_download() as reliability_download:
+            page.locator("#save").click()
+        paired = json.loads(reliability_download.value.path().read_text(encoding="utf8"))
+        assert paired["sample"]["mode"] == "live"
+        assert len(paired["sample"]["rows"]) == 30
+        assert paired["regression"]["calls"] == 0
+        assert all(x["calls"] == 0 for x in paired["sample"]["guards"])
         page.locator('.switch [href="#mine"]').click()
         expect(page.locator("#refresh")).to_be_enabled()
         assert not errors

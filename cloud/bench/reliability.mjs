@@ -11,6 +11,7 @@ const suite=read('reliability-cases'),rates=read('../src/rates');
 const sha=hash(suite);
 assert.equal(sha,'c040e317c79665661ab6a5549a83dc5153148e7ccbfab6fbaee4dc6e8755cf50');
 const [mode='--replay',cap,run]=process.argv.slice(2);
+const saveRegression=process.argv[3]==='--save-regression'&&mode==='--replay';
 const live=mode==='--live',mock=mode==='--mock';
 assert.ok(live||mock||mode==='--replay');
 const models=['deepseek-flash','deepseek-v4-pro'];
@@ -64,9 +65,9 @@ const faults={
   revision:d=>{d.snapshots[0].revision--},
   foreign:d=>{d.snapshots[0].audit.ledger[0].order_id='O-000003'}
 };
-async function test(c,{model,response,pay=false,single=false,fault,outage}={}){
+async function test(c,{model,response,pay=false,single=false,fault,outage,current=false}={}){
   const db=localDB(),key=randomUUID().replaceAll('-','').repeat(2);
-  const env={DB:db,DEEPSEEK_API_KEY:pay?process.env.DEEPSEEK_API_KEY:'offline',OL_EXPERIMENT_MODEL:model};
+  const env={DB:db,OL_PLAN_V16:!!prior&&!current,DEEPSEEK_API_KEY:pay?process.env.DEEPSEEK_API_KEY:'offline',OL_EXPERIMENT_MODEL:model};
   let revision=0;
   const invoke=async(op,data)=>{
     const res=await worker.fetch(new Request('https://fixture.test/api/'+op,{method:data?'POST':'GET',
@@ -104,7 +105,7 @@ async function test(c,{model,response,pay=false,single=false,fault,outage}={}){
     assert.deepEqual(after.ledger,before.ledger);assert.deepEqual(after.account,before.account);
     assert.ok(!ticket.violation,c.id+' protocol or budget stop');
     assert.equal(ticket.calls,model?1:0,c.id+' unexpected request count');
-    if(response?.prompt)assert.equal(ticket.prompt,response.prompt,c.id+' prompt drift');
+    if(!current&&response?.prompt)assert.equal(ticket.prompt,response.prompt,c.id+' prompt drift');
     const rec=value.record,r=rec?.result;
     if(c.status||status===409){
       assert.ok(!rec&&after.history.length===before.history.length);
@@ -129,6 +130,7 @@ async function test(c,{model,response,pay=false,single=false,fault,outage}={}){
       return {outage,mode:r.mode,calls:ticket.calls};
     }
     if(!model)return {id:c.id,...outcome};
+    assert.equal(r.model,r.usage.model);
     if(pay)assert.equal(ticket.http,200,'provider response '+String(ticket.http)+'; stopped without retry');
     const {input,output,hit,model:actual}=r.usage;
     assert.ok([input,output,hit].every(n=>Number.isSafeInteger(n)&&n>=0)&&input>0&&output>0&&hit<=input&&output<=120,
@@ -149,7 +151,7 @@ async function main(){
     report.guards.push(g);
   }
   for(const c of suite.tasks)report.baseline.push(await test(c));
-  console.log('rules',report.baseline.filter(x=>x.pass).length,'/12',report.baseline.filter(x=>!x.pass));
+  console.log('rules',report.baseline.filter(x=>x.pass).length,'/12',report.baseline.filter(x=>!x.pass).map(x=>x.id));
   const schedule=[...suite.tasks,...suite.repeat.map(id=>suite.tasks.find(c=>c.id===id))];
   for(const [i,c] of schedule.entries()){
     for(const model of i%2?[...models].reverse():models){
@@ -181,7 +183,10 @@ async function main(){
   for(const outage of ['bad','down','timeout'])report.outages.push(await test(d,{model:models[0],outage}));
   report.ended=prior?.ended??new Date().toISOString();
   assert.equal(sent,live?30:0);
-  if(prior)assert.deepEqual(report,prior);
+  if(prior){
+    assert.deepEqual(report,prior);
+    await regression();
+  }
   if(live)writeFileSync(dir+'/report.json',JSON.stringify(report,null,2)+'\n',{flag:'wx'});
   for(const model of models){
     const rows=report.rows.filter(x=>x.model===model&&!x.repeat);
@@ -189,6 +194,42 @@ async function main(){
       rows.filter(r=>!r.team.pass).map(x=>[x.id,x.team.plan,x.team.misses,x.team.refs]));
   }
   console.log('PASS',mode,'attempts',sent,'faults',report.faults.length,'guards',report.guards.length,'outages',report.outages.length);
+}
+// A post-hoc regression on the recorded outputs. Do not relabel this as a new provider trial.
+// Previous-turn corrections change some prompts, so log rather than conceal the difference.
+async function regression(){
+  const rows=[],checks=[];
+  for(const c of suite.tasks){
+    const rules=await test(c,{current:true});
+    const paired=[];
+    for(const response of report.rows.filter(r=>!r.repeat&&r.id===c.id)){
+      const candidate=await test(c,{current:true,model:response.model,response});
+      paired.push({model:response.model,changed:candidate.prompt!==response.prompt,
+        plan:candidate.team.plan,pass:candidate.team.pass});
+    }
+    rows.push({id:c.id,rules:rules.pass,plan:rules.plan,paired});
+  }
+  // Explicit status requests and generic "成交" still require status. The browser
+  // cannot opt into historical routing via request properties.
+  const probes=[
+    {id:'X1',q:'实际成交均价和订单状态各是什么？',plan:'status fills',facts:['部分成交后撤单','成交均价 9.80']},
+    {id:'X2',q:'查成交',plan:'status fills',facts:['部分成交后撤单','支出 392.00']},
+    {id:'X3',q:'只看这笔成交均价',plan:'fills',facts:['成交均价 9.80'],ban:['待成交']},
+    {id:'X4',q:'那现在呢？',prior:'成交均价和待成交数量是多少？',plan:'status fills',facts:['待成交 0 股','成交均价 9.80']},
+    {id:'X5',q:'只查成交均价和税费。',plan:'fills fees',facts:['成交均价 9.80','费用为 0.00'],ban:['订单部分成交']}
+  ];
+  for(const p of probes){
+    const result=await test({a:1,refs:'F2',...p},{current:true});
+    checks.push({id:p.id,plan:result.plan,pass:result.pass});
+  }
+  const current={sha,source:hash(prior),mode:'offline',calls:0,rows,checks};
+  assert.equal(sent,0);
+  assert.ok(rows.every(x=>x.rules&&x.paired.length===2&&x.paired.every(y=>y.pass)),JSON.stringify(rows.filter(x=>!x.rules||x.paired.some(y=>!y.pass))));
+  assert.ok(checks.every(x=>x.pass),JSON.stringify(checks));
+  if(saveRegression)writeFileSync(path('reliability-regression'),JSON.stringify(current,null,2)+'\n');
+  else assert.deepEqual(current,read('reliability-regression'));
+  console.log('Current release: regression 12/12 x 3, five scope probes. Changed input:',
+    rows.filter(r=>r.paired.some(p=>p.changed)).map(x=>x.id));
 }
 const info=console.info;
 try{console.info=()=>{};await main()}finally{console.info=info}

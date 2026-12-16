@@ -26,13 +26,13 @@ const topics=[
   ['balance',/守恒|余额|对账|账能|核对资金|流水|账本|总资产|可用资金|可用金额|账户可用/],
   ['fees',/手续费|佣金|费用|税费|抽成|收费|交易费|费率|扣费/]
 ];
-function decompose(q){
+function decompose(q,inferFill=true){
   // Product names describe the order, not necessarily a price question.
   const subject=q.replace(/限价(?:委托|订单|买单|单)/g,'委托');
   const plan=topics.map(([key,regex])=>[key,subject.search(regex)]).filter(([,pos])=>pos>=0)
     .sort((a,b)=>a[1]-b[1]).map(([key])=>key);
   if(plan.includes('refund')&&/只退|少退|只回|为何|为什么|少了|剩下的钱/.test(q)&&!plan.includes('fills'))plan.push('fills');
-  if(!plan.length&&/成交/.test(q))plan.push('status','fills');
+  if(inferFill&&!plan.length&&/成交/.test(q))plan.push('status','fills');
   return plan;
 }
 function inspectQuestion(body,lab,archive=false){
@@ -112,7 +112,7 @@ function confirmReleases(order,rows){
 async function assistant(env,lab,body,ctx){
   const {order_id:oid,compare_order_id:other,question:q,request_id:rid}=body;
   const start=ctx.now,context=ctx.context,steps=ctx.steps,events=[];
-  const task=plannerTask(q,context,env.OL_RAG_V14);
+  const task=plannerTask(q,context,env.OL_RAG_V14,env.OL_PLAN_V16);
   const {scope,normalized,expanded,required,goals}=task;
   const handoffs=[];
   const report=(agent,work,detail)=>handoffs.push({agent,work,detail});
@@ -202,7 +202,7 @@ async function assistant(env,lab,body,ctx){
       rules:refs,retrieval:scope?{method:'scoped',expanded:expanded!==scope.positive,candidates,
         selected:hits.map(h=>h.id),limit:result.limit,excluded:scope.excluded,supplements:refs.filter(r=>r.score==null).map(r=>r.id)}:
         {method:'hybrid',expanded:expanded!==normalized,candidates},
-      trace:steps.map(x=>x.name),model:mode==='deepseek'?MODEL:'rules',reason,events,evidence:snapshots[0],
+      trace:steps.map(x=>x.name),model:mode==='deepseek'?(usage.model||MODEL):'rules',reason,events,evidence:snapshots[0],
       citations:[...new Set(refs.map(x=>x.rule_id))],metrics:{tool_calls:events.length,external_calls:calls,tokens,
         retries:steps.filter(x=>x.state==='retry').length,duration_ms:Date.now()-start}}};
 }

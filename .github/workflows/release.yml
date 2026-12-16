@@ -50,13 +50,13 @@ jobs:
           TAG="$GITHUB_REF_NAME"
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)" = "$GITHUB_SHA"
           mkdir -p "$RUNNER_TEMP/reports"
-          cp cloud/bench/{load-results,matrix-results,scope-results,team-results}.json "$RUNNER_TEMP/reports/"
+          cp cloud/bench/{load-results,matrix-results,scope-results,team-results,reliability-results,reliability-regression}.json "$RUNNER_TEMP/reports/"
           cd "$RUNNER_TEMP/reports"
-          sha256sum load-results.json matrix-results.json scope-results.json team-results.json > SHA256SUMS
+          sha256sum load-results.json matrix-results.json scope-results.json team-results.json reliability-results.json reliability-regression.json > SHA256SUMS
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Already released. Existing assets will not be overwritten."
             exit 0
           fi
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag \
             --title "Order Lab $TAG" --notes-file "$GITHUB_WORKSPACE/docs/Release.md" \
-            load-results.json matrix-results.json scope-results.json team-results.json SHA256SUMS
+            load-results.json matrix-results.json scope-results.json team-results.json reliability-results.json reliability-regression.json SHA256SUMS

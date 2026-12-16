@@ -21,8 +21,8 @@ function topicScope(question){
   return {text,positive,excluded:excluded.length,suppressed,outside};
 }
 // Preserve independent order facts (e.g. quantities), while resolving explicit rule-only questions.
-function scopePlan(expanded){
-  const keys=new Set(decompose(expanded));
+function scopePlan(expanded,inferFill=true){
+  const keys=new Set(decompose(expanded,inferFill));
   if(/价格上限|最高买入价|买入价.{0,6}(?:高过|超过)|成交价.{0,6}(?:上限|超过|高于)/.test(expanded))keys.add('price');
   if(/(?:成交价|买入价).{0,6}(?:上限|超过|高于)/.test(expanded)&&
      !/成交价差|实际成交价|差额|支出|省下|少付|便宜|花了/.test(expanded))keys.delete('fills');

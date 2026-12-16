@@ -32,5 +32,10 @@ const examples=tests.map(([id,q,target])=>({id,q,target,choices:arms.map(a=>{
 const collaboration=get('team-results'),tasks=get('team-cases');
 assert.equal(collaboration.sha,createHash('sha256').update(JSON.stringify(tasks)).digest('hex'));
 assert.ok(collaboration.summary.length===3&&collaboration.rounds===5&&tasks.cases.length===24);
-export const publicBench={collaboration:{...collaboration,tasks},coverage,load,arms,examples,runAt:performanceRun.runAt,started:matrix.start,
+const reliability={sample:get('reliability-results'),protocol:get('reliability-cases'),regression:get('reliability-regression')};
+const fingerprint=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+assert.equal(reliability.sample.sha,fingerprint(reliability.protocol));
+assert.equal(reliability.regression.source,fingerprint(reliability.sample));
+assert.ok(reliability.sample.mode==='live'&&reliability.sample.rows.length===30&&reliability.regression.calls===0);
+export const publicBench={reliability,collaboration:{...collaboration,tasks},coverage,load,arms,examples,runAt:performanceRun.runAt,started:matrix.start,
   rateDate:matrix.rates.asOf,node:performanceRun.node,races:performanceRun.races};

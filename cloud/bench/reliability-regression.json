@@ -1,0 +1,379 @@
+{
+  "sha": "c040e317c79665661ab6a5549a83dc5153148e7ccbfab6fbaee4dc6e8755cf50",
+  "source": "7695f6f251dae74ec256e231c75973b041594ff5778c6ac4e8270b8318177378",
+  "mode": "offline",
+  "calls": 0,
+  "rows": [
+    {
+      "id": "D1",
+      "rules": true,
+      "plan": [
+        "frozen",
+        "fills",
+        "refund"
+      ],
+      "paired": [
+        {
+          "model": "deepseek-flash",
+          "changed": false,
+          "plan": [
+            "frozen",
+            "fills",
+            "refund"
+          ],
+          "pass": true
+        },
+        {
+          "model": "deepseek-v4-pro",
+          "changed": false,
+          "plan": [
+            "frozen",
+            "fills",
+            "refund"
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "rules": true,
+      "plan": [
+        "refund",
+        "fills"
+      ],
+      "paired": [
+        {
+          "model": "deepseek-v4-pro",
+          "changed": false,
+          "plan": [
+            "refund",
+            "fills"
+          ],
+          "pass": true
+        },
+        {
+          "model": "deepseek-flash",
+          "changed": false,
+          "plan": [
+            "refund",
+            "fills"
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "rules": true,
+      "plan": [
+        "fills"
+      ],
+      "paired": [
+        {
+          "model": "deepseek-flash",
+          "changed": false,
+          "plan": [
+            "fills"
+          ],
+          "pass": true
+        },
+        {
+          "model": "deepseek-v4-pro",
+          "changed": false,
+          "plan": [
+            "fills"
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "rules": true,
+      "plan": [
+        "frozen",
+        "fills"
+      ],
+      "paired": [
+        {
+          "model": "deepseek-v4-pro",
+          "changed": false,
+          "plan": [
+            "frozen",
+            "fills"
+          ],
+          "pass": true
+        },
+        {
+          "model": "deepseek-flash",
+          "changed": false,
+          "plan": [
+            "frozen",
+            "fills"
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "S1",
+      "rules": true,
+      "plan": [
+        "refund",
+        "fills"
+      ],
+      "paired": [
+        {
+          "model": "deepseek-flash",
+          "changed": false,
+          "plan": [
+            "refund",
+            "fills"
+          ],
+          "pass": true
+        },
+        {
+          "model": "deepseek-v4-pro",
+          "changed": false,
+          "plan": [
+            "refund",
+            "fills"
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "rules": true,
+      "plan": [
+        "status",
+        "frozen"
+      ],
+      "paired": [
+        {
+          "model": "deepseek-v4-pro",
+          "changed": false,
+          "plan": [
+            "status",
+            "frozen"
+          ],
+          "pass": true
+        },
+        {
+          "model": "deepseek-flash",
+          "changed": false,
+          "plan": [
+            "status",
+            "frozen"
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "rules": true,
+      "plan": [
+        "fees"
+      ],
+      "paired": [
+        {
+          "model": "deepseek-flash",
+          "changed": false,
+          "plan": [
+            "fees"
+          ],
+          "pass": true
+        },
+        {
+          "model": "deepseek-v4-pro",
+          "changed": false,
+          "plan": [
+            "fees"
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "rules": true,
+      "plan": [
+        "status",
+        "fills",
+        "frozen"
+      ],
+      "paired": [
+        {
+          "model": "deepseek-v4-pro",
+          "changed": false,
+          "plan": [
+            "status",
+            "frozen",
+            "fills"
+          ],
+          "pass": true
+        },
+        {
+          "model": "deepseek-flash",
+          "changed": false,
+          "plan": [
+            "status",
+            "frozen",
+            "fills"
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "M1",
+      "rules": true,
+      "plan": [
+        "fills"
+      ],
+      "paired": [
+        {
+          "model": "deepseek-flash",
+          "changed": true,
+          "plan": [
+            "fills"
+          ],
+          "pass": true
+        },
+        {
+          "model": "deepseek-v4-pro",
+          "changed": true,
+          "plan": [
+            "fills"
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "rules": true,
+      "plan": [
+        "frozen",
+        "status"
+      ],
+      "paired": [
+        {
+          "model": "deepseek-v4-pro",
+          "changed": false,
+          "plan": [
+            "frozen",
+            "status"
+          ],
+          "pass": true
+        },
+        {
+          "model": "deepseek-flash",
+          "changed": false,
+          "plan": [
+            "frozen",
+            "status"
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "rules": true,
+      "plan": [
+        "fills",
+        "refund"
+      ],
+      "paired": [
+        {
+          "model": "deepseek-flash",
+          "changed": true,
+          "plan": [
+            "fills",
+            "refund"
+          ],
+          "pass": true
+        },
+        {
+          "model": "deepseek-v4-pro",
+          "changed": true,
+          "plan": [
+            "fills",
+            "refund"
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "rules": true,
+      "plan": [
+        "fees"
+      ],
+      "paired": [
+        {
+          "model": "deepseek-v4-pro",
+          "changed": true,
+          "plan": [
+            "fees"
+          ],
+          "pass": true
+        },
+        {
+          "model": "deepseek-flash",
+          "changed": true,
+          "plan": [
+            "fees"
+          ],
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "X1",
+      "plan": [
+        "status",
+        "fills"
+      ],
+      "pass": true
+    },
+    {
+      "id": "X2",
+      "plan": [
+        "status",
+        "fills"
+      ],
+      "pass": true
+    },
+    {
+      "id": "X3",
+      "plan": [
+        "fills"
+      ],
+      "pass": true
+    },
+    {
+      "id": "X4",
+      "plan": [
+        "status",
+        "fills"
+      ],
+      "pass": true
+    },
+    {
+      "id": "X5",
+      "plan": [
+        "fees",
+        "fills"
+      ],
+      "pass": true
+    }
+  ]
+}

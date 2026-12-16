@@ -36,4 +36,26 @@ dt,dd{border-bottom:1px solid #eef2f4;padding:8px 0}dt{color:var(--sub)}dd{text-
 #team .line{flex-wrap:wrap}
 #team select{max-width:100%;padding:7px;font-size:14px}
 @media(max-width:460px){.switch{gap:4px}.switch a{font-size:clamp(11px,3.34vw,14px)}}
-@media(max-width:340px){.switch{flex-wrap:wrap;justify-content:flex-start;column-gap:15px}}
+#reliability .finding{background:#edf6f4;border-left:3px solid #13826e;padding:12px 15px;line-height:1.7;margin-top:16px}
+#reliability .case summary{line-height:1.8}
+#reliability .case summary span{display:inline-block;min-width:72px;font-size:13px;color:var(--teal)}
+#reliability select{width:auto;max-width:100%;padding:7px;font-size:14px}
+#reliability .case td{white-space:normal;line-height:1.5;min-width:80px}
+#reliability td:first-child,#reliability th:first-child{text-align:left}
+@media(max-width:600px){
+  .switch{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8px;text-align:center}
+  .switch a{font-size:14px;padding:8px 0}
+  #reliability .numbers4 strong{font-size:19px}
+  #reliability .numbers4 div{padding:0 9px}
+  #reliability .numbers4 small{font-size:12px}
+  #reliability .case summary{font-size:15px}
+  #reliability .card:first-of-type table{table-layout:fixed;white-space:normal}
+  #reliability .card:first-of-type th,#reliability .card:first-of-type td{font-size:12px;padding:9px 2px;text-align:center;line-height:1.45}
+  #reliability .card:first-of-type th{word-break:normal;text-wrap:balance}
+  #reliability .card:first-of-type td{letter-spacing:-.35px;white-space:nowrap}
+  #reliability .card:first-of-type th:first-child,#reliability .card:first-of-type td:first-child{width:17%;text-align:left}
+  #reliability .card:not(:first-of-type) .scroll:after{content:'左右滑动查看完整表格';display:block;font-size:12px;color:var(--sub);position:sticky;left:0;padding:6px 0}
+  #reliability .card:last-of-type .scroll:after{content:none}
+  #reliability .card:last-of-type table{white-space:normal}
+  #reliability .card:last-of-type td{vertical-align:top;line-height:1.6;text-align:left}
+}

@@ -1,10 +1,18 @@
 # Order Lab · 模拟订单核验与只读 AI 助手
 
-**v1.6.0**　Cloudflare Workers · D1 · Python 3.12 · FastAPI · SQLite · LangGraph · LangChain · pytest · Playwright
+**v1.7.0**　Cloudflare Workers · D1 · Python 3.12 · FastAPI · SQLite · LangGraph · LangChain · pytest · Playwright
 
 [**在线体验**](https://order-lab-replay.fanghao378077.chatgpt.site/) · [**运行监控**](https://order-lab-replay.fanghao378077.chatgpt.site/ops) · [**真实模型评测**](https://order-lab-replay.fanghao378077.chatgpt.site/ops#models) · [交易逻辑](orderlab/domain.py) · [只读工具](orderlab/agent.py) · [评测题库](bench/cases.json) · [MIT](LICENSE)
 
 按限价 10 元买入 100 股，冻结 1,000 元。40 股以 9.80 元成交，撤单时只退 600 元。成交支出 392 元，另外 8 元在成交时已经释放。Order Lab 把这笔账落实到逐笔流水，让助手引用证据解释金额，并支持脱离服务独立复算。
+
+## v1.7 · 更换模型和增加复核，哪个更有用？
+
+[看逐题实测](https://order-lab-replay.fanghao378077.chatgpt.site/ops#reliability) · [方法与失败分析](docs/Reliability-v1.7.md) · [提前固定的题目](cloud/bench/reliability-cases.json) · [复跑脚本](cloud/bench/reliability.mjs)
+
+用 12 道合成问题对照 DeepSeek Flash、Pro 与纯规则，另选 3 题重复测试，共 30 次真实调用。两个模型的原始规划均命中 6 道，单遍回放通过 9 道，独立复核补齐 D1 的资金守恒依据后通过 10 道。纯规则加复核同样通过 10 道。两种模型都没有解决追问多带出状态的问题。
+
+修正计算目标与默认步骤的优先级后，规则和两个模型的旧输出在同题回放中均通过 12 道。3 道题的输入已有变化，结果只用于回归。CI 复跑原始采样与修复后的检查，默认不请求外部模型。
 
 ## v1.6 · 协作核算与独立复核
 
