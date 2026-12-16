@@ -133,8 +133,9 @@ async function assistant(env,lab,body,ctx){
   // Only this planner step can spend the model allowance. The worker already audited the snapshot.
   if(other)context.peerStatus=orders[1].status;
   const request=scope?.excluded?{...body,question:scope.positive}:body;
-  const {usage,mode,reason,calls,tokens,rawPlan,plan}=await plannerAgent(task,q,context.previous,orders,
-    ()=>chooseSections(env,request,ctx,{order:orders[0]},hits));
+  const decision=routingDecision(body,task);
+  const {usage,mode,reason,calls,tokens,rawPlan,plan,routing}=await plannerAgent(task,q,context.previous,orders,
+    ()=>chooseSections(env,request,ctx,{order:orders[0]},hits,decision));
   report('planner','plan',mode==='deepseek'?'模型选择核验项':reason?'模型不可用，规则接管':'规则规划');
   const adjusted=!!rawPlan&&rawPlan.join()!==plan.join();
   steps.push({name:'plan',state:reason?'fallback':adjusted?'replan':'ok',sections:plan});
@@ -196,7 +197,7 @@ async function assistant(env,lab,body,ctx){
   steps.push({name:'verify',state:'ok',revision:lab.ledger.length});
   return {run_id:rid,schema_version:2,simulation:true,status:'ok',order_id:oid,compare_order_id:other,question:q,
     started_at:new Date(start).toISOString(),completed_at:new Date().toISOString(),
-    result:{status:'ok',answer:parts.join('\n\n'),mode,plan,raw_plan:rawPlan,usage,comparison,
+    result:{status:'ok',answer:parts.join('\n\n'),mode,plan,raw_plan:rawPlan,usage,routing,comparison,
       derived:claims,collaboration:{handoffs,goals,rounds:review?rounds:0,approved:!!review?.ok,checked:review?.checked||0},
       context:{inherited:context.inherited,revision_changed:context.revision_changed},steps,
       rules:refs,retrieval:scope?{method:'scoped',expanded:expanded!==scope.positive,candidates,

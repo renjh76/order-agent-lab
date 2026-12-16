@@ -13,7 +13,7 @@ function classifyFailure(status){
 }
 function metricEvent(sample,status){
   const external=sample.external||0;
-  return {op:sample.op,http:status,ms:Math.max(0,Date.now()-sample.start),
+  return {op:sample.op,...(sample.route?{route:sample.route}:{}),http:status,ms:Math.max(0,Date.now()-sample.start),
     reason:classifyFailure(status)||sample.failure||'',fallback:!!sample.failure,
     replay:!!sample.replay,external,tools:sample.tools||0,retries:sample.retries||0,
     adjusted:!!sample.adjusted,usage:external?usageSummary(sample.usage,sample.usage?.model||MODEL):null};

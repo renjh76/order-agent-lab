@@ -1,6 +1,5 @@
-## Order Lab v1.7.0 · 双模型配对实验与多轮追问修复
+## Order Lab v1.8.0 · 按需调用模型与逐题成本对照
 
-- [可靠性实测](https://order-lab-replay.fanghao378077.chatgpt.site/ops#reliability)展示 12 道自拟题和 30 次真实请求，包含逐题核验步骤、费用、延迟与故障处理。查看和导出不调用模型。
-- v1.6 实测中，Flash、Pro 原始规划各命中 6/12；单遍回放各通过 9/12，补查 K2 后协作各通过 10/12。纯规则协作也通过 10/12。
-- v1.7 修复了成交均价追问继承多余状态的情况。修复后的 12/12 来自旧输出离线回放，三道题的模型输入已有变化。
-- [实验方法与限制](https://github.com/renjh76/order-agent-lab/blob/v1.7.0/docs/Reliability-v1.7.md) · [复现脚本](https://github.com/renjh76/order-agent-lab/blob/v1.7.0/cloud/bench/reliability.mjs)。附件包括本次实测、离线回归和历史报告，以及 SHA256SUMS。
+- [工作台](https://order-lab-replay.fanghao378077.chatgpt.site/)默认使用规则。开启模型后可选按需 Flash、复合问题可用 Pro 或固定 Flash。每次查询至多一次模型请求，导出可核对选路和回退原因。
+- [路由实验](https://order-lab-replay.fanghao378077.chatgpt.site/ops#routing)展示 12 道自拟题的逐题结果。复用 15 次真实请求回放，固定 Flash 和按需 Flash 均通过 11/12，调用从 12 次降至 6 次，按峰时费率估算费用降低约 49%。允许使用 Pro 的策略通过 12/12，只有 3 道题做了双模型对照。
+- [实验方法与失败分析](https://github.com/renjh76/order-agent-lab/blob/v1.8.0/docs/Routing-v1.8.md) · [离线复现](https://github.com/renjh76/order-agent-lab/blob/v1.8.0/cloud/bench/routing.mjs)。附件含本次路由报告、历史报告和 SHA256SUMS。费用及通过率仅适用于本轮样本。

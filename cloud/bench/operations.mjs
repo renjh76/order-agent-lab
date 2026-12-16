@@ -37,5 +37,8 @@ const fingerprint=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex'
 assert.equal(reliability.sample.sha,fingerprint(reliability.protocol));
 assert.equal(reliability.regression.source,fingerprint(reliability.sample));
 assert.ok(reliability.sample.mode==='live'&&reliability.sample.rows.length===30&&reliability.regression.calls===0);
-export const publicBench={reliability,collaboration:{...collaboration,tasks},coverage,load,arms,examples,runAt:performanceRun.runAt,started:matrix.start,
+const routing={cases:get('route-cases'),report:get('route-results')};
+assert.equal(routing.report.sha,fingerprint(routing.cases));
+assert.ok(routing.report.mode==='live'&&routing.report.samples.length===15&&routing.report.tasks.length===12);
+export const publicBench={routing,reliability,collaboration:{...collaboration,tasks},coverage,load,arms,examples,runAt:performanceRun.runAt,started:matrix.start,
   rateDate:matrix.rates.asOf,node:performanceRun.node,races:performanceRun.races};

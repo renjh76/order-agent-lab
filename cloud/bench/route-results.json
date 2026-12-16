@@ -1,0 +1,889 @@
+{
+  "sha": "4009be16292f36058cb448cea4983657765af140ceaed76f7675e5517638fcfa",
+  "mode": "live",
+  "rates": {
+    "asOf": "2026-12-16",
+    "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "peakUSDPerMillion": {
+      "deepseek-flash": {
+        "hit": 0.006,
+        "miss": 0.3,
+        "out": 1.2
+      },
+      "deepseek-v4-pro": {
+        "hit": 0.044,
+        "miss": 1.32,
+        "out": 3.96
+      }
+    }
+  },
+  "started": "2026-12-16T13:30:27.828Z",
+  "samples": [
+    {
+      "id": "R1",
+      "model": "deepseek-flash",
+      "prompt": "121aa2fde6108c79e6c0d3ff353d004a4860d9b3463c2a342079e4d0b0eb57e2",
+      "inputHash": "2e080f62967d0fa47a9b0c07ef396a89e71c306036af956a57cfee2995770451",
+      "raw": [
+        "refund"
+      ],
+      "usage": {
+        "input": 249,
+        "output": 9,
+        "hit": 0
+      },
+      "nano": 85500,
+      "ms": 1642
+    },
+    {
+      "id": "R2",
+      "model": "deepseek-flash",
+      "prompt": "8d9a69d7e35c1e05a149af278c393d8cacdb9dd646b4807597b8aac7866b36c7",
+      "inputHash": "e71bfd9163b4db9f0b1883a28e2a95b63dc8a6ece48358f7478e9858ecd33bd0",
+      "raw": [
+        "price"
+      ],
+      "usage": {
+        "input": 233,
+        "output": 8,
+        "hit": 0
+      },
+      "nano": 79500,
+      "ms": 794
+    },
+    {
+      "id": "R3",
+      "model": "deepseek-flash",
+      "prompt": "9076955afe74f26938e4b6ff4fc892e22c48b8a6fd741c34c6199558d295bf83",
+      "inputHash": "c1f473fc546132b2b9e8a8c5f967221e09de88f34d753a4966c25f22c57f9d55",
+      "raw": [
+        "frozen",
+        "fills"
+      ],
+      "usage": {
+        "input": 288,
+        "output": 11,
+        "hit": 128
+      },
+      "nano": 61968,
+      "ms": 1570
+    },
+    {
+      "id": "R4",
+      "model": "deepseek-flash",
+      "prompt": "8f07040f065d1fdd8087d6ef31e5036d563e7ea259f4f26eb62d12bcd40d12d2",
+      "inputHash": "3c2c2e280bba02bd37d8c858914bb655d3cd7b44b285f709a9b129542255a2e3",
+      "raw": [
+        "balance",
+        "fills",
+        "price"
+      ],
+      "usage": {
+        "input": 249,
+        "output": 12,
+        "hit": 0
+      },
+      "nano": 89100,
+      "ms": 431
+    },
+    {
+      "id": "R5",
+      "model": "deepseek-flash",
+      "prompt": "29aeedc8952a703b7a5416ee76435ff3d273a0ec587970423a7a71155ed3d0ad",
+      "inputHash": "3145fab951ab40469ac07245c1a051b4802cf3d5a2bf664bf3903fbd7f6b9dab",
+      "raw": [
+        "fees"
+      ],
+      "usage": {
+        "input": 240,
+        "output": 9,
+        "hit": 0
+      },
+      "nano": 82800,
+      "ms": 1064
+    },
+    {
+      "id": "R6",
+      "model": "deepseek-flash",
+      "prompt": "b3dd27777819e7ac63a01e1dfe8e55c0749650fc0bfe6f5402fa3a0063d981b2",
+      "inputHash": "f769382d050497b7bbd0e597ec6c60ed6cef4c1bd065979ec505ca78666e5eb3",
+      "raw": [
+        "fills"
+      ],
+      "usage": {
+        "input": 259,
+        "output": 8,
+        "hit": 0
+      },
+      "nano": 87300,
+      "ms": 415
+    },
+    {
+      "id": "F1",
+      "model": "deepseek-flash",
+      "prompt": "170b91f8ff75496de430095207c585dc9690fc639b67a8acab42e1fa752ea841",
+      "inputHash": "4a32935c210fa79e76a616ebaa170f5d2df5fd2d37227e3bebd7400f67a30448",
+      "raw": [
+        "frozen"
+      ],
+      "usage": {
+        "input": 235,
+        "output": 9,
+        "hit": 0
+      },
+      "nano": 81300,
+      "ms": 537
+    },
+    {
+      "id": "F2",
+      "model": "deepseek-flash",
+      "prompt": "e93d8cc8eb9c439444d17ed41cdf1e12d73bec28c3f67b09b23a25a567bf8721",
+      "inputHash": "7228cc7e53f1bad697339c112a537af1728d2b6bcef3f123c3dadb90d7f49271",
+      "raw": [
+        "fees"
+      ],
+      "usage": {
+        "input": 248,
+        "output": 9,
+        "hit": 0
+      },
+      "nano": 85200,
+      "ms": 428
+    },
+    {
+      "id": "F3",
+      "model": "deepseek-flash",
+      "prompt": "2ff3aad41a8ef0c663aa5803e78be7746b7f151d4fbd2c52896c7524c4b658e4",
+      "inputHash": "473dfeffa24dc141ec0b92e49de6c7c2b27173b73eeb6233eea3d94ae8fb6e58",
+      "raw": [
+        "price"
+      ],
+      "usage": {
+        "input": 237,
+        "output": 8,
+        "hit": 0
+      },
+      "nano": 80700,
+      "ms": 341
+    },
+    {
+      "id": "P1",
+      "model": "deepseek-v4-pro",
+      "prompt": "c8e05070c5687de00d2779a20ece6db267cdeef37d60fee02527733b46a0543c",
+      "inputHash": "dc211ea7e6c16af68a55d2047c50ddd4bcaffccb31c2680d40915dc70e38066b",
+      "raw": [
+        "frozen",
+        "fees"
+      ],
+      "usage": {
+        "input": 248,
+        "output": 12,
+        "hit": 128
+      },
+      "nano": 211552,
+      "ms": 1121
+    },
+    {
+      "id": "P1",
+      "model": "deepseek-flash",
+      "prompt": "1ab7bab7117763881216d4463ae3a4e47e1542c731c8b7ecb0b92fdafe7c9cea",
+      "inputHash": "dc211ea7e6c16af68a55d2047c50ddd4bcaffccb31c2680d40915dc70e38066b",
+      "raw": [
+        "frozen",
+        "fees"
+      ],
+      "usage": {
+        "input": 251,
+        "output": 12,
+        "hit": 0
+      },
+      "nano": 89700,
+      "ms": 1027
+    },
+    {
+      "id": "P2",
+      "model": "deepseek-flash",
+      "prompt": "bd9ad4494ade96813b4284c28f3be39a2a5edf9bc0463a3ba715344ec66384e9",
+      "inputHash": "a39668d8a1d5f8d59de9d52a3ed9824b1f180724fb6788855b19084c39776ecb",
+      "raw": [
+        "status",
+        "balance"
+      ],
+      "usage": {
+        "input": 242,
+        "output": 10,
+        "hit": 0
+      },
+      "nano": 84600,
+      "ms": 673
+    },
+    {
+      "id": "P2",
+      "model": "deepseek-v4-pro",
+      "prompt": "8e31c9327735d0262d56c5a7b4c98a91aaa7d2654dd6350a98a2c3f01bab9a12",
+      "inputHash": "a39668d8a1d5f8d59de9d52a3ed9824b1f180724fb6788855b19084c39776ecb",
+      "raw": [
+        "status",
+        "fills"
+      ],
+      "usage": {
+        "input": 239,
+        "output": 10,
+        "hit": 128
+      },
+      "nano": 191752,
+      "ms": 1214
+    },
+    {
+      "id": "P3",
+      "model": "deepseek-v4-pro",
+      "prompt": "f1d1786fdafae96249fa54bdf5e8d53fa0b6a05c8e52431df017e5f65329fc14",
+      "inputHash": "1826a499c9d9f47f73b4ff9a8db26e41b404218490575326450de76039054a18",
+      "raw": [
+        "price",
+        "fills"
+      ],
+      "usage": {
+        "input": 240,
+        "output": 10,
+        "hit": 128
+      },
+      "nano": 193072,
+      "ms": 1269
+    },
+    {
+      "id": "P3",
+      "model": "deepseek-flash",
+      "prompt": "84d990a0c5154645e18b6af518583f5412dacaff8d00a2a2879ee42c86e9dfe6",
+      "inputHash": "1826a499c9d9f47f73b4ff9a8db26e41b404218490575326450de76039054a18",
+      "raw": [
+        "price",
+        "fills"
+      ],
+      "usage": {
+        "input": 243,
+        "output": 10,
+        "hit": 0
+      },
+      "nano": 84900,
+      "ms": 398
+    }
+  ],
+  "tasks": [
+    {
+      "id": "R1",
+      "rules": {
+        "actual": "rules",
+        "code": "explicit",
+        "plan": [
+          "refund"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "fixed": {
+        "actual": "deepseek-flash",
+        "code": "explicit",
+        "plan": [
+          "refund"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "auto": {
+        "actual": "rules",
+        "code": "explicit",
+        "plan": [
+          "refund"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "adaptive": {
+        "actual": "rules",
+        "code": "explicit",
+        "plan": [
+          "refund"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "R2",
+      "rules": {
+        "actual": "rules",
+        "code": "compute",
+        "plan": [
+          "fills"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "fixed": {
+        "actual": "deepseek-flash",
+        "code": "compute",
+        "plan": [
+          "fills"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "auto": {
+        "actual": "rules",
+        "code": "compute",
+        "plan": [
+          "fills"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "adaptive": {
+        "actual": "rules",
+        "code": "compute",
+        "plan": [
+          "fills"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "R3",
+      "rules": {
+        "actual": "rules",
+        "code": "explicit",
+        "plan": [
+          "frozen",
+          "fills"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "fixed": {
+        "actual": "deepseek-flash",
+        "code": "explicit",
+        "plan": [
+          "frozen",
+          "fills"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "auto": {
+        "actual": "rules",
+        "code": "explicit",
+        "plan": [
+          "frozen",
+          "fills"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "adaptive": {
+        "actual": "rules",
+        "code": "explicit",
+        "plan": [
+          "frozen",
+          "fills"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "R4",
+      "rules": {
+        "actual": "rules",
+        "code": "compute",
+        "plan": [
+          "fills",
+          "refund",
+          "frozen"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "fixed": {
+        "actual": "deepseek-flash",
+        "code": "compute",
+        "plan": [
+          "fills",
+          "refund",
+          "frozen"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "auto": {
+        "actual": "rules",
+        "code": "compute",
+        "plan": [
+          "fills",
+          "refund",
+          "frozen"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "adaptive": {
+        "actual": "rules",
+        "code": "compute",
+        "plan": [
+          "fills",
+          "refund",
+          "frozen"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "R5",
+      "rules": {
+        "actual": "rules",
+        "code": "explicit",
+        "plan": [
+          "fees"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "fixed": {
+        "actual": "deepseek-flash",
+        "code": "explicit",
+        "plan": [
+          "fees"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "auto": {
+        "actual": "rules",
+        "code": "explicit",
+        "plan": [
+          "fees"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "adaptive": {
+        "actual": "rules",
+        "code": "explicit",
+        "plan": [
+          "fees"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "R6",
+      "rules": {
+        "actual": "rules",
+        "code": "repeat",
+        "plan": [
+          "fills"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "fixed": {
+        "actual": "deepseek-flash",
+        "code": "repeat",
+        "plan": [
+          "fills"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "auto": {
+        "actual": "rules",
+        "code": "repeat",
+        "plan": [
+          "fills"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "adaptive": {
+        "actual": "rules",
+        "code": "repeat",
+        "plan": [
+          "fills"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "F1",
+      "rules": {
+        "actual": "rules",
+        "code": "implicit",
+        "plan": [
+          "status",
+          "fills"
+        ],
+        "misses": [
+          "当前剩余冻结 360.00 元"
+        ],
+        "missingRefs": [],
+        "ok": false
+      },
+      "fixed": {
+        "actual": "deepseek-flash",
+        "code": "implicit",
+        "plan": [
+          "frozen"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "auto": {
+        "actual": "deepseek-flash",
+        "code": "implicit",
+        "plan": [
+          "frozen"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "adaptive": {
+        "actual": "deepseek-flash",
+        "code": "implicit",
+        "plan": [
+          "frozen"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "F2",
+      "rules": {
+        "actual": "rules",
+        "code": "implicit",
+        "plan": [
+          "status",
+          "fills"
+        ],
+        "misses": [
+          "费用为 0.00 元"
+        ],
+        "missingRefs": [],
+        "ok": false
+      },
+      "fixed": {
+        "actual": "deepseek-flash",
+        "code": "implicit",
+        "plan": [
+          "fees"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "auto": {
+        "actual": "deepseek-flash",
+        "code": "implicit",
+        "plan": [
+          "fees"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "adaptive": {
+        "actual": "deepseek-flash",
+        "code": "implicit",
+        "plan": [
+          "fees"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "F3",
+      "rules": {
+        "actual": "rules",
+        "code": "implicit",
+        "plan": [
+          "status",
+          "fills"
+        ],
+        "misses": [
+          "限价 12.00 元是买入的价格上限"
+        ],
+        "missingRefs": [
+          "F1"
+        ],
+        "ok": false
+      },
+      "fixed": {
+        "actual": "deepseek-flash",
+        "code": "implicit",
+        "plan": [
+          "price"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "auto": {
+        "actual": "deepseek-flash",
+        "code": "implicit",
+        "plan": [
+          "price"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "adaptive": {
+        "actual": "deepseek-flash",
+        "code": "implicit",
+        "plan": [
+          "price"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "P1",
+      "rules": {
+        "actual": "rules",
+        "code": "compound",
+        "plan": [
+          "status",
+          "fills"
+        ],
+        "misses": [
+          "当前剩余冻结 360.00 元",
+          "费用为 0.00 元"
+        ],
+        "missingRefs": [],
+        "ok": false
+      },
+      "fixed": {
+        "actual": "deepseek-flash",
+        "code": "compound",
+        "plan": [
+          "frozen",
+          "fees"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "auto": {
+        "actual": "deepseek-flash",
+        "code": "compound",
+        "plan": [
+          "frozen",
+          "fees"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "adaptive": {
+        "actual": "deepseek-v4-pro",
+        "code": "compound",
+        "plan": [
+          "frozen",
+          "fees"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "P2",
+      "rules": {
+        "actual": "rules",
+        "code": "compound",
+        "plan": [
+          "status",
+          "fills"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "fixed": {
+        "actual": "deepseek-flash",
+        "code": "compound",
+        "plan": [
+          "status",
+          "balance"
+        ],
+        "misses": [
+          "支出 392.00 元"
+        ],
+        "missingRefs": [
+          "F2"
+        ],
+        "ok": false
+      },
+      "auto": {
+        "actual": "deepseek-flash",
+        "code": "compound",
+        "plan": [
+          "status",
+          "balance"
+        ],
+        "misses": [
+          "支出 392.00 元"
+        ],
+        "missingRefs": [
+          "F2"
+        ],
+        "ok": false
+      },
+      "adaptive": {
+        "actual": "deepseek-v4-pro",
+        "code": "compound",
+        "plan": [
+          "status",
+          "fills"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "P3",
+      "rules": {
+        "actual": "rules",
+        "code": "compound",
+        "plan": [
+          "status",
+          "fills"
+        ],
+        "misses": [
+          "限价 12.00 元是买入的价格上限"
+        ],
+        "missingRefs": [
+          "F1"
+        ],
+        "ok": false
+      },
+      "fixed": {
+        "actual": "deepseek-flash",
+        "code": "compound",
+        "plan": [
+          "price",
+          "fills"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "auto": {
+        "actual": "deepseek-flash",
+        "code": "compound",
+        "plan": [
+          "price",
+          "fills"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      },
+      "adaptive": {
+        "actual": "deepseek-v4-pro",
+        "code": "compound",
+        "plan": [
+          "price",
+          "fills"
+        ],
+        "misses": [],
+        "missingRefs": [],
+        "ok": true
+      }
+    }
+  ],
+  "summary": [
+    {
+      "policy": "rules",
+      "passed": 7,
+      "failed": [
+        "F1",
+        "F2",
+        "F3",
+        "P1",
+        "P3"
+      ],
+      "calls": 0,
+      "pro": 0,
+      "tokens": 0,
+      "nano": 0
+    },
+    {
+      "policy": "fixed",
+      "passed": 11,
+      "failed": [
+        "P2"
+      ],
+      "calls": 12,
+      "pro": 0,
+      "tokens": 3089,
+      "nano": 992568
+    },
+    {
+      "policy": "auto",
+      "passed": 11,
+      "failed": [
+        "P2"
+      ],
+      "calls": 6,
+      "pro": 0,
+      "tokens": 1514,
+      "nano": 506400
+    },
+    {
+      "policy": "adaptive",
+      "passed": 12,
+      "failed": [],
+      "calls": 6,
+      "pro": 3,
+      "tokens": 1505,
+      "nano": 843576
+    }
+  ],
+  "ended": "2026-12-16T13:30:41.176Z"
+}

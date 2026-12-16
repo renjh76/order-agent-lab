@@ -35,13 +35,13 @@ function draw(){
   write('metrics',cards([['请求数',rows.length],['P95 耗时',pct(.95)],['模型请求',calls],[unknown?'已知部分估算费用':'峰时估算费用',unknown&&usage.length===0?'用量未知':cost(sum(usage,'nano'))]]));
   $('p50').textContent='P50 '+pct(.50);
   write('usage','<dl>'+[['已知用量',f(tokens)+' tokens'],['输入 / 输出',f(sum(usage,'input'))+' / '+f(sum(usage,'output'))],
-    ['用量未知',unknown+' 次'],['规则接管 / 计划修正',fall+' / '+changes],['读取重试 / 复用结果',sum(rows,'retries')+' / '+rows.filter(x=>x.replay).length]].map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl>');
+    ['按需跳过模型',rows.filter(r=>['auto','adaptive'].includes(r.route?.policy)&&r.route.selected==='rules').length+' 次'],['用量未知',unknown+' 次'],['规则接管 / 计划修正',fall+' / '+changes],['读取重试 / 复用结果',sum(rows,'retries')+' / '+rows.filter(x=>x.replay).length]].map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl>');
   const chart=rows.slice(0,32).reverse(),max=Math.max(1,...chart.map(x=>x.ms));
   write('bars',chart.length?chart.map(x=>'<i class="'+(x.reason?'warn':'')+'" style="height:'+Math.max(3,140*x.ms/max)+'px" title="'+at(x.at)+' '+labels[x.op]+' '+x.ms+' ms"></i>').join(''):
     '<p>当前筛选下没有记录。<br><a href="/">回工作台运行双单示例</a></p>');
   $('axis').textContent=chart.length?'从左至右由早到晚 · 最近 '+chart.length+' 次 · 最高 '+max+' ms · 橙色为拦截或回退':'统计不包含本页的刷新。';
-  write('historyTable',shown.length?table(['时间','操作','HTTP','处理结果','耗时','模型','工具','估算费用'],shown.map(r=>[
-    at(r.at),labels[r.op],r.http,outcome(r)+(r.adjusted?' · 已修正':'')+(r.retries?' · 已重试':''),r.ms+' ms',r.external,r.tools,r.usage?cost(r.usage.nano):r.external?'未知':'—'])):'<p>暂无符合条件的操作。</p>');
+  write('historyTable',shown.length?table(['时间','操作','HTTP','处理结果','耗时','路由','请求次数','工具','估算费用'],shown.map(r=>[
+    at(r.at),labels[r.op],r.http,outcome(r)+(r.adjusted?' · 已修正':'')+(r.retries?' · 已重试':''),r.ms+' ms',r.route?routeName[r.route.selected]+(r.fallback?' → 规则':''):'—',r.external,r.tools,r.usage?cost(r.usage.nano):r.external?'未知':'—'])):'<p>暂无符合条件的操作。</p>');
   $('save').disabled=!sample?.records.length;
   for(const btn of document.querySelectorAll('[data-op]'))btn.setAttribute('aria-pressed',btn.dataset.op===filter);
 }
@@ -66,7 +66,7 @@ async function refresh(){
   }
 }
 function save(){
-  const data=tab==='mine'?sample:tab==='reliability'?BENCH.reliability:tab==='team'?BENCH.collaboration:tab==='retrieval'?BENCH.coverage:tab==='load'?{runAt:BENCH.runAt,node:BENCH.node,load:BENCH.load,races:BENCH.races}:
+  const data=tab==='mine'?sample:tab==='routing'?BENCH.routing:tab==='reliability'?BENCH.reliability:tab==='team'?BENCH.collaboration:tab==='retrieval'?BENCH.coverage:tab==='load'?{runAt:BENCH.runAt,node:BENCH.node,load:BENCH.load,races:BENCH.races}:
     {started:BENCH.started,rateDate:BENCH.rateDate,arms:BENCH.arms,examples:BENCH.examples};
   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   const a=document.createElement('a');a.href=url;a.download='orderlab-'+tab+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
@@ -233,18 +233,59 @@ function reliabilityPanel(){
   }
   $('reliabilityFilter').onchange=drawTrials;drawTrials();
 }
+const routeName={'deepseek-flash':'Flash','deepseek-v4-pro':'Pro',rules:'规则'};
+const routePolicy={rules:'仅规则',fixed:'固定 Flash',auto:'按需 Flash',adaptive:'允许 Pro'};
+function routingPanel(){
+  const {cases,report}=BENCH.routing;
+  const {summary,samples,tasks}=report;
+  const base=summary.find(x=>x.policy==='fixed');
+  const pct=x=>((base.nano-x.nano)/base.nano*100).toFixed(1)+'%';
+  const plan=x=>x.map(v=>({fills:'成交支出与价差',status:'股数与状态',frozen:'冻结',refund:'撤单退款',price:'限价',fees:'费用',balance:'账户守恒'})[v]).join('、');
+  const routes={explicit:'规则已识别主题',repeat:'沿用前一问的核验项',compute:'按账本直接计算',implicit:'单问，主题待识别',compound:'多个问句，主题待识别'};
+  write('routing','<section class="card"><div class="line"><h2>哪些问题值得调用模型？</h2>'+
+    '<select id="routeChoice" aria-label="对照规划方式">'+summary.map(x=>'<option value="'+x.policy+'" '+(x.policy==='auto'?'selected':'')+'>'+routePolicy[x.policy]+'</option>').join('')+'</select></div>'+
+    '<p>同样的 12 道模拟订单题，选择一种规划方式，与每题都用 Flash 比较。切换选项只读取报告。</p>'+
+    '<div class="numbers4" id="routeStats"></div><div id="routePath"></div></section>'+
+    '<section class="card"><h2>四种方式的取舍</h2><div class="routeGrid">'+summary.map(x=>
+      '<div><strong>'+routePolicy[x.policy]+'</strong><p>'+x.passed+' / '+tasks.length+' 题通过</p><div class="routeBar"><i style="width:'+100*x.nano/base.nano+'%"></i></div>'+
+      '<small>峰时估算 '+cost(x.nano)+'</small><small>'+f(x.tokens)+' tokens · '+x.calls+' 次请求</small></div>').join('')+'</div>'+
+    '<p>固定 Flash 和按需 Flash 都漏答了 P2 的成交支出。允许 Pro 后，3 道复合口语题中多通过 1 道。纯规则在这道题上也答对了。样本很少，无法据此推断线上节省比例。</p></section>'+
+    '<section class="card"><div class="line"><h2>逐题检查</h2><select id="routeGroup" aria-label="筛选路由样本">'+
+    '<option value="all">全部题目</option><option value="change">与固定 Flash 得分不同</option><option value="paid">使用模型</option><option value="local">仅用规则</option></select></div>'+
+    '<div id="routeCases"></div></section>'+
+    '<p class="foot">'+esc(report.started.slice(0,10))+' UTC · 本地 Worker，隔离账本。真实请求共 '+samples.length+' 次，包含 Flash 12 次和 Pro 3 次。'+
+    '四组按同一批规划结果回放，费用按缓存命中和峰时价格估算。各组数据有重叠，不能相加。<a href="/">返回工作台试用</a></p>');
+  function update(){
+    const key=$('routeChoice').value,filter=$('routeGroup').value,x=summary.find(v=>v.policy===key);
+    const diff=x.passed-base.passed;
+    write('routeStats',cards([['完整通过',x.passed+' / '+tasks.length],['模型调用',x.calls+' 次'],['峰时估算',cost(x.nano)],['费用降幅',pct(x)]]));
+    write('routePath','<strong>'+routePolicy[key]+'</strong>　规则 '+(tasks.length-x.calls)+' 题 · Flash '+(x.calls-x.pro)+' 题 · Pro '+x.pro+
+      ' 题<p>相对固定 Flash，'+(diff===0?'通过数相同':(diff>0?'多':'少')+'通过 '+Math.abs(diff)+' 题')+'，减少 '+(base.calls-x.calls)+' 次请求。</p>');
+    const selected=tasks.filter(t=>filter==='all'||(filter==='change'?t[key].ok!==t.fixed.ok:filter==='paid'?t[key].actual!=='rules':t[key].actual==='rules'));
+    write('routeCases',selected.map((t,i)=>{
+      const c=cases.cases.find(z=>z.id===t.id),pick=t[key],sample=samples.find(s=>s.id===t.id&&s.model===pick.actual);
+      const detail=sample?'原始步骤　'+plan(sample.raw)+' · '+(sample.usage.input+sample.usage.output)+' tokens · '+cost(sample.nano):'本题未调用模型';
+      return '<details class="case" '+((filter==='all'?t.id==='P2':i===0)?'open':'')+'><summary><b class="'+(pick.ok?'pass':'warn')+'">'+routeName[pick.actual]+' · '+(pick.ok?'通过':'未通过')+'</b>'+esc(t.id+'　'+c.q)+'</summary>'+
+        (c.prior?'<p>上一问　'+esc(c.prior)+' 随后按 10 元追加成交 5 股。</p>':'')+
+        '<p>'+esc(routes[pick.code])+'。'+esc(detail)+'</p><p>预期步骤　'+esc(plan(c.plan.split(' ')))+'<br>实际步骤　'+esc(plan(pick.plan))+'<br>固定 Flash　'+esc(plan(t.fixed.plan))+'</p>'+
+        '<p>'+esc('核验内容　'+c.need.join(' · '))+'</p>'+
+        (pick.misses.length?'<p class="warn">漏答　'+esc(pick.misses.join(' · '))+'</p>':'')+'</details>';
+    }).join('')||'<p>这组没有符合筛选条件的题目。</p>');
+  }
+  $('routeChoice').onchange=update;$('routeGroup').onchange=update;update();
+}
 function change(){
-  tab=['load','models','retrieval','team','reliability'].includes(location.hash.slice(1))?location.hash.slice(1):'mine';
-  for(const name of ['mine','load','models','retrieval','team','reliability'])$(name).hidden=tab!==name;
+  tab=['load','models','retrieval','team','reliability','routing'].includes(location.hash.slice(1))?location.hash.slice(1):'mine';
+  for(const name of ['mine','load','models','retrieval','team','reliability','routing'])$(name).hidden=tab!==name;
   for(const link of document.querySelectorAll('.switch a'))link.setAttribute('aria-current',link.hash==='#'+tab?'page':'false');
-  $('scope').textContent={reliability:'DeepSeek 双模型对照 · 查看和导出免费',team:'五个角色协作 · 合并核算、补查与异常拦截',retrieval:'规则检索实验 · 观察模型接收了哪些依据',mine:'当前模拟账户 · 最近 24 小时的操作记录',load:'本地隔离压测 · 独立模拟账户，不含公网流量',models:'真实 API 实验 · 固定样本，浏览报告不消耗额度'}[tab];
+  $('scope').textContent={routing:'按需规划 · 费用估算与逐题对照',reliability:'DeepSeek 双模型对照 · 查看和导出免费',team:'五个角色协作 · 合并核算、补查与异常拦截',retrieval:'规则检索实验 · 观察模型接收了哪些依据',mine:'当前模拟账户 · 最近 24 小时的操作记录',load:'本地隔离压测 · 独立模拟账户，不含公网流量',models:'真实 API 实验 · 固定样本，浏览报告不消耗额度'}[tab];
   $('notice').hidden=true;$('refresh').hidden=tab!=='mine';
   document.querySelector('footer a[href*="/docs/"]').href='https://github.com/renjh76/order-agent-lab/blob/main/docs/'+
-    (tab==='reliability'?'Reliability-v1.7.md':tab==='team'?'Team-v1.6.md':tab==='retrieval'?'Retrieval-v1.5.md':'Operations-v1.4.md');
+    (tab==='routing'?'Routing-v1.8.md':tab==='reliability'?'Reliability-v1.7.md':tab==='team'?'Team-v1.6.md':tab==='retrieval'?'Retrieval-v1.5.md':'Operations-v1.4.md');
   if(tab==='mine')refresh();else{serial++;$('save').disabled=false}
 }
 for(const btn of document.querySelectorAll('[data-op]'))btn.onclick=()=>{filter=btn.dataset.op;draw()};
 $('unusual').onchange=draw;$('refresh').onclick=refresh;$('save').onclick=save;
 window.addEventListener('hashchange',()=>{change();window.scrollTo(0,0)});
 window.addEventListener('load',()=>requestAnimationFrame(()=>window.scrollTo(0,0)));
-panels();retrievalPanel();teamPanel();reliabilityPanel();change();
+panels();retrievalPanel();teamPanel();reliabilityPanel();routingPanel();change();

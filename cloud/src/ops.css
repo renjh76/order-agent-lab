@@ -59,3 +59,24 @@ dt,dd{border-bottom:1px solid #eef2f4;padding:8px 0}dt{color:var(--sub)}dd{text-
   #reliability .card:last-of-type table{white-space:normal}
   #reliability .card:last-of-type td{vertical-align:top;line-height:1.6;text-align:left}
 }
+#routing .line{align-items:center;gap:12px}
+#routing select{max-width:100%;padding:7px 11px;color:var(--ink);border:1px solid #b3c8cc;background:white;border-radius:7px;font:inherit;font-size:14px}
+#routing .case summary{line-height:1.8}
+#routing .case summary b{display:inline-block;min-width:108px;margin-right:10px;font-size:14px}
+#routing .pass,#routing a{color:var(--teal)}
+#routing .numbers4 strong{font-size:clamp(18px,2.2vw,26px)}
+.routeGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:22px 0 15px}
+.routeGrid p{margin:8px 0}.routeGrid small{display:block;line-height:1.8;color:var(--sub)}
+.routeBar{height:8px;background:#e8eff2;margin:9px 0 12px;border-radius:6px}
+.routeBar i{display:block;height:100%;background:#168573;border-radius:6px}
+.routeGrid div:nth-child(2) .routeBar i{background:#245171}
+@media(max-width:820px){
+  .switch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 4px;text-align:center}
+  .switch a{font-size:clamp(12px,3.3vw,15px)}
+  .routeGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+  .routeGrid small{font-size:12px}
+  #routing .numbers4{grid-template-columns:1fr 1fr}
+  #routing .numbers4 div{padding:0 10px}
+  #routing .numbers4 div:nth-child(3){border-left:0}
+  #routing .case summary{font-size:15px}
+}

@@ -51,6 +51,30 @@ function timeline(r,list){
 }
 function toast(s){clearTimeout(timer);txt('toast',s);$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,3300)}
 function fail(msg){txt('error',msg);$('error').hidden=false;$('error').scrollIntoView({block:'nearest'})}
+const modelLabel={'deepseek-flash':'Flash','deepseek-v4-pro':'Pro',rules:'规则'};
+function showStrategy(){
+  $('routeOptions').hidden=!$('liveMode').checked;
+  txt('strategyTip',{
+    auto:'明确的查账、计算和重复追问使用规则。未识别主题时请求 Flash。',
+    adaptive:'明确的问题使用规则。未识别主题时，单问用 Flash，包含多个问句时用成本较高的 Pro。',
+    fixed:'每次有效提问都请求 Flash。适合对照测试，明确的问题也消耗额度。'
+  }[$('strategy').value]);
+}
+$('strategy').onchange=showStrategy;
+$('liveMode').onchange=showStrategy;
+function describeRouting(r){
+  const choice=r.routing;
+  $('routeNote').hidden=!choice;
+  if(!choice)return;
+  const {policy,code,selected,fallback}=choice;
+  const reason={compute:'计算目标明确',repeat:'已沿用上轮主题',explicit:'核验项明确',
+    implicit:'规则未能确定核验主题',compound:'多个问句的核验主题尚未确定'}[code];
+  const msg=policy==='fixed'?'固定使用 Flash':policy==='rules'?'仅使用规则':reason;
+  const detail=fallback?modelLabel[selected]+' 未完成，已由规则接管':
+    selected==='rules'?'未调用模型，未消耗额度':'已调用 '+modelLabel[selected]+' 一次';
+  const warning=(code==='implicit'||code==='compound')&&r.mode==='rules'?'。仅展示基础核验，请确认是否覆盖所问内容':'';
+  txt('routeNote',msg+' · '+detail+warning);
+}
 function disable(){
   for(const id of ['submit','fill','example','cancel','reset','newTab','fillTab','ask','retry','refresh'])$(id).disabled=locked||(!db&&!['refresh','retry'].includes(id));
   $('ask').disabled=locked||!chosen;
@@ -58,6 +82,7 @@ function disable(){
   $('peer').disabled=locked||!chosen||db.orders.length<2;
   $('fillTab').disabled=locked||!chosen;
   $('liveMode').disabled=locked||!db?.left;
+  $('strategy').disabled=locked||!db?.left;
 }
 function amounts(){
   txt('cost','¥'+fmt(Number($('limit').value)*Number($('qty').value)));
@@ -83,7 +108,8 @@ function show(record){
   if(record?.result.context?.inherited)txt('context',record.result.context.revision_changed?'已按新的账本重新核验':'沿用原话题并重新核验');
   if(!record)return;
   const r=record.result,e=r.evidence,stale=e.revision!==db.revision;
-  txt('source',(r.mode==='deepseek'?'DeepSeek 实时选取核验项':'规则核验')+' · 版本 '+e.revision);
+  describeRouting(r);
+  txt('source',(r.mode==='deepseek'?'DeepSeek '+(modelLabel[r.model]||'')+' 核验':'规则核验')+' · 版本 '+e.revision);
   txt('reply',(stale?'历史快照，账本已更新。\n':'')+(r.reason?r.reason+'，已改用规则核验。\n':'')+r.answer);
   const list=$('evidence');list.replaceChildren();
   timeline(r,list);
@@ -169,6 +195,7 @@ function render(){
   txt('quota',!chosen?'请先提交委托':oid);
   txt('remain',!db.model?'（当前仅开放规则核验）':db.left?'（今日最多还可用 '+db.left+' 次）':'（额度已用完，自动使用规则）');
   if(!db.left)$('liveMode').checked=false;
+  showStrategy();
   const hist=$('history');hist.replaceChildren();
   const records=db.history.filter(r=>r.order_id===oid&&(r.compare_order_id||'')===peer);
   show(records[0]);
@@ -240,7 +267,7 @@ $('examplePair').onclick=async()=>{
 };
 $('prompts').onclick=e=>{if(e.target.tagName==='BUTTON'){choosePrompt(e.target.dataset.prompt||e.target.textContent)}};
 $('questionForm').onsubmit=e=>{e.preventDefault();run(async()=>{txt('ask','核验中');try{
-  await act('ask',{question:$('question').value.trim(),order_id:oid,compare_order_id:peer||undefined,live:$('liveMode').checked});
+  await act('ask',{question:$('question').value.trim(),order_id:oid,compare_order_id:peer||undefined,live:$('liveMode').checked,routing:$('liveMode').checked?$('strategy').value:'rules'});
 }finally{txt('ask','查询')}})};
 $('export').onclick=()=>{if(!answer)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(answer,null,2)],{type:'application/json'}));a.download='orderlab-'+answer.order_id+'-'+answer.run_id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 $('retry').onclick=()=>run(()=>act(pending.path,pending.body,true));

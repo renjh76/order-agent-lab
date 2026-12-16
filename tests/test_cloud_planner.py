@@ -40,6 +40,8 @@ def test_pair_workbench(cloud, browser, tmp_path, width):
         page.locator("#examplePair").click()
         page.locator("#accept").click()
         expect(page.locator("#reply")).to_contain_text("支出合计 612.00")
+        expect(page.locator("#routeNote")).to_contain_text("未消耗额度")
+        expect(page.locator("#routeOptions")).to_be_hidden()
         expect(page.locator("#peer")).to_have_value("O-000002")
         expect(page.locator("#path")).to_contain_text("两单已核对")
         page.locator("#answer summary").click()
@@ -181,6 +183,22 @@ def test_pair_workbench(cloud, browser, tmp_path, width):
         assert paired["sample"]["mode"] == "live"
         assert len(paired["sample"]["rows"]) == 30
         assert paired["regression"]["calls"] == 0
+        page.locator('.switch [href="#routing"]').click()
+        expect(page.locator("#routeStats")).to_contain_text("49.0%")
+        expect(page.locator("#routeCases details")).to_have_count(12)
+        page.locator("#routeChoice").select_option("adaptive")
+        expect(page.locator("#routeStats")).to_contain_text("12 / 12")
+        expect(page.locator("#routeStats")).to_contain_text("15.0%")
+        page.locator("#routeGroup").select_option("change")
+        expect(page.locator("#routeCases details")).to_have_count(1)
+        expect(page.locator("#routeCases")).to_contain_text("P2")
+        expect(page.locator("#routeCases")).to_contain_text("Pro · 通过")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        with page.expect_download() as routes:
+            page.locator("#save").click()
+        route_report = json.loads(routes.value.path().read_text(encoding="utf8"))
+        assert len(route_report["report"]["samples"]) == 15
+        assert [x["calls"] for x in route_report["report"]["summary"]] == [0, 12, 6, 6]
         assert all(x["calls"] == 0 for x in paired["sample"]["guards"])
         page.locator('.switch [href="#mine"]').click()
         expect(page.locator("#refresh")).to_be_enabled()
