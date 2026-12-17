@@ -46,6 +46,7 @@ jobs:
           node bench/react.mjs --mock
           node bench/react-contract.mjs
           node bench/memory.mjs --export "$RUNNER_TEMP/memory-audits.json"
+          node ../tools/check_memory_matrix.mjs
           node bench/load.mjs --smoke
           node bench/matrix.mjs --replay
           node bench/planning.mjs --export ../paired-export.json
@@ -90,12 +91,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Install dependencies
+      - name: Install Python dependencies
         id: deps
         run: |
           python -m pip install -r requirements.lock.txt
           python -m pip check
-          python -m playwright install --with-deps chromium
+      - name: Install Chromium system libraries
+        run: python -m playwright install-deps chromium
+      - name: Install Chromium for Playwright
+        run: python -m playwright install chromium
       - name: Verify installed wheel and packaged browser assets outside the source tree
         run: |
           python -m pip wheel --no-deps --wheel-dir dist .
