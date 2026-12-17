@@ -8,7 +8,11 @@ function topicScope(question){
   const excluded=[],kept=[];
   for(const part of text.split(/[,;。!?：:]+/).filter(Boolean)){
     const factual=/^不(?:用|需要|必|要)(?:付|交|扣|收|缴|支付|另付|再付|再交|再扣|再收|手续费|佣金|税费)/.test(part);
-    if(omit.test(part)&&!factual){
+    // A bare negation can be a question. Restrict it to a separate modifier
+    // with an explicit remaining request, never e.g. “不算手续费吗？”.
+    const modifier=/^(?:先|暂时|这次)?不(?:算|计|计入|考虑|包括|包含|讨论)(?:平台|交易|额外的)?(?:手续费|佣金|税费|服务费|费用|限价|成交支出|冻结金额)$/.test(part)&&/[，,;。]/.test(text);
+    const narrowed=/^不(?:限价|含税费|含手续费|含佣金)$/.test(part)&&/[,;。]只(?:想|需要)?(?:问|看|查|关心|核对|知道)/.test(text);
+    if((omit.test(part)||modifier||narrowed)&&!factual){
       const pivot=part.search(/(?:只(?:想|需要)?(?:看|问|核对|查|说|关心|知道)|我关心|我想问)/);
       if(pivot>0){excluded.push(part.slice(0,pivot));kept.push(part.slice(pivot))}
       else excluded.push(part);

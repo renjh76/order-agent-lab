@@ -1,10 +1,18 @@
 # Order Lab · 模拟订单核验与只读 AI 助手
 
-**v1.10.0**　Cloudflare Workers · D1 · Python 3.12 · FastAPI · SQLite · LangGraph · LangChain · pytest · Playwright
+**v1.11.0**　Cloudflare Workers · D1 · Python 3.12 · FastAPI · SQLite · LangGraph · LangChain · pytest · Playwright
 
 [**在线体验**](https://order-lab-replay.fanghao378077.chatgpt.site/) · [**运行监控**](https://order-lab-replay.fanghao378077.chatgpt.site/ops) · [**真实模型评测**](https://order-lab-replay.fanghao378077.chatgpt.site/ops#models) · [交易逻辑](orderlab/domain.py) · [只读工具](orderlab/agent.py) · [评测题库](bench/cases.json) · [MIT](LICENSE)
 
 按限价 10 元买入 100 股，冻结 1,000 元。40 股以 9.80 元成交，撤单时只退 600 元。成交支出 392 元，另外 8 元在成交时已经释放。Order Lab 把这笔账落实到逐笔流水，让助手引用证据解释金额，并支持脱离服务独立复算。
+
+## v1.11 · 一句话里问了三件事，助手能答全吗？
+
+[试试复合问答](https://order-lab-replay.fanghao378077.chatgpt.site/#compound) · [逐题对照](https://order-lab-replay.fanghao378077.chatgpt.site/ops#composite) · [计算示例与复现](docs/Composite-v1.11.md)
+
+运行双单示例，选择“均价、资金去向与费用”并查询，再点“追加股数与费用”。任务清单会标出本次新增项、从上一问继承的内容和各项计算依据。成交明细按订单复用，金额由账本复算。
+
+24 道新合成题使用同一规则路径对照。旧版严格通过 **15/24**，新版首测 **22/24**。两道失败题都多答了用户排除的内容。修复后同题回放 **24/24**。这组数据只衡量本次定向样本。
 
 ## v1.10 · 换一种说法，助手还能核对正确吗？
 

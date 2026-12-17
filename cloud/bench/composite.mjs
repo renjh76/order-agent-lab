@@ -11,7 +11,7 @@ const hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
 const deck=read('deck'),source=read('questions'),mode=process.argv[2]||'--check';
 assert.equal(hash(deck),'c7546ee39baf8f61a6c446e357db62ee5404043465adbab20fadd824996f03ab');
 assert.equal(hash(source),'5fa2955967f7e4ca3deef91964c55ed6f9cc5f2ce11d35099c954662abeaf56f');
-assert.ok(['--check','--baseline','--capture'].includes(mode));
+assert.ok(['--check','--baseline','--record-regression'].includes(mode));
 const cash=v=>(v/100).toFixed(2);
 async function trial(card){
   const [id,scope,,,,,previous]=card,db=localDB(),ids={};
@@ -66,8 +66,15 @@ try{
     result.previous=hash(prior);
     result.gained=rows.filter((r,i)=>r.ok&&!prior.rows[i].ok).map(r=>r.id);
     result.lost=rows.filter((r,i)=>!r.ok&&prior.rows[i].ok).map(r=>r.id);
-    if(mode==='--capture')save('results',result);
-    else assert.deepEqual(result,read('results'));
-    console.log('Paired',prior.pass,'->',result.pass,'of',rows.length,'gained',result.gained,'lost',result.lost);
+    const first=read('results');
+    assert.equal(hash(first),'aa4149641916749096140ef4f8e5dcd1df405d1e6cf0e8eca348a9a056974521');
+    assert.equal(first.previous,hash(prior));
+    assert.equal(first.source,result.source);
+    assert.equal(first.deck,result.deck);
+    assert.equal(result.lost.length,0);
+    assert.equal(result.pass,deck.cards.length);
+    if(mode==='--record-regression')save('regression',result);
+    else assert.deepEqual(result,read('regression'));
+    console.log('Paired',prior.pass,'->',first.pass,'of',rows.length,'after repairs',result.pass,'no model requests');
   }
 }finally{console.info=info;globalThis.fetch=send}

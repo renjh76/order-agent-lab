@@ -305,3 +305,71 @@ def test_agent_traces(cloud, browser, width):
         assert not errors
     finally:
         context.close()
+
+
+
+@pytest.mark.parametrize("width", [375, 1280])
+def test_compound_report_and_delivery(cloud, browser, width):
+    context = browser.new_context(viewport={"width": width, "height": 900}, locale="zh-CN")
+    page = context.new_page()
+    page.set_default_timeout(6000)
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    try:
+        page.goto(cloud + "/ops#composite")
+        expect(page.locator("#comboStats")).to_contain_text("22 / 24")
+        expect(page.locator("#comboCases details")).to_have_count(2)
+        expect(page.locator("#comboCases")).to_contain_text("首测多答了费用")
+        page.get_by_role("button", name="新增通过", exact=True).click()
+        expect(page.locator("#comboCases details")).to_have_count(7)
+        page.locator("#comboFilters button").last.click()
+        expect(page.locator("#comboCases details")).to_have_count(24)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        with page.expect_download() as download:
+            page.locator("#save").click()
+        data = json.loads(download.value.path().read_text(encoding="utf8"))
+        assert [data[k]["pass"] for k in ("old", "first", "replay")] == [15, 22, 24]
+        page.locator('#composite a[href="/#compound"]').click()
+        page.locator("#examplePair").click()
+        page.locator("#accept").click()
+        expect(page.locator("#reply")).to_contain_text("612.00")
+        page.locator("#comboPrompt").click()
+        page.locator("#ask").click()
+        expect(page.locator("#reply")).to_contain_text("10.20 元/股")
+        expect(page.locator("#reply")).to_contain_text("费用为 0.00 元")
+        expect(page.locator("#workPlan li")).to_have_count(7)
+        expect(page.locator("#workPlan")).to_contain_text("依据 冻结金额、合计释放")
+        page.locator("#addPrompt").click()
+        page.locator("#ask").click()
+        expect(page.locator("#workPlan li")).to_have_count(8)
+        expect(page.locator("#workPlan")).to_contain_text("沿用上轮")
+        expect(page.locator("#reply")).to_contain_text("成交合计 60 股")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        with page.expect_download() as audit:
+            page.locator("#export").click()
+        result = json.loads(audit.value.path().read_text(encoding="utf8"))
+        assert "两单合计支出 612.00" in verify(result)
+        assert result["result"]["metrics"]["external_calls"] == 0
+        for mutation in ("omitted", "dependency", "order", "duplicate", "fees", "tool"):
+            changed = copy.deepcopy(result)
+            body = changed["result"]
+            tasks = body["execution"]["tasks"]
+            if mutation == "omitted":
+                del body["execution"]
+            elif mutation == "dependency":
+                next(t for t in tasks if t["key"] == "average")["after"] = []
+            elif mutation == "order":
+                tasks.reverse()
+            elif mutation == "duplicate":
+                tasks[1] = tasks[0]
+            elif mutation == "fees":
+                body["answer"] = body["answer"].replace("费用为 0.00 元", "费用为 1.00 元")
+            else:
+                event = next(e for e in body["events"] if e["name"] == "list_fills")
+                body["events"].append(event)
+                body["metrics"]["tool_calls"] += 1
+            with pytest.raises(ValueError):
+                verify(changed)
+        assert not errors
+    finally:
+        context.close()

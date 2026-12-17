@@ -46,5 +46,13 @@ assert.equal(fingerprint(holdout.source),holdout.first.questions);
 assert.equal(fingerprint(holdout.first),holdout.replay.source);
 assert.equal(holdout.first.tasks.length,32);
 assert.equal(holdout.replay.newCalls,0);
-export const publicBench={holdout,traceDemo:get('trace-demo'),routing,reliability,collaboration:{...collaboration,tasks},coverage,load,arms,examples,runAt:performanceRun.runAt,started:matrix.start,
+const composite={deck:get('composite-deck'),source:get('composite-questions'),old:get('composite-baseline'),
+  first:get('composite-results'),replay:get('composite-regression'),current:get('holdout-current').summary};
+for(const result of [composite.old,composite.first,composite.replay]){
+  assert.equal(result.source,fingerprint(composite.source));
+  assert.equal(result.deck,fingerprint(composite.deck));
+  assert.deepEqual(result.rows.map(r=>r.id),composite.deck.cards.map(c=>c[0]));
+  assert.equal(result.pass,result.rows.filter(r=>r.ok).length);
+}
+export const publicBench={composite,holdout,traceDemo:get('trace-demo'),routing,reliability,collaboration:{...collaboration,tasks},coverage,load,arms,examples,runAt:performanceRun.runAt,started:matrix.start,
   rateDate:matrix.rates.asOf,node:performanceRun.node,races:performanceRun.races};

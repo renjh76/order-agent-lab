@@ -1,8 +1,8 @@
-## Order Lab v1.10.0 · Agent 留出评测与追问修复
+## Order Lab v1.11.0 · 复合意图与动态任务规划
 
-[逐题对照](https://order-lab-replay.fanghao378077.chatgpt.site/ops#holdout) · [评测说明与复现](https://github.com/renjh76/order-agent-lab/blob/v1.10.0/docs/Holdout-v1.10.md) · [运行监控](https://order-lab-replay.fanghao378077.chatgpt.site/ops#live)
+[打开工作台](https://order-lab-replay.fanghao378077.chatgpt.site/#compound) · [查看逐题结果](https://order-lab-replay.fanghao378077.chatgpt.site/ops#composite) · [评测方法](https://github.com/renjh76/order-agent-lab/blob/v1.11.0/docs/Composite-v1.11.md)
 
-- 32 条首次使用的合成问法，按需 Flash 首测严格通过 19/32。修复后同题离线回放通过 26/32，仍有 6 条单项或复合问题未通过。两个分数分开展示，均不能直接推算线上准确率。
-- 追问沿用同账户、同订单范围内的有效上下文，并依据最新成交复算。缺少比较对象时先澄清，查询其他账户时拒绝。
-- 预选 8 题各采样 3 次，6 题原始规划一致，5 题每次都严格通过。查看逐题报告及离线复核不调用模型。
-- 新增 holdout-deck、holdout-questions、holdout-results、holdout-regression 四份 JSON，分别保存意图与评分要求、独立改写的问法、首测与复测结果、修复后回放结果。下载后可按 SHA256SUMS 校验。
+- 一次核验成交均价、初始冻结款去向和费用。任务清单显示每项依据、需要的前置数据以及从上轮继承的内容。
+- 支持同账户、同订单范围内的追加追问。缺失回答片段最多本地补全一次，复核失败时停止输出。导出记录支持离线校验任务依赖。
+- 24 道定向合成题的规则路径对照中，旧版通过 15 道，新版首次通过 22 道，随后修复两项排除指令并在同题回放中通过 24 道。旧版 32 道回归题单列。
+- 附件包含复合问题题卡、问法、旧版基线、首测、回放和旧题本版回归记录。可使用 SHA256SUMS 核验。

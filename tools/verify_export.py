@@ -34,6 +34,42 @@ def ordered(rows, oid):
     return rows
 
 
+def verify_execution(result, snapshots):
+    """Verify the exported dependency order independently of Worker traversal."""
+    execution = result.get('execution')
+    handoffs = result.get('collaboration', {}).get('handoffs', [])
+    marked = any(isinstance(h, dict) and h.get('work') == 'coverage' for h in handoffs)
+    if not marked and 'execution' not in result:  # pre-v1.11 export
+        return
+    require(marked and isinstance(execution, dict), '任务清单或覆盖记录缺失')
+    tasks, repaired = execution.get('tasks'), execution.get('repaired')
+    plan = result.get('plan')
+    sections = {'refund', 'fills', 'status', 'balance', 'fees', 'price', 'frozen'}
+    deps = {'average': ['fills'], 'released': ['fills', 'refund'], 'allocation': ['frozen', 'released']}
+    require(isinstance(plan, list) and all(isinstance(k, str) and k in sections for k in plan)
+            and len(set(plan)) == len(plan), '核验项未识别或重复')
+    keys = set(plan) | set(result['derived'])
+    require(isinstance(tasks, list) and len(tasks) == len(keys), '任务数不一致')
+    seen = set()
+    for task in tasks:
+        key = task.get('key') if isinstance(task, dict) else None
+        require(isinstance(key, str) and key in keys and key not in seen, '任务缺失或重复')
+        require(task.get('after') == deps.get(key, []) and seen.issuperset(task['after']), '计算依赖或执行顺序不正确')
+        require(task.get('source') in ('question', 'dependency', 'prior', 'supplement'), '任务来源不正确')
+        if task['source'] == 'prior':
+            require(result.get('context', {}).get('inherited') is True, '任务未关联有效的上轮上下文')
+        seen.add(key)
+    require(isinstance(repaired, list) and all(isinstance(k, str) and k in keys for k in repaired)
+            and len(set(repaired)) == len(repaired), '补全记录不正确')
+    for snapshot in snapshots:
+        oid = snapshot['order']['order_id']
+        for key, tool in [('fills', 'list_fills'), ('refund', 'check_refund')]:
+            n = sum(e['name'] == tool and e['args'].get('order_id') == oid for e in result['events'])
+            require(n == int(key in keys), '任务和账本工具调用不匹配')
+    if 'fees' in keys:
+        require('费用为 0.00 元' in result['answer'], '费用核验缺失或有误')
+
+
 def verify_derived(result, snapshots):
     """Rebuild cooperative outputs from verified ledger deltas. Legacy exports have neither field."""
     if 'derived' not in result and 'collaboration' not in result:
@@ -47,6 +83,7 @@ def verify_derived(result, snapshots):
     require(isinstance(goals, list) and all(k in ('released', 'average', 'allocation') for k in goals)
             and len(goals) == len(set(goals)) and set(goals) == set(facts), '协作目标和计算项不一致')
     require('allocation' not in goals or 'released' in goals, '资金分解缺少释放金额')
+    verify_execution(result, snapshots)
     def fmt(n):
         return f'{Decimal(n) / 100:.2f}'
     total = lambda event: sum(amount(r['available_delta']) for r in rows if r['event'] == event)

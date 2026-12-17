@@ -25,3 +25,13 @@ ol{list-style:none;padding:0;counter-reset:step;margin-top:20px}li{counter-incre
 #strategy{max-width:100%;font:inherit;font-size:14px;padding:6px 9px;border:1px solid #a1baba;border-radius:7px;background:#fff;color:var(--ink)}
 #strategyTip{margin:8px 0 0;line-height:1.6}
 #routeNote{color:#196552;font-size:14px;margin:10px 0;line-height:1.6;overflow-wrap:anywhere}
+
+#workPlan{background:#f6f9fb;border-radius:10px;padding:16px 18px;margin:16px 0;color:#1d4159}
+#workPlan>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#workPlan span,#workPlan a{font-size:14px}
+#workPlan ol{list-style:none;margin:10px 0;padding:0}
+#workPlan li::before,#workPlan li::after{content:none}
+#workPlan li{display:grid;grid-template-columns:minmax(80px,1fr) 92px 1.6fr;align-items:baseline;gap:6px;padding:8px 0;border-top:1px solid #dce7ed}
+#workPlan li span:last-child{color:#465f74}
+#workPlan a,#workPlan>div span{color:#096956;font-weight:600}
+@media(max-width:620px){#workPlan li{grid-template-columns:1fr auto}#workPlan li span:last-child{grid-column:1/-1}#workPlan{padding:13px}}

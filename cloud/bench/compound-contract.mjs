@@ -56,7 +56,10 @@ try{
   for(const q of ['平台服务费和剩余冻结，以及买到多少股','买到多少股？还有剩余冻结和服务费','剩余冻结、剩余冻结、成交股数、手续费'])
     check((await ask(q)).result,'status fees frozen');
   check((await ask('不看成交金额，想知道每股挂单上限和还有几股待成交。')).result,'price status');
-  check((await ask('不用另付服务费吗？')).result,'fees');
+  for(const q of ['不用另付服务费吗？','这单不算手续费吗？','不算手续费吗，平台是不是免佣金？'])
+    check((await ask(q)).result,'fees');
+  for(const q of ['不计佣金，只看成交数量和成交支出','不考虑服务费，实际成交股数和成交金额','不限价，只查成交股数和支出'])
+    check((await ask(q)).result,'fills status');
   await ask('不看成交金额，只问成交均价',{},422);
   await ask('只问手续费，那笔钱呢？',{},422);
   await ask('就是想查限价，另外帮我撤单。',{},400);

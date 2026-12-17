@@ -17,6 +17,24 @@ function askForDetail(err){
   }
   box.scrollIntoView({block:'nearest'});
 }
+function showTasks(execution){
+  const box=$('workPlan');box.replaceChildren();
+  box.hidden=!execution?.tasks?.length;
+  if(box.hidden)return;
+  const label={...topicLabels,released:'合计释放',average:'成交均价',allocation:'资金去向'};
+  const origins={question:'本次提问',prior:'沿用上轮',dependency:'计算依据',supplement:'补充核验'};
+  const heading=mk('div');heading.append(mk('b','任务清单'),mk('span',execution.tasks.length+' 项已核验'));
+  const list=mk('ol');
+  for(const {key,source,after} of execution.tasks){
+    const item=mk('li');
+    item.append(mk('b',label[key]),mk('span',origins[source]),mk('span',after.length?
+      '依据 '+after.map(d=>label[d]).join('、'):key==='fees'||key==='price'?'模拟规则':'订单与流水'));
+    list.append(item);
+  }
+  box.append(heading,list);
+  if(execution.repaired.length)box.append(mk('p','已从核验结果补全 '+execution.repaired.map(k=>label[k]).join('、')));
+  const link=mk('a','查看复合规划评测');link.href='/ops#composite';box.append(link);
+}
 function timeline(r,list){
   const path=$('path');path.replaceChildren();
   if(!r.steps)return;
@@ -104,6 +122,8 @@ function choose(order){
 function show(record){
   answer=record;$('answer').hidden=!record;
   $('follow').hidden=!record;
+  $('addPrompt').hidden=!record;
+  showTasks(record?.result?.execution);
   $('context').hidden=!record?.result.context?.inherited;
   if(record?.result.context?.inherited)txt('context',record.result.context.revision_changed?'已按新的账本重新核验':'沿用原话题并重新核验');
   if(!record)return;
@@ -281,5 +301,14 @@ $('retry').onclick=()=>run(()=>act(pending.path,pending.body,true));
 $('refresh').onclick=()=>run(async()=>{await load();remember(null);toast('已刷新，请核对最新结果')});
 try{
   session=localStorage.getItem('ol.key')||crypto.randomUUID().replaceAll('-','')+crypto.randomUUID().replaceAll('-','');
-  localStorage.setItem('ol.key',session);remember(JSON.parse(sessionStorage.getItem('ol.retry')||'null'));amounts();run(load);
+  localStorage.setItem('ol.key',session);remember(JSON.parse(sessionStorage.getItem('ol.retry')||'null'));amounts();run(async()=>{
+    await load();
+    if(location.hash==='#compound'){
+      if(chosen)choosePrompt($('comboPrompt').dataset.prompt);
+      else{
+        $('examplePair').scrollIntoView({block:'center'});
+        toast('先试试双单示例，再点击“均价、资金去向与费用”。');
+      }
+    }
+  });
 }catch{fail('请允许此站点使用浏览器存储，才能创建独立的模拟账户。')}
