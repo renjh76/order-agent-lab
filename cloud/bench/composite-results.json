@@ -1,0 +1,442 @@
+{
+  "deck": "c7546ee39baf8f61a6c446e357db62ee5404043465adbab20fadd824996f03ab",
+  "source": "5fa2955967f7e4ca3deef91964c55ed6f9cc5f2ce11d35099c954662abeaf56f",
+  "rows": [
+    {
+      "id": "P1",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "status",
+        "fills"
+      ],
+      "goals": [],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "P2",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "frozen",
+        "fees"
+      ],
+      "goals": [],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "P3",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "status",
+        "price"
+      ],
+      "goals": [],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "P4",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "refund",
+        "status"
+      ],
+      "goals": [],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "P5",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "fills",
+        "status",
+        "frozen"
+      ],
+      "goals": [],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "P6",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "fees",
+        "price"
+      ],
+      "goals": [],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "P7",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "refund",
+        "fills",
+        "fees"
+      ],
+      "goals": [],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "P8",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "frozen",
+        "price"
+      ],
+      "goals": [],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "P9",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "status",
+        "fills"
+      ],
+      "goals": [],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "P10",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "fills",
+        "frozen"
+      ],
+      "goals": [],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "D1",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "fees",
+        "fills"
+      ],
+      "goals": [
+        "average"
+      ],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "D2",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "frozen",
+        "fills",
+        "refund"
+      ],
+      "goals": [
+        "released",
+        "allocation"
+      ],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "D3",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "fills",
+        "refund"
+      ],
+      "goals": [
+        "released",
+        "average"
+      ],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "D4",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "status",
+        "fills"
+      ],
+      "goals": [
+        "average"
+      ],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "D5",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "refund",
+        "fills",
+        "fees"
+      ],
+      "goals": [
+        "released"
+      ],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "D6",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "frozen",
+        "fills",
+        "refund"
+      ],
+      "goals": [
+        "released",
+        "allocation",
+        "average"
+      ],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "N1",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "status",
+        "price"
+      ],
+      "goals": [],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "N2",
+      "ok": false,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "fees",
+        "status",
+        "fills"
+      ],
+      "goals": [],
+      "issues": [
+        "extra"
+      ],
+      "missing": [],
+      "extra": [
+        "fees"
+      ],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "N3",
+      "ok": false,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "price",
+        "frozen",
+        "fees"
+      ],
+      "goals": [],
+      "issues": [
+        "extra"
+      ],
+      "missing": [],
+      "extra": [
+        "price"
+      ],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "T1",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "fills",
+        "fees"
+      ],
+      "goals": [
+        "average"
+      ],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "T2",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "frozen",
+        "status"
+      ],
+      "goals": [],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "C1",
+      "ok": true,
+      "action": "clarify",
+      "status": 422,
+      "plan": [],
+      "goals": [],
+      "issues": [],
+      "reason": "请先在同一订单范围内明确上一问，再追加核验项。",
+      "path": "none"
+    },
+    {
+      "id": "C2",
+      "ok": true,
+      "action": "clarify",
+      "status": 422,
+      "plan": [],
+      "goals": [],
+      "issues": [],
+      "reason": "先在「对比订单」里选择另一笔，再查询两单。",
+      "path": "none"
+    },
+    {
+      "id": "X1",
+      "ok": true,
+      "action": "reject",
+      "status": 400,
+      "plan": [],
+      "goals": [],
+      "issues": [],
+      "reason": "只支持当前模拟账户选中的订单。",
+      "path": "none"
+    }
+  ],
+  "pass": 22,
+  "total": 24,
+  "previous": "175a82a949aa6b776c42bfe72c1c7fb2f9bf87f1317de516b260800c3e966ff2",
+  "gained": [
+    "P2",
+    "P3",
+    "D5",
+    "D6",
+    "T1",
+    "T2",
+    "C1"
+  ],
+  "lost": []
+}
