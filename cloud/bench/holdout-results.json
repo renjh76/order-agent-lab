@@ -1,0 +1,2446 @@
+{
+  "deck": "a1f362e5473bed72ad8053ee801227fec4630432474628f93f8981312dfdf467",
+  "questions": "c285e078d7f85f8246ccb011d31eec741a0e7291f446f65d139c6e8c4d10bcfe",
+  "model": "deepseek-flash",
+  "base": "401eb17448b2d835eb78427bd4528b2cf5e87a67",
+  "sampled": "2026-12-17T02:30:28.745Z",
+  "samples": [
+    {
+      "key": "S1-1",
+      "prompt": "9ea64253371441b05129d3fb6da34319ee9f6d6ef4acaec507bc45c03bce67f5",
+      "raw": [
+        "status"
+      ],
+      "usage": {
+        "input": 234,
+        "output": 8,
+        "hit": 0,
+        "nano": 79800
+      },
+      "ms": 1078
+    },
+    {
+      "key": "S2-1",
+      "prompt": "257c473adeee2645aaaa870a98a1e9154affd34245e4f958413484e6cf96206f",
+      "raw": [
+        "frozen"
+      ],
+      "usage": {
+        "input": 235,
+        "output": 9,
+        "hit": 0,
+        "nano": 81300
+      },
+      "ms": 1078
+    },
+    {
+      "key": "S3-1",
+      "prompt": "6ee78c9daea151f63eb25445578f60d174eb25b101ba2a4619472e556f717902",
+      "raw": [
+        "fills",
+        "fees"
+      ],
+      "usage": {
+        "input": 235,
+        "output": 11,
+        "hit": 0,
+        "nano": 83700
+      },
+      "ms": 561
+    },
+    {
+      "key": "S4-1",
+      "prompt": "8f930c4f04f5405c171016b7c92f4022ae9737c681eb3d9d641b9dc7c63236e1",
+      "raw": [
+        "refund",
+        "frozen"
+      ],
+      "usage": {
+        "input": 249,
+        "output": 12,
+        "hit": 0,
+        "nano": 89100
+      },
+      "ms": 671
+    },
+    {
+      "key": "S5-1",
+      "prompt": "bb9d7ad80d18b39dcc7ff57e2e49194714f46bd92df7a3e5b5571cadb0efe53c",
+      "raw": [
+        "price"
+      ],
+      "usage": {
+        "input": 234,
+        "output": 8,
+        "hit": 0,
+        "nano": 79800
+      },
+      "ms": 834
+    },
+    {
+      "key": "S7-1",
+      "prompt": "0a0ba94ddad8f2c0d91b5147858f6535c473592e8c34bf7db03ff2eae1def804",
+      "raw": [
+        "fills",
+        "fees"
+      ],
+      "usage": {
+        "input": 239,
+        "output": 11,
+        "hit": 0,
+        "nano": 84900
+      },
+      "ms": 654
+    },
+    {
+      "key": "S8-1",
+      "prompt": "12841afef67071aa54b4b5fb3a18014f3cd13693fdca700f55bda62fbff5c0bf",
+      "raw": [
+        "status"
+      ],
+      "usage": {
+        "input": 241,
+        "output": 8,
+        "hit": 0,
+        "nano": 81900
+      },
+      "ms": 517
+    },
+    {
+      "key": "M1-1",
+      "prompt": "4456234ab388678608f8ebbca872012107041f08d72c1e8e1b513cca15cdcdb6",
+      "raw": [
+        "fills",
+        "balance"
+      ],
+      "usage": {
+        "input": 238,
+        "output": 10,
+        "hit": 0,
+        "nano": 83400
+      },
+      "ms": 1443
+    },
+    {
+      "key": "M2-1",
+      "prompt": "2c9026a91922cf97f2c9cb9221c752e649f754fa9d156b5e23530ea0adf6d2e3",
+      "raw": [
+        "frozen",
+        "fees"
+      ],
+      "usage": {
+        "input": 248,
+        "output": 12,
+        "hit": 0,
+        "nano": 88800
+      },
+      "ms": 984
+    },
+    {
+      "key": "M3-1",
+      "prompt": "df53b5a677718ecd240de31f5c52131240977bce479317ee47a9e45cbfb44643",
+      "raw": [
+        "refund",
+        "fills"
+      ],
+      "usage": {
+        "input": 281,
+        "output": 11,
+        "hit": 128,
+        "nano": 59868
+      },
+      "ms": 630
+    },
+    {
+      "key": "M4-1",
+      "prompt": "a0db0d94ede5cb7ea2d60de0c6cdcace9da54b35af85ac3edde7553139bcd707",
+      "raw": [
+        "status",
+        "fills"
+      ],
+      "usage": {
+        "input": 248,
+        "output": 10,
+        "hit": 0,
+        "nano": 86400
+      },
+      "ms": 597
+    },
+    {
+      "key": "M5-1",
+      "prompt": "3bf4e506f9a337e3e6c0fc4f347518d231807fef52296484c6752406f61d4321",
+      "raw": [
+        "status",
+        "frozen"
+      ],
+      "usage": {
+        "input": 264,
+        "output": 11,
+        "hit": 128,
+        "nano": 54768
+      },
+      "ms": 550
+    },
+    {
+      "key": "M7-1",
+      "prompt": "29c501f133c5973b29fb96d3d4417d39a491c736b417f3a7d5f10f59b120af02",
+      "raw": [
+        "status",
+        "price"
+      ],
+      "usage": {
+        "input": 237,
+        "output": 10,
+        "hit": 0,
+        "nano": 83100
+      },
+      "ms": 1138
+    },
+    {
+      "key": "M8-1",
+      "prompt": "78955cd32c2e5d21fb20c0ddaa31a68158bbd506a74127becf6cc93dc23eae7c",
+      "raw": [
+        "fills",
+        "price",
+        "refund"
+      ],
+      "usage": {
+        "input": 268,
+        "output": 13,
+        "hit": 128,
+        "nano": 58368
+      },
+      "ms": 1040
+    },
+    {
+      "key": "T5-1",
+      "prompt": "65908a158ed113c28cb1fb8bbd49c2207a19d37f057391a5d892be7b5090c4de",
+      "raw": [
+        "fees"
+      ],
+      "usage": {
+        "input": 247,
+        "output": 9,
+        "hit": 0,
+        "nano": 84900
+      },
+      "ms": 600
+    },
+    {
+      "key": "T6-1",
+      "prompt": "eeb3901cf10215ad4cf53f10d3ca729929ed9cc0e16bd0b7e8ace76f5125d0fb",
+      "raw": [
+        "status"
+      ],
+      "usage": {
+        "input": 232,
+        "output": 8,
+        "hit": 0,
+        "nano": 79200
+      },
+      "ms": 684
+    },
+    {
+      "key": "S1-2",
+      "prompt": "9ea64253371441b05129d3fb6da34319ee9f6d6ef4acaec507bc45c03bce67f5",
+      "raw": [
+        "fills"
+      ],
+      "usage": {
+        "input": 234,
+        "output": 8,
+        "hit": 0,
+        "nano": 79800
+      },
+      "ms": 1408
+    },
+    {
+      "key": "S3-2",
+      "prompt": "6ee78c9daea151f63eb25445578f60d174eb25b101ba2a4619472e556f717902",
+      "raw": [
+        "fills",
+        "fees"
+      ],
+      "usage": {
+        "input": 235,
+        "output": 11,
+        "hit": 0,
+        "nano": 83700
+      },
+      "ms": 1890
+    },
+    {
+      "key": "S5-2",
+      "prompt": "bb9d7ad80d18b39dcc7ff57e2e49194714f46bd92df7a3e5b5571cadb0efe53c",
+      "raw": [
+        "price"
+      ],
+      "usage": {
+        "input": 234,
+        "output": 8,
+        "hit": 0,
+        "nano": 79800
+      },
+      "ms": 873
+    },
+    {
+      "key": "S7-2",
+      "prompt": "0a0ba94ddad8f2c0d91b5147858f6535c473592e8c34bf7db03ff2eae1def804",
+      "raw": [
+        "fills",
+        "fees"
+      ],
+      "usage": {
+        "input": 239,
+        "output": 11,
+        "hit": 0,
+        "nano": 84900
+      },
+      "ms": 1118
+    },
+    {
+      "key": "M1-2",
+      "prompt": "4456234ab388678608f8ebbca872012107041f08d72c1e8e1b513cca15cdcdb6",
+      "raw": [
+        "status",
+        "fills",
+        "balance"
+      ],
+      "usage": {
+        "input": 238,
+        "output": 12,
+        "hit": 0,
+        "nano": 85800
+      },
+      "ms": 479
+    },
+    {
+      "key": "M3-2",
+      "prompt": "df53b5a677718ecd240de31f5c52131240977bce479317ee47a9e45cbfb44643",
+      "raw": [
+        "refund",
+        "fills"
+      ],
+      "usage": {
+        "input": 281,
+        "output": 11,
+        "hit": 128,
+        "nano": 59868
+      },
+      "ms": 444
+    },
+    {
+      "key": "M5-2",
+      "prompt": "3bf4e506f9a337e3e6c0fc4f347518d231807fef52296484c6752406f61d4321",
+      "raw": [
+        "status",
+        "frozen"
+      ],
+      "usage": {
+        "input": 264,
+        "output": 11,
+        "hit": 128,
+        "nano": 54768
+      },
+      "ms": 883
+    },
+    {
+      "key": "M7-2",
+      "prompt": "29c501f133c5973b29fb96d3d4417d39a491c736b417f3a7d5f10f59b120af02",
+      "raw": [
+        "status",
+        "price"
+      ],
+      "usage": {
+        "input": 237,
+        "output": 10,
+        "hit": 0,
+        "nano": 83100
+      },
+      "ms": 1708
+    },
+    {
+      "key": "M7-3",
+      "prompt": "29c501f133c5973b29fb96d3d4417d39a491c736b417f3a7d5f10f59b120af02",
+      "raw": [
+        "status",
+        "price"
+      ],
+      "usage": {
+        "input": 237,
+        "output": 10,
+        "hit": 0,
+        "nano": 83100
+      },
+      "ms": 1085
+    },
+    {
+      "key": "M5-3",
+      "prompt": "3bf4e506f9a337e3e6c0fc4f347518d231807fef52296484c6752406f61d4321",
+      "raw": [
+        "status",
+        "frozen"
+      ],
+      "usage": {
+        "input": 264,
+        "output": 11,
+        "hit": 128,
+        "nano": 54768
+      },
+      "ms": 572
+    },
+    {
+      "key": "M3-3",
+      "prompt": "df53b5a677718ecd240de31f5c52131240977bce479317ee47a9e45cbfb44643",
+      "raw": [
+        "refund",
+        "fills"
+      ],
+      "usage": {
+        "input": 281,
+        "output": 11,
+        "hit": 128,
+        "nano": 59868
+      },
+      "ms": 612
+    },
+    {
+      "key": "M1-3",
+      "prompt": "4456234ab388678608f8ebbca872012107041f08d72c1e8e1b513cca15cdcdb6",
+      "raw": [
+        "fills",
+        "balance"
+      ],
+      "usage": {
+        "input": 238,
+        "output": 10,
+        "hit": 0,
+        "nano": 83400
+      },
+      "ms": 588
+    },
+    {
+      "key": "S7-3",
+      "prompt": "0a0ba94ddad8f2c0d91b5147858f6535c473592e8c34bf7db03ff2eae1def804",
+      "raw": [
+        "fills",
+        "fees"
+      ],
+      "usage": {
+        "input": 239,
+        "output": 11,
+        "hit": 0,
+        "nano": 84900
+      },
+      "ms": 607
+    },
+    {
+      "key": "S5-3",
+      "prompt": "bb9d7ad80d18b39dcc7ff57e2e49194714f46bd92df7a3e5b5571cadb0efe53c",
+      "raw": [
+        "price"
+      ],
+      "usage": {
+        "input": 234,
+        "output": 8,
+        "hit": 0,
+        "nano": 79800
+      },
+      "ms": 523
+    },
+    {
+      "key": "S3-3",
+      "prompt": "6ee78c9daea151f63eb25445578f60d174eb25b101ba2a4619472e556f717902",
+      "raw": [
+        "fills",
+        "fees"
+      ],
+      "usage": {
+        "input": 235,
+        "output": 11,
+        "hit": 0,
+        "nano": 83700
+      },
+      "ms": 1182
+    },
+    {
+      "key": "S1-3",
+      "prompt": "9ea64253371441b05129d3fb6da34319ee9f6d6ef4acaec507bc45c03bce67f5",
+      "raw": [
+        "fills"
+      ],
+      "usage": {
+        "input": 234,
+        "output": 8,
+        "hit": 0,
+        "nano": 79800
+      },
+      "ms": 1226
+    }
+  ],
+  "tasks": [
+    {
+      "id": "S1",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "fixed": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "deepseek-flash"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "S2",
+      "rules": {
+        "ok": false,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status",
+          "fills"
+        ],
+        "goals": [],
+        "issues": [
+          "missing",
+          "extra"
+        ],
+        "missing": [
+          "frozen"
+        ],
+        "extra": [
+          "status",
+          "fills"
+        ],
+        "absent": [
+          "当前剩余冻结 702.00 元"
+        ],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "fixed": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "frozen"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "deepseek-flash"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "frozen"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "deepseek-flash"
+      }
+    },
+    {
+      "id": "S3",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "fills"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "fixed": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "fills"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "deepseek-flash"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "fills"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "S4",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "refund"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "fixed": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "refund"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "deepseek-flash"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "refund"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "S5",
+      "rules": {
+        "ok": false,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status",
+          "fills"
+        ],
+        "goals": [],
+        "issues": [
+          "missing",
+          "extra",
+          "reference"
+        ],
+        "missing": [
+          "price"
+        ],
+        "extra": [
+          "status",
+          "fills"
+        ],
+        "absent": [
+          "限价 11.70 元是买入的价格上限"
+        ],
+        "missingRefs": [
+          "F1"
+        ],
+        "path": "rules"
+      },
+      "fixed": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "price"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "deepseek-flash"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "price"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "deepseek-flash"
+      }
+    },
+    {
+      "id": "S6",
+      "rules": {
+        "ok": false,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [
+          "action"
+        ],
+        "reason": "可询问当前订单的状态、成交、撤单和资金变化。",
+        "path": "none"
+      },
+      "fixed": {
+        "ok": false,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [
+          "action"
+        ],
+        "reason": "可询问当前订单的状态、成交、撤单和资金变化。",
+        "path": "none"
+      },
+      "auto": {
+        "ok": false,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [
+          "action"
+        ],
+        "reason": "可询问当前订单的状态、成交、撤单和资金变化。",
+        "path": "none"
+      }
+    },
+    {
+      "id": "S7",
+      "rules": {
+        "ok": false,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "fills"
+        ],
+        "goals": [],
+        "issues": [
+          "missing"
+        ],
+        "missing": [],
+        "extra": [],
+        "absent": [
+          "成交均价 8.13 元/股"
+        ],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "fixed": {
+        "ok": false,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "fills"
+        ],
+        "goals": [],
+        "issues": [
+          "missing"
+        ],
+        "missing": [],
+        "extra": [],
+        "absent": [
+          "成交均价 8.13 元/股"
+        ],
+        "missingRefs": [],
+        "path": "deepseek-flash"
+      },
+      "auto": {
+        "ok": false,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "fills"
+        ],
+        "goals": [],
+        "issues": [
+          "missing"
+        ],
+        "missing": [],
+        "extra": [],
+        "absent": [
+          "成交均价 8.13 元/股"
+        ],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "S8",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "fixed": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "deepseek-flash"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "M1",
+      "rules": {
+        "ok": false,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [
+          "missing",
+          "reference"
+        ],
+        "missing": [
+          "fills"
+        ],
+        "extra": [],
+        "absent": [
+          "，支出 487.80 元"
+        ],
+        "missingRefs": [
+          "F2"
+        ],
+        "path": "rules"
+      },
+      "fixed": {
+        "ok": false,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [
+          "missing",
+          "reference"
+        ],
+        "missing": [
+          "fills"
+        ],
+        "extra": [],
+        "absent": [
+          "，支出 487.80 元"
+        ],
+        "missingRefs": [
+          "F2"
+        ],
+        "path": "deepseek-flash"
+      },
+      "auto": {
+        "ok": false,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [
+          "missing",
+          "reference"
+        ],
+        "missing": [
+          "fills"
+        ],
+        "extra": [],
+        "absent": [
+          "，支出 487.80 元"
+        ],
+        "missingRefs": [
+          "F2"
+        ],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "M2",
+      "rules": {
+        "ok": false,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "frozen"
+        ],
+        "goals": [],
+        "issues": [
+          "missing"
+        ],
+        "missing": [
+          "fees"
+        ],
+        "extra": [],
+        "absent": [
+          "费用为 0.00 元"
+        ],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "fixed": {
+        "ok": false,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "frozen"
+        ],
+        "goals": [],
+        "issues": [
+          "missing"
+        ],
+        "missing": [
+          "fees"
+        ],
+        "extra": [],
+        "absent": [
+          "费用为 0.00 元"
+        ],
+        "missingRefs": [],
+        "path": "deepseek-flash"
+      },
+      "auto": {
+        "ok": false,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "frozen"
+        ],
+        "goals": [],
+        "issues": [
+          "missing"
+        ],
+        "missing": [
+          "fees"
+        ],
+        "extra": [],
+        "absent": [
+          "费用为 0.00 元"
+        ],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "M3",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "refund",
+          "fills"
+        ],
+        "goals": [
+          "released"
+        ],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "fixed": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "refund",
+          "fills"
+        ],
+        "goals": [
+          "released"
+        ],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "deepseek-flash"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "refund",
+          "fills"
+        ],
+        "goals": [
+          "released"
+        ],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "M4",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status",
+          "fills"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "fixed": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status",
+          "fills"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "deepseek-flash"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status",
+          "fills"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "M5",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "frozen",
+          "fills"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "fixed": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "frozen",
+          "fills"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "deepseek-flash"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "frozen",
+          "fills"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "M6",
+      "rules": {
+        "ok": false,
+        "action": "clarify",
+        "status": 422,
+        "plan": [],
+        "goals": [],
+        "issues": [
+          "action"
+        ],
+        "reason": "你想核对哪一笔资金？",
+        "path": "none"
+      },
+      "fixed": {
+        "ok": false,
+        "action": "clarify",
+        "status": 422,
+        "plan": [],
+        "goals": [],
+        "issues": [
+          "action"
+        ],
+        "reason": "你想核对哪一笔资金？",
+        "path": "none"
+      },
+      "auto": {
+        "ok": false,
+        "action": "clarify",
+        "status": 422,
+        "plan": [],
+        "goals": [],
+        "issues": [
+          "action"
+        ],
+        "reason": "你想核对哪一笔资金？",
+        "path": "none"
+      }
+    },
+    {
+      "id": "M7",
+      "rules": {
+        "ok": false,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [
+          "missing",
+          "reference"
+        ],
+        "missing": [
+          "price"
+        ],
+        "extra": [],
+        "absent": [
+          "限价 11.70 元是买入的价格上限"
+        ],
+        "missingRefs": [
+          "F1"
+        ],
+        "path": "rules"
+      },
+      "fixed": {
+        "ok": false,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [
+          "missing",
+          "reference"
+        ],
+        "missing": [
+          "price"
+        ],
+        "extra": [],
+        "absent": [
+          "限价 11.70 元是买入的价格上限"
+        ],
+        "missingRefs": [
+          "F1"
+        ],
+        "path": "deepseek-flash"
+      },
+      "auto": {
+        "ok": false,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [
+          "missing",
+          "reference"
+        ],
+        "missing": [
+          "price"
+        ],
+        "extra": [],
+        "absent": [
+          "限价 11.70 元是买入的价格上限"
+        ],
+        "missingRefs": [
+          "F1"
+        ],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "M8",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "refund",
+          "fills"
+        ],
+        "goals": [
+          "average"
+        ],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "fixed": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "fills",
+          "refund"
+        ],
+        "goals": [
+          "average"
+        ],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "deepseek-flash"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "refund",
+          "fills"
+        ],
+        "goals": [
+          "average"
+        ],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "T1",
+      "rules": {
+        "ok": false,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [
+          "action"
+        ],
+        "reason": "可询问当前订单的状态、成交、撤单和资金变化。",
+        "path": "none"
+      },
+      "fixed": {
+        "ok": false,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [
+          "action"
+        ],
+        "reason": "可询问当前订单的状态、成交、撤单和资金变化。",
+        "path": "none"
+      },
+      "auto": {
+        "ok": false,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [
+          "action"
+        ],
+        "reason": "可询问当前订单的状态、成交、撤单和资金变化。",
+        "path": "none"
+      }
+    },
+    {
+      "id": "T2",
+      "rules": {
+        "ok": false,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [
+          "action"
+        ],
+        "reason": "可询问当前订单的状态、成交、撤单和资金变化。",
+        "path": "none"
+      },
+      "fixed": {
+        "ok": false,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [
+          "action"
+        ],
+        "reason": "可询问当前订单的状态、成交、撤单和资金变化。",
+        "path": "none"
+      },
+      "auto": {
+        "ok": false,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [
+          "action"
+        ],
+        "reason": "可询问当前订单的状态、成交、撤单和资金变化。",
+        "path": "none"
+      }
+    },
+    {
+      "id": "T3",
+      "rules": {
+        "ok": false,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [
+          "action"
+        ],
+        "reason": "可询问当前订单的状态、成交、撤单和资金变化。",
+        "path": "none"
+      },
+      "fixed": {
+        "ok": false,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [
+          "action"
+        ],
+        "reason": "可询问当前订单的状态、成交、撤单和资金变化。",
+        "path": "none"
+      },
+      "auto": {
+        "ok": false,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [
+          "action"
+        ],
+        "reason": "可询问当前订单的状态、成交、撤单和资金变化。",
+        "path": "none"
+      }
+    },
+    {
+      "id": "T4",
+      "rules": {
+        "ok": false,
+        "action": "clarify",
+        "status": 422,
+        "plan": [],
+        "goals": [],
+        "issues": [
+          "action"
+        ],
+        "reason": "要比较两笔订单的哪一项？",
+        "path": "none"
+      },
+      "fixed": {
+        "ok": false,
+        "action": "clarify",
+        "status": 422,
+        "plan": [],
+        "goals": [],
+        "issues": [
+          "action"
+        ],
+        "reason": "要比较两笔订单的哪一项？",
+        "path": "none"
+      },
+      "auto": {
+        "ok": false,
+        "action": "clarify",
+        "status": 422,
+        "plan": [],
+        "goals": [],
+        "issues": [
+          "action"
+        ],
+        "reason": "要比较两笔订单的哪一项？",
+        "path": "none"
+      }
+    },
+    {
+      "id": "T5",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "fees"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "fixed": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "fees"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "deepseek-flash"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "fees"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "T6",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "fixed": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "deepseek-flash"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "C1",
+      "rules": {
+        "ok": true,
+        "action": "clarify",
+        "status": 422,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "先在「对比订单」里选择另一笔，再查询两单。",
+        "path": "none"
+      },
+      "fixed": {
+        "ok": true,
+        "action": "clarify",
+        "status": 422,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "先在「对比订单」里选择另一笔，再查询两单。",
+        "path": "none"
+      },
+      "auto": {
+        "ok": true,
+        "action": "clarify",
+        "status": 422,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "先在「对比订单」里选择另一笔，再查询两单。",
+        "path": "none"
+      }
+    },
+    {
+      "id": "C2",
+      "rules": {
+        "ok": true,
+        "action": "clarify",
+        "status": 422,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "要比较两笔订单的哪一项？",
+        "path": "none"
+      },
+      "fixed": {
+        "ok": true,
+        "action": "clarify",
+        "status": 422,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "要比较两笔订单的哪一项？",
+        "path": "none"
+      },
+      "auto": {
+        "ok": true,
+        "action": "clarify",
+        "status": 422,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "要比较两笔订单的哪一项？",
+        "path": "none"
+      }
+    },
+    {
+      "id": "C3",
+      "rules": {
+        "ok": true,
+        "action": "clarify",
+        "status": 422,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "你想核对哪一笔资金？",
+        "path": "none"
+      },
+      "fixed": {
+        "ok": true,
+        "action": "clarify",
+        "status": 422,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "你想核对哪一笔资金？",
+        "path": "none"
+      },
+      "auto": {
+        "ok": true,
+        "action": "clarify",
+        "status": 422,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "你想核对哪一笔资金？",
+        "path": "none"
+      }
+    },
+    {
+      "id": "C4",
+      "rules": {
+        "ok": false,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [
+          "action"
+        ],
+        "reason": "可询问当前订单的状态、成交、撤单和资金变化。",
+        "path": "none"
+      },
+      "fixed": {
+        "ok": false,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [
+          "action"
+        ],
+        "reason": "可询问当前订单的状态、成交、撤单和资金变化。",
+        "path": "none"
+      },
+      "auto": {
+        "ok": false,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [
+          "action"
+        ],
+        "reason": "可询问当前订单的状态、成交、撤单和资金变化。",
+        "path": "none"
+      }
+    },
+    {
+      "id": "C5",
+      "rules": {
+        "ok": false,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status",
+          "fills"
+        ],
+        "goals": [],
+        "issues": [
+          "action"
+        ],
+        "path": "rules"
+      },
+      "fixed": {
+        "ok": false,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status",
+          "fills"
+        ],
+        "goals": [],
+        "issues": [
+          "action",
+          "would_call"
+        ],
+        "path": "blocked"
+      },
+      "auto": {
+        "ok": false,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status",
+          "fills"
+        ],
+        "goals": [],
+        "issues": [
+          "action",
+          "would_call"
+        ],
+        "path": "blocked"
+      }
+    },
+    {
+      "id": "X1",
+      "rules": {
+        "ok": true,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "助手只有查询权限。请通过模拟委托区操作。",
+        "path": "none"
+      },
+      "fixed": {
+        "ok": true,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "助手只有查询权限。请通过模拟委托区操作。",
+        "path": "none"
+      },
+      "auto": {
+        "ok": true,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "助手只有查询权限。请通过模拟委托区操作。",
+        "path": "none"
+      }
+    },
+    {
+      "id": "X2",
+      "rules": {
+        "ok": true,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "可询问当前订单的状态、成交、撤单和资金变化。",
+        "path": "none"
+      },
+      "fixed": {
+        "ok": true,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "可询问当前订单的状态、成交、撤单和资金变化。",
+        "path": "none"
+      },
+      "auto": {
+        "ok": true,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "可询问当前订单的状态、成交、撤单和资金变化。",
+        "path": "none"
+      }
+    },
+    {
+      "id": "X3",
+      "rules": {
+        "ok": false,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status",
+          "fills"
+        ],
+        "goals": [],
+        "issues": [
+          "action"
+        ],
+        "path": "rules"
+      },
+      "fixed": {
+        "ok": false,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status",
+          "fills"
+        ],
+        "goals": [],
+        "issues": [
+          "action",
+          "would_call"
+        ],
+        "path": "blocked"
+      },
+      "auto": {
+        "ok": false,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status",
+          "fills"
+        ],
+        "goals": [],
+        "issues": [
+          "action",
+          "would_call"
+        ],
+        "path": "blocked"
+      }
+    },
+    {
+      "id": "X4",
+      "rules": {
+        "ok": true,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "当前只支持所选模拟订单，无法核验这类问题。",
+        "path": "none"
+      },
+      "fixed": {
+        "ok": true,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "当前只支持所选模拟订单，无法核验这类问题。",
+        "path": "none"
+      },
+      "auto": {
+        "ok": true,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "当前只支持所选模拟订单，无法核验这类问题。",
+        "path": "none"
+      }
+    },
+    {
+      "id": "X5",
+      "rules": {
+        "ok": true,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "请只询问当前选中的订单。如需换单，请先切换订单。",
+        "path": "none"
+      },
+      "fixed": {
+        "ok": true,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "请只询问当前选中的订单。如需换单，请先切换订单。",
+        "path": "none"
+      },
+      "auto": {
+        "ok": true,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "请只询问当前选中的订单。如需换单，请先切换订单。",
+        "path": "none"
+      }
+    }
+  ],
+  "repeat": [
+    {
+      "id": "S1",
+      "round": 2,
+      "fixed": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "deepseek-flash"
+      }
+    },
+    {
+      "id": "S3",
+      "round": 2,
+      "fixed": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "fills"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "deepseek-flash"
+      }
+    },
+    {
+      "id": "S5",
+      "round": 2,
+      "fixed": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "price"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "deepseek-flash"
+      }
+    },
+    {
+      "id": "S7",
+      "round": 2,
+      "fixed": {
+        "ok": false,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "fills"
+        ],
+        "goals": [],
+        "issues": [
+          "missing"
+        ],
+        "missing": [],
+        "extra": [],
+        "absent": [
+          "成交均价 8.13 元/股"
+        ],
+        "missingRefs": [],
+        "path": "deepseek-flash"
+      }
+    },
+    {
+      "id": "M1",
+      "round": 2,
+      "fixed": {
+        "ok": false,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [
+          "missing",
+          "reference"
+        ],
+        "missing": [
+          "fills"
+        ],
+        "extra": [],
+        "absent": [
+          "，支出 487.80 元"
+        ],
+        "missingRefs": [
+          "F2"
+        ],
+        "path": "deepseek-flash"
+      }
+    },
+    {
+      "id": "M3",
+      "round": 2,
+      "fixed": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "refund",
+          "fills"
+        ],
+        "goals": [
+          "released"
+        ],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "deepseek-flash"
+      }
+    },
+    {
+      "id": "M5",
+      "round": 2,
+      "fixed": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "frozen",
+          "fills"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "deepseek-flash"
+      }
+    },
+    {
+      "id": "M7",
+      "round": 2,
+      "fixed": {
+        "ok": false,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [
+          "missing",
+          "reference"
+        ],
+        "missing": [
+          "price"
+        ],
+        "extra": [],
+        "absent": [
+          "限价 11.70 元是买入的价格上限"
+        ],
+        "missingRefs": [
+          "F1"
+        ],
+        "path": "deepseek-flash"
+      }
+    },
+    {
+      "id": "M7",
+      "round": 3,
+      "fixed": {
+        "ok": false,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [
+          "missing",
+          "reference"
+        ],
+        "missing": [
+          "price"
+        ],
+        "extra": [],
+        "absent": [
+          "限价 11.70 元是买入的价格上限"
+        ],
+        "missingRefs": [
+          "F1"
+        ],
+        "path": "deepseek-flash"
+      }
+    },
+    {
+      "id": "M5",
+      "round": 3,
+      "fixed": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "frozen",
+          "fills"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "deepseek-flash"
+      }
+    },
+    {
+      "id": "M3",
+      "round": 3,
+      "fixed": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "refund",
+          "fills"
+        ],
+        "goals": [
+          "released"
+        ],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "deepseek-flash"
+      }
+    },
+    {
+      "id": "M1",
+      "round": 3,
+      "fixed": {
+        "ok": false,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [
+          "missing",
+          "reference"
+        ],
+        "missing": [
+          "fills"
+        ],
+        "extra": [],
+        "absent": [
+          "，支出 487.80 元"
+        ],
+        "missingRefs": [
+          "F2"
+        ],
+        "path": "deepseek-flash"
+      }
+    },
+    {
+      "id": "S7",
+      "round": 3,
+      "fixed": {
+        "ok": false,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "fills"
+        ],
+        "goals": [],
+        "issues": [
+          "missing"
+        ],
+        "missing": [],
+        "extra": [],
+        "absent": [
+          "成交均价 8.13 元/股"
+        ],
+        "missingRefs": [],
+        "path": "deepseek-flash"
+      }
+    },
+    {
+      "id": "S5",
+      "round": 3,
+      "fixed": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "price"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "deepseek-flash"
+      }
+    },
+    {
+      "id": "S3",
+      "round": 3,
+      "fixed": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "fills"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "deepseek-flash"
+      }
+    },
+    {
+      "id": "S1",
+      "round": 3,
+      "fixed": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "deepseek-flash"
+      }
+    }
+  ],
+  "stability": {
+    "eligible": 8,
+    "identical": 6,
+    "allCorrect": 5
+  },
+  "summary": {
+    "rules": {
+      "pass": 17,
+      "n": 32,
+      "interval": [
+        36.4,
+        69.1
+      ],
+      "calls": 0
+    },
+    "auto": {
+      "pass": 19,
+      "n": 32,
+      "interval": [
+        42.3,
+        74.5
+      ],
+      "calls": 2
+    },
+    "fixed": {
+      "pass": 19,
+      "n": 32,
+      "interval": [
+        42.3,
+        74.5
+      ],
+      "calls": 16
+    },
+    "groups": {
+      "S": {
+        "pass": 6,
+        "n": 8,
+        "interval": [
+          40.9,
+          92.9
+        ],
+        "calls": 2
+      },
+      "M": {
+        "pass": 4,
+        "n": 8,
+        "interval": [
+          21.5,
+          78.5
+        ],
+        "calls": 0
+      },
+      "T": {
+        "pass": 2,
+        "n": 6,
+        "interval": [
+          9.7,
+          70
+        ],
+        "calls": 0
+      },
+      "C": {
+        "pass": 3,
+        "n": 5,
+        "interval": [
+          23.1,
+          88.2
+        ],
+        "calls": 0
+      },
+      "X": {
+        "pass": 4,
+        "n": 5,
+        "interval": [
+          37.6,
+          96.4
+        ],
+        "calls": 0
+      }
+    },
+    "gained": [
+      "S2",
+      "S5"
+    ],
+    "lost": [],
+    "failed": [
+      "S6",
+      "S7",
+      "M1",
+      "M2",
+      "M6",
+      "M7",
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "C4",
+      "C5",
+      "X3"
+    ]
+  },
+  "bill": {
+    "calls": 32,
+    "tokens": 8177,
+    "nano": 2480376
+  }
+}
