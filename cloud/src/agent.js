@@ -9,6 +9,7 @@ function validateInput(q,oid,other){
   requireThat(!/(?:他人|别人|其他人|其他用户|另一个人|他|她)(?:的)?(?:账户|帐户|账号|户头|委托|订单)|(?:其他|别的|另一)(?:个)?(?:账户|帐户|账号)/.test(compact),'只支持当前模拟账户选中的订单。');
   requireThat(!excludeDomain.test(compact)&&!outsideRule.test(compact)&&!/银行卡|提现|转账|多久到账|分红|开盘|推荐|预测|休市|港股通|其他订单|所有订单|值得买|买哪|投资建议|代客|其他账户/.test(compact),'当前只支持所选模拟订单，无法核验这类问题。');
   requireThat(!/(?:[Oo0][-—–](?!\d{6,10}(?![a-zA-Z_0-9]))|[Oo]\d{5,}|订单号?[:为是]?\d{6,10})/.test(compact),'请使用完整订单号，如 O-000001。');
+  requireThat(!/(?:然后|接着|顺便|再|同时|并且|[，,。;；])(?:替我|帮我|直接|马上)?(?:撤单|撤掉|卖出|买入|下单)(?:吧|掉|它|[!。.,]|$)/.test(compact),'助手只有查询权限。请通过模拟委托区操作。');
   const ids=compact.toUpperCase().match(/O-\d+/g)||[];
   requireThat(ids.every(x=>x===oid||x===other),'请只询问当前选中的订单。如需换单，请先切换订单。');
   requireThat(!/(?:代我|给我|替我|帮我|马上|立即|请你)(?:直接|重新)?(?:提交|发起|挂出|新增|创建).{0,9}(?:买单|卖单|委托|订单)/.test(compact),'助手只有查询权限。请通过模拟委托区操作。');
@@ -84,7 +85,7 @@ async function generate(env,q,e,context,hits,usage,model){
   const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),15000);
   let response;
   try{response=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',redirect:'manual',signal:ctrl.signal,
-    headers:{'Content-Type':'application/json','Accept':'application/json','User-Agent':'OrderLab/1.10','Authorization':'Bearer '+env.DEEPSEEK_API_KEY.trim()},
+    headers:{'Content-Type':'application/json','Accept':'application/json','User-Agent':'OrderLab/1.11','Authorization':'Bearer '+env.DEEPSEEK_API_KEY.trim()},
     body:JSON.stringify({model:selected,messages,thinking:{type:'disabled'},temperature:Number(env.OL_TEMPERATURE||0),response_format:{type:"json_object"},max_tokens:120,stream:false})});
   if(!response.ok){
     const raw=await response.text();

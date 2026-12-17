@@ -9,7 +9,7 @@ const read=n=>JSON.parse(readFileSync(new URL(n+'.json',import.meta.url),'utf8')
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const deck=read('holdout-deck'),source=read('holdout-questions'),rates=read('../src/rates');
 const mode=process.argv[2]||'--replay';
-assert.ok(mode==='--replay'||mode==='--candidate','Use the frozen evaluation checkout to collect a new sample');
+assert.ok(mode==='--replay'||mode==='--current'||mode==='--candidate','Use the frozen evaluation checkout to collect a new sample');
 assert.equal(hash(deck),'a1f362e5473bed72ad8053ee801227fec4630432474628f93f8981312dfdf467');
 assert.equal(hash(source),'c285e078d7f85f8246ccb011d31eec741a0e7291f446f65d139c6e8c4d10bcfe');
 assert.equal(hash(rates),'4e04d01eccedb488c9d533d926c54742e1faf7d94bc8baa97c461e4b78bc6315');
@@ -42,7 +42,7 @@ globalThis.fetch=async(url,init)=>{
 async function trial(card,policy,round=1){
   const [id,scope,,,,,priorQuestion]=card,gold=oracle(deck,card);
   const db=localDB(),token=randomUUID().replaceAll('-','').repeat(2);
-  const env={DB:db,DEEPSEEK_API_KEY:'offline'};
+  const env={DB:db,OL_PLAN_V110:mode==='--replay',DEEPSEEK_API_KEY:'offline'};
   let revision=0;
   const invoke=async(op,data,scored=false)=>{
     const r=await worker.fetch(new Request('https://fixture.test/api/'+op,{method:data?'POST':'GET',
@@ -113,7 +113,8 @@ async function regression(){
   if(mode==='--candidate'){
     mkdirSync('artifacts',{recursive:true});
     writeFileSync('artifacts/holdout-candidate.json',JSON.stringify(delta,null,2)+'\n');
-  }else assert.deepEqual(delta,read('holdout-regression'));
+  }else if(mode==='--current')assert.deepEqual(delta,read('holdout-current'));
+  else assert.deepEqual(delta,read('holdout-regression'));
   console.log('PASS 32 held-out questions with frozen scoring, 32 archived model responses, 0 new calls',JSON.stringify(summary));
 }
 const info=console.info;

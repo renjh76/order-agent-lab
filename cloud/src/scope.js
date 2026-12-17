@@ -18,7 +18,7 @@ function topicScope(question){
   const positive=excluded.length?kept.join(','):text;
   const skip=excluded.map(expandQuestion).join(' ');
   const suppressed=new Set(features.filter(([,re])=>re.test(skip)&&!re.test(positive)).map(([id])=>id));
-  return {text,positive,excluded:excluded.length,suppressed,outside};
+  return {text,positive,excluded:excluded.length,suppressed,skip,outside};
 }
 // Preserve independent order facts (e.g. quantities), while resolving explicit rule-only questions.
 function scopePlan(expanded,inferFill=true){

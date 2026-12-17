@@ -11,7 +11,7 @@ const db=localDB(),env={DB:db,DEEPSEEK_API_KEY:'mock-provider'};
 const realNow=Date.now,realFetch=globalThis.fetch,info=console.info;
 let tick=Date.UTC(2026,11,16,6,30),calls=0,behavior='valid',owner='a'.repeat(64);
 const logs=[],traceIds=new Set();
-const ask=(extra={})=>({revision:1,request_id:randomUUID(),question:'这笔委托最多肯为每一股出几块钱？',order_id:'O-000001',live:true,routing:'auto',...extra});
+const ask=(extra={})=>({revision:1,request_id:randomUUID(),question:'这笔委托我愿意出到几块钱？',order_id:'O-000001',live:true,routing:'auto',...extra});
 const request=async(op,body,status=200)=>{
   tick+=17000;
   const res=await worker.fetch(new Request('https://fixture.test/api/'+op,{method:body?'POST':'GET',
@@ -70,7 +70,7 @@ try{
   await request('ask',ask());
   assert.match(logs.at(-1).provider_reason,/^provider_503/);
   behavior='timeout';
-  await request('ask',ask({question:'这笔订单里多少钱暂时动不了？另外平台收服务费吗？',routing:'adaptive'}));
+  await request('ask',ask({question:'这笔订单哪些钱还不让碰？另外平台还要扣一笔吗？',routing:'adaptive'}));
   assert.equal(logs.at(-1).route.selected,'deepseek-v4-pro');
   assert.equal(logs.at(-1).provider_reason,'timeout');assert.equal(logs.at(-1).actual,'rules');
   assert.equal(logs.at(-1).http,200);assert.equal(logs.at(-1).outcome,'degraded');

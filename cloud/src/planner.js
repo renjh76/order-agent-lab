@@ -37,7 +37,7 @@ function decompose(q,inferFill=true){
   if(inferFill&&!plan.length&&/成交/.test(q))plan.push('status','fills');
   return plan;
 }
-function inspectQuestion(body,lab,archive=false){
+function inspectQuestion(body,lab,archive=false,compound=false){
   const {order_id:oid,compare_order_id:other,question}=body;
   const original=validateInput(question,oid,other);
   const focus=archive?null:topicScope(original);
@@ -47,17 +47,18 @@ function inspectQuestion(body,lab,archive=false){
     requireThat(typeof other==='string'&&/^O-\d{6,10}$/.test(other)&&other!==oid,'请选择两笔不同的订单。');
     selectOrder(lab,other);
   }
-  const calculations=archive?[]:requestedCalculations(q);
+  const spec=compound&&!isRepeat(q)?compileIntents(focus):null;
+  const calculations=archive?[]:spec?.goals??requestedCalculations(q);
   if((calculations.length&&focus?.suppressed.has('F2'))||
       (calculations.includes('released')&&focus?.suppressed.has('C2'))||
       (calculations.includes('allocation')&&focus?.suppressed.has('K2')))
     clarify('所选计算需要刚才排除的依据，请确认核对范围。',['只看撤单退款','只看成交价差','核对全部冻结资金去向']);
-  if(focus?.excluded&&!scopePlan(expandQuestion(q)).length&&!calculations.length)
+  if(focus?.excluded&&!spec?.required.length&&!scopePlan(expandQuestion(q)).length&&!calculations.length)
     clarify('请说明还需要核对哪一项。',['查看订单状态','查询成交支出','核对账户余额']);
   const scope=q.replace(/(?:两笔|第二笔|另一笔|哪一?笔)(?:成交|流水|退款|支出明细)/g,'明细');
   const wantsTwo=/两笔|两单|两个订单|这俩|对比|比较|另一笔|另(?:外)?一(?:张)?单|第二笔|上一单|哪一?笔|两张/.test(scope);
   if(wantsTwo&&!other)clarify('先在「对比订单」里选择另一笔，再查询两单。',['比较两单的成交支出和剩余冻结','比较两单的状态']);
-  if(!isRepeat(q)&&!calculations.length&&!(archive?decompose:scopePlan)(expandQuestion(q)).length){
+  if(!isRepeat(q)&&!spec?.required.length&&!calculations.length&&!(archive?decompose:scopePlan)(expandQuestion(q)).length){
     if(other&&/加起来|合计|一共|两笔|两单|比较|对比/.test(q))
       clarify('要比较两笔订单的哪一项？',['两单合计成交支出','两单合计冻结金额','两单合计成交股数']);
     if(/那笔钱|这笔钱|那部分|那点钱|那笔款|那笔金额|这笔款|那.{1,3}[毛角块元].{0,8}(能用|可用|退回)/.test(q))
@@ -116,7 +117,7 @@ async function assistant(env,lab,body,ctx){
   const start=ctx.now,context=ctx.context,steps=ctx.steps,events=[];
   const stage=(name,state)=>span(ctx.sample,name,state);
   stage('decompose');
-  const task=plannerTask(q,context,env.OL_RAG_V14,env.OL_PLAN_V16);
+  const task=plannerTask(q,context,env.OL_RAG_V14,env.OL_PLAN_V16,env.OL_PLAN_V110);
   const {scope,normalized,expanded,required,goals}=task;
   const handoffs=[];
   const report=(agent,work,detail)=>handoffs.push({agent,work,detail});
@@ -151,14 +152,16 @@ async function assistant(env,lab,body,ctx){
   const lookup=refs=>call('lookup_rule',{ids:refs.map(r=>r.id)},()=>({
     rule_id:refs[0].rule_id,text:refs.map(r=>'['+r.id+'] '+r.text).join(' ')
   }));
-  const mission=Object.freeze({revision:lab.ledger.length,ids:Object.freeze(ids),goals:Object.freeze(goals),
+  const graph=task.direct?taskGraph(task,plan):null;
+  const orderedGoals=graph?graph.map(n=>n.key).filter(key=>objectives.includes(key)):goals;
+  const mission=Object.freeze({revision:lab.ledger.length,ids:Object.freeze(ids),goals:Object.freeze(orderedGoals),
     required:Object.freeze(required),plan:Object.freeze(plan)});
   let refs=ruleAgent(task,orders,hits,plan);
   lookup(refs);
   stage('ledger');
   const {snapshots,summary}=ledgerAgent(lab,ids,orders,plan,call);
   report('ledger','read','读取 '+ids.length+' 笔订单 · 账本版本 '+mission.revision);
-  let claims=ledgerClaims(goals,snapshots);
+  let claims=ledgerClaims(mission.goals,snapshots);
   // Test adapter is supplied only by the local runner. HTTP input cannot set this function.
   const harness=typeof env.OL_TEAM_LAB==='function'?env.OL_TEAM_LAB:null;
   let review,rounds=0;
@@ -187,23 +190,28 @@ async function assistant(env,lab,body,ctx){
       report('retrieval','repair','补查规则 '+review.missingRules.join('、'));
     }
     if(review.missingFacts.length){
-      claims=ledgerClaims(goals,snapshots);
+      claims=ledgerClaims(mission.goals,snapshots);
       report('ledger','repair','重新计算 '+review.missingFacts.length+' 项');
     }
   }
   requireThat(calls<=1&&(review?.ok===true||(harness&&review===undefined)),'协作流程未通过核验。',409);
   stage('compose');
   report('supervisor','finish','复核 '+(review?rounds:0)+' 轮 · 模型请求 '+calls+' 次');
+  const coverage=graph&&review?.ok?checkedDelivery(graph,plan,claims,snapshots,events,refs,scope.suppressed,
+    typeof env.OL_DELIVERY_LAB==='function'?env.OL_DELIVERY_LAB:null):null;
+  if(coverage)report('critic','coverage','核验项覆盖 '+graph.length+' / '+graph.length+
+    (coverage.repaired.length?' · 本地补全 '+coverage.repaired.length+' 项':''));
   const parts=[],each=other?plan.filter(k=>!['balance','fees'].includes(k)):plan;
-  if(goals.length)parts.push(renderClaims(claims,orders));
+  if(goals.length)parts.push(coverage?coverage.computed:renderClaims(claims,orders));
   let comparison;
   if(other){
     comparison={order_id:other,evidence:snapshots[1],...summary};
     const summaryText=comparisonText(plan,summary);
     if(summaryText)parts.push(summaryText);
   }
-  if(each.length)for(const e of snapshots)parts.push((other?e.order.order_id+' · '+e.order.symbol+'\n':'')+explain(e,each,scope?.suppressed));
-  if(other){
+  if(coverage)parts.push(...coverage.blocks);
+  else if(each.length)for(const e of snapshots)parts.push((other?e.order.order_id+' · '+e.order.symbol+'\n':'')+explain(e,each,scope?.suppressed));
+  if(other&&!coverage){
     const common=plan.filter(k=>!each.includes(k));
     if(common.length)parts.push(explain(snapshots[0],common,scope?.suppressed));
   }
@@ -213,7 +221,7 @@ async function assistant(env,lab,body,ctx){
   return {run_id:rid,schema_version:2,simulation:true,status:'ok',order_id:oid,compare_order_id:other,question:q,
     started_at:new Date(start).toISOString(),completed_at:new Date().toISOString(),
     result:{status:'ok',answer:parts.join('\n\n'),mode,plan,raw_plan:rawPlan,usage,routing,comparison,
-      derived:claims,collaboration:{handoffs,goals,rounds:review?rounds:0,approved:!!review?.ok,checked:review?.checked||0},
+      derived:claims,execution:coverage?{tasks:graph,repaired:coverage.repaired}:undefined,collaboration:{handoffs,goals,rounds:review?rounds:0,approved:!!review?.ok,checked:review?.checked||0},
       context:{inherited:context.inherited,revision_changed:context.revision_changed},steps,
       rules:refs,retrieval:scope?{method:'scoped',expanded:expanded!==scope.positive,candidates,
         selected:hits.map(h=>h.id),limit:result.limit,excluded:scope.excluded,supplements:refs.filter(r=>r.score==null).map(r=>r.id)}:

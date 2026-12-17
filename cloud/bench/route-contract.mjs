@@ -7,8 +7,8 @@ import {localDB} from '../sqlite.mjs';
 const db=localDB(),env={DB:db,DEEPSEEK_API_KEY:'mock-only'};
 const flash='deepseek-flash',pro='deepseek-v4-pro',calls=[];
 let behavior='ok',user='a'.repeat(64);
-const compound='买这笔股票还要另付服务费吗？下完这笔委托有多少钱还不能动用？';
-const implicit='我下了这笔委托，平台还会收服务费吗？';
+const compound='这笔订单平台还要扣一笔吗？另外这笔委托哪些钱还不让碰？';
+const implicit='我下了这笔委托，平台还会多扣一笔吗？';
 globalThis.fetch=async(url,init)=>{
   const p=JSON.parse(init.body);calls.push(p.model);
   assert.equal(url,'https://api.deepseek.com/chat/completions');

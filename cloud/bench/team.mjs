@@ -40,7 +40,7 @@ async function setup(arm){
     return {status:res.status,value,ms:performance.now()-start};
   };
   const version=(await invoke('ready')).value.version;
-  assert.equal(version,arm==='original'?'1.5.0':'1.10.0');
+  assert.equal(version,arm==='original'?'1.5.0':'1.11.0');
   const mutate=async(op,payload)=>{
     const res=await invoke(op,{request_id:randomUUID(),revision,...payload});
     assert.equal(res.status,200);
@@ -182,7 +182,7 @@ try{
   const single=await faulty('single'),team=await faulty('team');
   assert.equal(calls,0);
   await contract();
-  const report={sha,version:'1.10.0',node:process.version,measuredAt:new Date().toISOString(),rounds,summary,single,team};
+  const report={sha,version:'1.11.0',node:process.version,measuredAt:new Date().toISOString(),rounds,summary,single,team};
   assert.ok(summary.filter(x=>x.arm!=='original').every(x=>x.passed===24));
   assert.ok(summary.every(x=>x.calls===0&&x.tokens===0));
   if(measure)writeFileSync(url('team-results.json'),JSON.stringify(report,null,2)+'\n');

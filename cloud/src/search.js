@@ -46,7 +46,8 @@ const isRepeat=q=>!!refreshIntent(q)||/^(?:再核对一次|重新核对|再算�
 async function resolve(ctx,body,revision){
   const {question:q,order_id:oid,previous_run_id:prior}=body;
   const compact=q.replace(/\s/g,'');
-  const inherited=isRepeat(q)||/^(那|那么|这笔|它|刚才那笔)/.test(compact)&&/呢|现在|还剩|另外|这部分|还是/.test(compact);
+  const append=addsToLast(compact);
+  const inherited=append||isRepeat(q)||/^(那|那么|这笔|它|刚才那笔)/.test(compact)&&/呢|现在|还剩|另外|这部分|还是/.test(compact);
   const historyNeeded=isRepeat(q)||/刚才那笔|上一笔|上次那单/.test(compact);
   let focus=null;
   if((inherited||historyNeeded)&&typeof prior==='string'&&/^[a-zA-Z0-9-]{12,64}$/.test(prior)){
@@ -57,12 +58,13 @@ async function resolve(ctx,body,revision){
         goals:Object.keys(old.result.derived||{}).filter(k=>objectives.includes(k))};
     }
   }
+  if(append&&!focus)needFocus();
   const refresh=refreshIntent(q);
   if(refresh&&(!focus||(refresh==='number'&&(focus.goals.length>1||focus.sections.length>1))))
     clarify('请先明确要重新核验的项目。',['查询成交均价','查询成交股数','查询剩余冻结金额']);
   requireThat(!historyNeeded||focus,'请先在相同的订单范围内提出具体问题。追问上下文保留 5 分钟。');
   const resolved=isRepeat(q)?focus.sections.map(k=>meaning[k]).join('，'):q;
-  return {resolved,previousGoals:focus?.goals||[],previous:focus?.sections||[],inherited:!!focus,revision_changed:!!focus&&focus.revision!==revision};
+  return {resolved,append,previousGoals:focus?.goals||[],previous:focus?.sections||[],inherited:!!focus,revision_changed:!!focus&&focus.revision!==revision};
 }
 // Similarity is only a candidate signal. Verify the event and requested topic before citation.
 function applicable(q,hits,order){

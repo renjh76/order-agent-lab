@@ -11,11 +11,15 @@ function requestedCalculations(question){
   const average=/(?:成交|买入|加权)?均价|平均(?:每股|成交价|买入价)|每股平均|一股平均|平均一股/.test(q);
   return objectives.filter(k=>({released:released||allocation,allocation,average})[k]);
 }
-function plannerTask(q,context,archive,legacyFill=false){
+function plannerTask(q,context,archive,legacyFill=false,legacyPlan=false){
   const normalized=context.resolved.normalize('NFKC').replace(/\s/g,'');
   const scope=archive?null:topicScope(normalized);
   const expanded=expandQuestion(scope?.positive??normalized);
   const repeated=isRepeat(q);
+  if(!archive&&!legacyFill&&!legacyPlan){
+    const intent=repeated?{required:[...context.previous],goals:[...context.previousGoals],direct:[],previous:[...context.previous,...context.previousGoals]}:compileIntents(scope,context);
+    return {normalized,scope,expanded,...intent};
+  }
   const goals=archive?[]:repeated?context.previousGoals:requestedCalculations(scope.positive);
   // A concrete computation already determines the tools. Avoid turning "成交均价"
   // into a status query that gets inherited by every subsequent turn.
@@ -57,17 +61,19 @@ function ledgerClaims(goals,snapshots){
   // Compute from order totals in cents. Critic uses a separate event-by-event path.
   const sum=f=>snapshots.reduce((s,e)=>s+f(e.order),0);
   const values={};
-  if(goals.includes('released')){
-    const improved=sum(o=>cents(o.price_improvement_released)),refund=sum(o=>cents(o.cancel_released));
-    values.released={improved:money(improved),refund:money(refund),total:money(improved+refund)};
-  }
-  if(goals.includes('allocation')){
-    values.allocation={initial:money(sum(o=>o.quantity*price(o.limit_price))),spent:money(sum(o=>cents(o.spent))),
-      reserved:money(sum(o=>cents(o.reserved))),released:values.released.total};
-  }
-  if(goals.includes('average')){
-    const spent=sum(o=>cents(o.spent)),quantity=sum(o=>o.filled_quantity);
-    values.average={spent:money(spent),quantity,price:quantity?money(Math.floor((2*spent+quantity)/(2*quantity))):null};
+  for(const goal of goals){
+    if(goal==='released'){
+      const improved=sum(o=>cents(o.price_improvement_released)),refund=sum(o=>cents(o.cancel_released));
+      values.released={improved:money(improved),refund:money(refund),total:money(improved+refund)};
+    }
+    if(goal==='allocation'){
+      values.allocation={initial:money(sum(o=>o.quantity*price(o.limit_price))),spent:money(sum(o=>cents(o.spent))),
+        reserved:money(sum(o=>cents(o.reserved))),released:values.released.total};
+    }
+    if(goal==='average'){
+      const spent=sum(o=>cents(o.spent)),quantity=sum(o=>o.filled_quantity);
+      values.average={spent:money(spent),quantity,price:quantity?money(Math.floor((2*spent+quantity)/(2*quantity))):null};
+    }
   }
   return values;
 }

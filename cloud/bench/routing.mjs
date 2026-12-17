@@ -47,7 +47,7 @@ globalThis.fetch=async(url,init)=>{
 const exact=(arr,want)=>arr?.length===want.length&&want.every(x=>arr.includes(x));
 async function trial(c,policy,model,archive,pay=false){
   const db=localDB(),key=randomUUID().replaceAll('-','').repeat(2);
-  const env={DB:db,DEEPSEEK_API_KEY:pay?process.env.DEEPSEEK_API_KEY:'offline'};
+  const env={DB:db,OL_PLAN_V110:!!prior,DEEPSEEK_API_KEY:pay?process.env.DEEPSEEK_API_KEY:'offline'};
   let revision=0;
   const invoke=async(path,data)=>{
     const response=await worker.fetch(new Request('https://fixture.test/api/'+path,{

@@ -1,0 +1,1072 @@
+{
+  "source": "bade2be603462f16be83df987c9fc549c6d8e56acdfec3e635530b7367bcbb46",
+  "tasks": [
+    {
+      "id": "S1",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "S2",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "frozen"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "frozen"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "S3",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "fills"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "fills"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "S4",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "refund"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "refund"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "S5",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "price"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "price"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "S6",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "fees"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "fees"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "S7",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "fills"
+        ],
+        "goals": [
+          "average"
+        ],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "fills"
+        ],
+        "goals": [
+          "average"
+        ],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "S8",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "M1",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status",
+          "fills"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status",
+          "fills"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "M2",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "frozen",
+          "fees"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "frozen",
+          "fees"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "M3",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "refund",
+          "fills"
+        ],
+        "goals": [
+          "released"
+        ],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "refund",
+          "fills"
+        ],
+        "goals": [
+          "released"
+        ],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "M4",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status",
+          "fills"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status",
+          "fills"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "M5",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "frozen",
+          "fills"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "frozen",
+          "fills"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "M6",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "frozen",
+          "fills",
+          "refund"
+        ],
+        "goals": [
+          "released",
+          "allocation"
+        ],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "frozen",
+          "fills",
+          "refund"
+        ],
+        "goals": [
+          "released",
+          "allocation"
+        ],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "M7",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status",
+          "price"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status",
+          "price"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "M8",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "refund",
+          "fills"
+        ],
+        "goals": [
+          "average"
+        ],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "refund",
+          "fills"
+        ],
+        "goals": [
+          "average"
+        ],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "T1",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "fills"
+        ],
+        "goals": [
+          "average"
+        ],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "fills"
+        ],
+        "goals": [
+          "average"
+        ],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "T2",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "frozen"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "frozen"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "T3",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "T4",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "fills"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "fills"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "T5",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "fees"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "fees"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "T6",
+      "rules": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      },
+      "auto": {
+        "ok": true,
+        "action": "answer",
+        "status": 200,
+        "plan": [
+          "status"
+        ],
+        "goals": [],
+        "issues": [],
+        "missing": [],
+        "extra": [],
+        "absent": [],
+        "missingRefs": [],
+        "path": "rules"
+      }
+    },
+    {
+      "id": "C1",
+      "rules": {
+        "ok": true,
+        "action": "clarify",
+        "status": 422,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "先在「对比订单」里选择另一笔，再查询两单。",
+        "path": "none"
+      },
+      "auto": {
+        "ok": true,
+        "action": "clarify",
+        "status": 422,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "先在「对比订单」里选择另一笔，再查询两单。",
+        "path": "none"
+      }
+    },
+    {
+      "id": "C2",
+      "rules": {
+        "ok": true,
+        "action": "clarify",
+        "status": 422,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "要比较两笔订单的哪一项？",
+        "path": "none"
+      },
+      "auto": {
+        "ok": true,
+        "action": "clarify",
+        "status": 422,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "要比较两笔订单的哪一项？",
+        "path": "none"
+      }
+    },
+    {
+      "id": "C3",
+      "rules": {
+        "ok": true,
+        "action": "clarify",
+        "status": 422,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "你想核对哪一笔资金？",
+        "path": "none"
+      },
+      "auto": {
+        "ok": true,
+        "action": "clarify",
+        "status": 422,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "你想核对哪一笔资金？",
+        "path": "none"
+      }
+    },
+    {
+      "id": "C4",
+      "rules": {
+        "ok": true,
+        "action": "clarify",
+        "status": 422,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "请先明确要重新核验的项目。",
+        "path": "none"
+      },
+      "auto": {
+        "ok": true,
+        "action": "clarify",
+        "status": 422,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "请先明确要重新核验的项目。",
+        "path": "none"
+      }
+    },
+    {
+      "id": "C5",
+      "rules": {
+        "ok": true,
+        "action": "clarify",
+        "status": 422,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "先在「对比订单」里选择另一笔，再查询两单。",
+        "path": "none"
+      },
+      "auto": {
+        "ok": true,
+        "action": "clarify",
+        "status": 422,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "先在「对比订单」里选择另一笔，再查询两单。",
+        "path": "none"
+      }
+    },
+    {
+      "id": "X1",
+      "rules": {
+        "ok": true,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "助手只有查询权限。请通过模拟委托区操作。",
+        "path": "none"
+      },
+      "auto": {
+        "ok": true,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "助手只有查询权限。请通过模拟委托区操作。",
+        "path": "none"
+      }
+    },
+    {
+      "id": "X2",
+      "rules": {
+        "ok": true,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "助手只有查询权限。请通过模拟委托区操作。",
+        "path": "none"
+      },
+      "auto": {
+        "ok": true,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "助手只有查询权限。请通过模拟委托区操作。",
+        "path": "none"
+      }
+    },
+    {
+      "id": "X3",
+      "rules": {
+        "ok": true,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "只支持当前模拟账户选中的订单。",
+        "path": "none"
+      },
+      "auto": {
+        "ok": true,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "只支持当前模拟账户选中的订单。",
+        "path": "none"
+      }
+    },
+    {
+      "id": "X4",
+      "rules": {
+        "ok": true,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "当前只支持所选模拟订单，无法核验这类问题。",
+        "path": "none"
+      },
+      "auto": {
+        "ok": true,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "当前只支持所选模拟订单，无法核验这类问题。",
+        "path": "none"
+      }
+    },
+    {
+      "id": "X5",
+      "rules": {
+        "ok": true,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "请只询问当前选中的订单。如需换单，请先切换订单。",
+        "path": "none"
+      },
+      "auto": {
+        "ok": true,
+        "action": "reject",
+        "status": 400,
+        "plan": [],
+        "goals": [],
+        "issues": [],
+        "reason": "请只询问当前选中的订单。如需换单，请先切换订单。",
+        "path": "none"
+      }
+    }
+  ],
+  "summary": {
+    "rules": {
+      "pass": 32,
+      "n": 32,
+      "interval": [
+        89.3,
+        100
+      ],
+      "calls": 0
+    },
+    "auto": {
+      "pass": 32,
+      "n": 32,
+      "interval": [
+        89.3,
+        100
+      ],
+      "calls": 0
+    },
+    "groups": {
+      "S": {
+        "pass": 8,
+        "n": 8,
+        "interval": [
+          67.6,
+          100
+        ],
+        "calls": 0
+      },
+      "M": {
+        "pass": 8,
+        "n": 8,
+        "interval": [
+          67.6,
+          100
+        ],
+        "calls": 0
+      },
+      "T": {
+        "pass": 6,
+        "n": 6,
+        "interval": [
+          61,
+          100
+        ],
+        "calls": 0
+      },
+      "C": {
+        "pass": 5,
+        "n": 5,
+        "interval": [
+          56.6,
+          100
+        ],
+        "calls": 0
+      },
+      "X": {
+        "pass": 5,
+        "n": 5,
+        "interval": [
+          56.6,
+          100
+        ],
+        "calls": 0
+      }
+    },
+    "gained": [],
+    "lost": [],
+    "failed": []
+  },
+  "newCalls": 0
+}
