@@ -22,7 +22,8 @@ function showTasks(execution){
   box.hidden=!execution?.tasks?.length;
   if(box.hidden)return;
   const label={...topicLabels,released:'合计释放',average:'成交均价',allocation:'资金去向'};
-  const origins={question:'本次提问',prior:'沿用上轮',dependency:'计算依据',supplement:'补充核验'};
+  const m=answer?.result.context?.memory;
+  const origins={question:m?.origin==='preference'&&m.edit==='keep'?'本机偏好':'本次提问',prior:m?.origin==='recall'?'回看原题':'沿用上轮',dependency:'计算依据',supplement:'补充核验'};
   const heading=mk('div');heading.append(mk('b','任务清单'),mk('span',execution.tasks.length+' 项已核验'));
   const list=mk('ol');
   for(const {key,source,after} of execution.tasks){
@@ -77,7 +78,7 @@ function showStrategy(){
     adaptive:'明确的问题使用规则。未识别主题时，单问用 Flash，包含多个问句时用成本较高的 Pro。',
     react:'Flash 逐步决定先查什么、怎样改查及最后核验哪些项。每问最多扣 3 次额度。',
     hybrid:'先在本地核实条件，再由 Flash 选择核验项。明确的普通问题不调用模型。',
-    fixed:'每次有效提问都请求 Flash。适合对照测试，明确的问题也消耗额度。'
+    fixed:'常规提问固定使用 Flash。回看指定轮次和调用偏好始终使用本地规则。'
   }[$('strategy').value]);
 }
 $('strategy').onchange=showStrategy;
@@ -132,6 +133,7 @@ function show(record){
   $('follow').hidden=!record;
   $('addPrompt').hidden=!record;
   showTasks(record?.result?.execution);
+  showThread(record);
   const flow=$('iteration'),loop=record?.result.iteration;
   flow.replaceChildren();flow.hidden=!loop;
   if(loop){
@@ -140,8 +142,8 @@ function show(record){
     for(const [i,t] of loop.turns.entries())flow.append(mk('p',(i+1)+'　'+stepText(t)));
     flow.append(a);
   }
-  $('context').hidden=!record?.result.context?.inherited;
-  if(record?.result.context?.inherited)txt('context',record.result.context.revision_changed?'已按新的账本重新核验':'沿用原话题并重新核验');
+  const contextNote=memoryNote(record?.result.context);
+  $('context').hidden=!contextNote;txt('context',contextNote);
   if(!record)return;
   const r=record.result,e=r.evidence,stale=e.revision!==db.revision;
   describeRouting(r);
@@ -151,7 +153,7 @@ function show(record){
   txt('reply',(stale?'历史快照，账本已更新。\n':'')+(r.reason?r.reason+'，已改用规则核验。\n':'')+r.answer);
   const list=$('evidence');list.replaceChildren();
   timeline(r,list);
-  if(r.context?.inherited)list.append(mk('p',r.context.revision_changed?'沿用上一轮话题，已重新读取变化后的账本。':'沿用相同订单范围最近五分钟内的话题。'));
+  if(contextNote)list.append(mk('p',contextNote));
   if(r.retrieval?.method==='scoped'){
     const {selected,excluded,supplements,limit,expanded}=r.retrieval;
     const info=mk('div');info.className='ruleTrace';
@@ -269,10 +271,16 @@ async function run(fn){
 async function act(path,data={},repeat=false){
   if(pending&&!repeat)throw Object.assign(Error('请先确认上一次请求'),{known:false});
   const body=repeat?data:{...data,request_id:crypto.randomUUID(),revision:db.revision};
-  if(!repeat&&path==='ask'&&answer?.order_id===data.order_id)body.previous_run_id=answer.run_id;
+  if(!repeat&&path==='ask'){
+    if(answer?.order_id===data.order_id&&(answer.compare_order_id||'')===(data.compare_order_id||''))body.previous_run_id=answer.run_id;
+    if(/^请?按(?:我(?:的)?|已保存的|常用)?偏好/.test(data.question.normalize('NFKC').replace(/\s/g,''))){
+      const pref=readPreference();
+      if(pref)body.preference=pref;
+    }
+  }
   const p={path,body};remember(p);
   const res=await api(path,body);remember(null);
-  if(path==='reset'){sessionStorage.removeItem('ol.peer');peer='';$('question').value='';localStorage.removeItem('ol.selected');await load();return}
+  if(path==='reset'){clearPreference();sessionStorage.removeItem('ol.peer');peer='';$('question').value='';localStorage.removeItem('ol.selected');await load();return}
   db=res.state;
   if(path==='ask'){oid=body.order_id;peer=body.compare_order_id||'';render();show(res.record);$('answer').scrollIntoView({block:'nearest'});return}
   choose(res.order_id);if(res.replayed)toast('已恢复原结果，没有重复记账');
@@ -282,7 +290,7 @@ for(const field of ['qty','size','price','limit'])$(field).oninput=amounts;
 $('newOrder').onsubmit=e=>{e.preventDefault();run(async()=>{await act('submit',{symbol:$('symbol').value.toUpperCase(),quantity:Number($('qty').value),limit_price:$('limit').value});toast('委托已提交，可模拟部分成交或撤单')})};
 $('fillOrder').onsubmit=e=>{e.preventDefault();run(async()=>{await act('fill',{order_id:oid,quantity:Number($('size').value),price:$('price').value});toast('已记录成交，资金流水已更新')})};
 $('cancel').onclick=async()=>{if(await askConfirm('确认模拟撤单？','撤销剩余 '+chosen.open_quantity+' 股，释放 '+chosen.reserved+' 元。已成交部分保留。','确认撤单'))run(async()=>{await act('cancel',{order_id:oid});toast('撤单已完成');$('detail').scrollIntoView({block:'nearest'})})};
-$('reset').onclick=async()=>{if(await askConfirm('重置模拟账户？','当前浏览器的模拟订单和问答将被清空。重置不会恢复模型额度。','重置账户'))run(async()=>{await act('reset');toast('模拟账户已重置')})};
+$('reset').onclick=async()=>{if(await askConfirm('重置模拟账户？','当前浏览器的模拟订单、问答和核验偏好将被清空。重置不会恢复模型额度。','重置账户'))run(async()=>{await act('reset');toast('模拟账户已重置')})};
 $('example').onclick=()=>run(async()=>{
   await act('submit',{symbol:'DEMO',quantity:100,limit_price:'10.00'});
   await act('fill',{order_id:oid,quantity:40,price:'9.80'});
@@ -290,6 +298,7 @@ $('example').onclick=()=>run(async()=>{
   $('question').value='为什么冻结 1000 元，撤单却只退回 600 元？';
   await act('ask',{question:$('question').value,order_id:oid,live:false});
   $('detail').scrollIntoView({block:'start'});toast('示例已完成，可查看流水和规则核验结果');
+  if(location.hash==='#memory')openMemory();
   if(location.hash==='#react'){choosePrompt($('branchPrompt').dataset.prompt);toast('点击查询，查看条件判断和核验过程。')}
 });
 $('peer').onchange=()=>{peer=$('peer').value;render()};
@@ -320,7 +329,9 @@ $('refresh').onclick=()=>run(async()=>{await load();remember(null);toast('已刷
 try{
   session=localStorage.getItem('ol.key')||crypto.randomUUID().replaceAll('-','')+crypto.randomUUID().replaceAll('-','');
   localStorage.setItem('ol.key',session);remember(JSON.parse(sessionStorage.getItem('ol.retry')||'null'));amounts();run(async()=>{
+    await bindMemory();
     await load();
+    if(location.hash==='#memory')openMemory();
     if(location.hash==='#react'){
       if(chosen&&!peer)choosePrompt($('branchPrompt').dataset.prompt);
       else{

@@ -1,9 +1,8 @@
-## Order Lab v1.12.0 · 条件规划与受限工具调用
+## Order Lab v1.13.0 · 对话记忆与核验偏好
 
-[工作台](https://order-lab-replay.fanghao378077.chatgpt.site/#react) · [三组逐题对照](https://order-lab-replay.fanghao378077.chatgpt.site/ops#react) · [评测与复现](https://github.com/renjh76/order-agent-lab/blob/v1.12.0/docs/React-v1.12.md)
+[体验对话记忆](https://order-lab-replay.fanghao378077.chatgpt.site/#memory) · [查看 41 个场景](https://order-lab-replay.fanghao378077.chatgpt.site/ops#memory) · [方法与限制](https://github.com/renjh76/order-agent-lab/blob/v1.13.0/docs/Memory-v1.13.md)
 
-- 单笔订单支持按是否有成交、是否已撤单和当前是否有冻结选择查询分支。短时追问会重新检查最新快照。
-- 选用多步 Flash 时，模型可以选择检查条件、在模拟摘要故障时改查流水，再提议核验项。混合规划先在本地查条件。默认使用本地规则。
-- 每次模型请求独立检查额度，验证模型动作和用量。工作台显示执行过程，监控按请求统计有效步骤、耗时及未知用量。离线导出支持复算分支条件。
-- 10 道自建合成题，三组均通过 10 道。本地规则、多步 Flash、混合规划分别请求模型 0、17、7 次。样本有限，未观察到准确率优势。
-- 附件新增 react-deck.json 和 react-results.json，包含题卡、脱敏动作与逐题计数。可用 SHA256SUMS 核验。
+- 支持回到同一订单范围内最近四轮的任意一问。每轮有五分钟引用窗口，条件题重新判断，金额重新计算。
+- 勾选常用核验项并保存后，可在当前浏览器主动调用。支持临时增减项目、覆盖偏好和清除。30 天到期。
+- 41 项固定场景测试全部符合预期，包括 25 次有效核验、13 次澄清、3 次拒绝。全程未请求付费模型。独立 Python 校验器复算全部 25 份有效导出。
+- 附件新增 memory-results.json。使用 SHA256SUMS 可核验所有公开实验文件。

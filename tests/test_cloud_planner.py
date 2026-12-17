@@ -426,3 +426,87 @@ def test_condition_report_and_export(cloud, browser, width):
         assert not errors
     finally:
         context.close()
+
+
+@pytest.mark.parametrize("width", [375, 1280])
+def test_memory_flow_and_expiry(cloud, browser, width):
+    context = browser.new_context(viewport={"width": width, "height": 900}, locale="zh-CN")
+    page = context.new_page()
+    page.set_default_timeout(7000)
+    errors = []
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+    try:
+        page.goto(cloud + "/ops#memory")
+        expect(page.locator("#memStats")).to_contain_text("41 / 41")
+        page.locator('#memFilters [data-group="I"]').click()
+        expect(page.locator("#memRows details")).to_have_count(8)
+        page.locator("#memRows summary").nth(1).click()
+        expect(page.locator("#memRows details[open]")).to_contain_text("HTTP 422")
+        with page.expect_download() as download:
+            page.locator("#save").click()
+        data = json.loads(download.value.path().read_text(encoding="utf8"))
+        assert data["providerCalls"] == 0
+        assert sum(row["http"] == 200 for row in data["rows"]) == 25
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.locator('#memory a[href="/#memory"]').click()
+        page.locator("#example").click()
+        expect(page.locator("#turnList button")).to_have_count(1)
+        page.locator('#prefList input[value="average"]').check()
+        page.locator('#prefList input[value="fees"]').check()
+        page.locator("#savePref").click()
+        expect(page.locator("#prefState")).to_contain_text("已保存 2 项")
+        key = page.evaluate("Object.keys(localStorage).find(k=>k.startsWith('ol.pref.'))")
+        profile = page.evaluate("key=>JSON.parse(localStorage.getItem(key))", key)
+        assert set(profile) == {"v", "keys", "savedAt"}
+        assert profile["keys"] == ["average", "fees"]
+        page.reload()
+        page.locator("#usePref").click()
+        page.locator("#ask").click()
+        expect(page.locator("#context")).to_contain_text("本机核验偏好")
+        expect(page.locator("#reply")).to_contain_text("9.80 元/股")
+        expect(page.locator("#reply")).to_contain_text("费用为 0.00")
+        page.locator("#question").fill("只看冻结金额")
+        page.locator("#ask").click()
+        expect(page.locator("#turnList button")).to_have_count(3)
+        page.locator("#turnList button").nth(1).click()
+        expect(page.locator("#question")).to_have_value("回到上上问")
+        page.locator("#ask").click()
+        expect(page.locator("#context")).to_contain_text("回看前 2 轮")
+        expect(page.locator("#reply")).to_contain_text("9.80 元/股")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        with page.expect_download() as download:
+            page.locator("#export").click()
+        record = json.loads(download.value.path().read_text(encoding="utf8"))
+        assert "支出 392.00" in verify(record)
+        for mutation in ["window", "extra", "time", "amount", "source"]:
+            changed = copy.deepcopy(record)
+            memory = changed["result"]["context"]["memory"]
+            frames = memory["frames"]
+            if mutation == "window":
+                frames.append(frames[-1])
+            elif mutation == "extra":
+                frames[0]["amount"] = 392
+            elif mutation == "time":
+                frames[-1]["at"] -= 300000
+            elif mutation == "amount":
+                frames[0]["keys"] = ["frozen"]
+            else:
+                memory["origin"] = "preference"
+            with pytest.raises(ValueError):
+                verify(changed)
+        page.locator("#forgetPref").click()
+        expect(page.locator("#usePref")).to_be_disabled()
+        assert page.evaluate("key=>localStorage.getItem(key)", key) is None
+        page.evaluate("([k,p])=>localStorage.setItem(k,JSON.stringify(p))", [key, dict(profile, savedAt=1)])
+        page.reload()
+        expect(page.locator("#turnList button")).to_have_count(4)
+        assert page.evaluate("key=>localStorage.getItem(key)", key) is None
+        page.locator('#prefList input[value="fees"]').check()
+        page.locator("#savePref").click()
+        page.locator("#reset").click()
+        page.locator("#accept").click()
+        expect(page.locator("#turnList button")).to_have_count(0)
+        assert page.evaluate("key=>localStorage.getItem(key)", key) is None
+        assert not errors
+    finally:
+        context.close()

@@ -1,4 +1,4 @@
-const TTL=86400000,VERSION='1.12.0';
+const TTL=86400000,VERSION='1.13.0';
 const digest=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),n=>n.toString(16).padStart(2,'0')).join('');
 const sql=(db,s,...params)=>params.length?db.prepare(s).bind(...params):db.prepare(s);
 const headers={'cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer','x-robots-tag':'noindex'};
@@ -81,7 +81,8 @@ async function ask(ctx,env,body,fp){
   }
   requireThat(row.rev===body.revision,'订单已变化，请刷新后重试',409);
   stage('resolve');
-  ctx.context=await readStep(ctx,'resolve',()=>resolve(ctx,body,row.rev));
+  ctx.born=row.expires-TTL;
+  ctx.context=await readStep(ctx,'resolve',()=>resolve(ctx,body,row.rev,row.lab));
   stage('audit');
   requireThat(row.lab.ledger.length===row.rev,'账本版本不一致。',409);
   audit(row.lab);

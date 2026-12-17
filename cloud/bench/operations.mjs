@@ -57,5 +57,8 @@ for(const result of [composite.old,composite.first,composite.replay]){
 const react={deck:get('react-deck'),report:get('react-results')};
 assert.equal(fingerprint(react.deck),react.report.deck);
 assert.equal(react.report.mode,'live');
-export const publicBench={react,composite,holdout,traceDemo:get('trace-demo'),routing,reliability,collaboration:{...collaboration,tasks},coverage,load,arms,examples,runAt:performanceRun.runAt,started:matrix.start,
+const memory=get('memory-results');
+assert.equal(memory.version,'1.13.0');
+assert.equal(new Set(memory.rows.map(x=>x.id)).size,memory.rows.length);
+export const publicBench={memory,react,composite,holdout,traceDemo:get('trace-demo'),routing,reliability,collaboration:{...collaboration,tasks},coverage,load,arms,examples,runAt:performanceRun.runAt,started:matrix.start,
   rateDate:matrix.rates.asOf,node:performanceRun.node,races:performanceRun.races};

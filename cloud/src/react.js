@@ -15,16 +15,18 @@ function branchTask(q,ctx,body,lab){
   const question=ctx.repeatBranch||q,spec=branchSpec(question);
   if(!spec)return null;
   if(body.compare_order_id)clarify('条件查询一次只核验一笔订单。',['比较两单成交金额','比较两单待成交数量']);
+  const arms=[];
   for(const part of [spec.yes,spec.no]){
     validateInput(part,body.order_id);
     if(/两单|两笔订单|另一单|另一笔|上一单|第二单|第二笔订单|比较|对比/.test(part)||isRepeat(part)||addsToLast(part))
       clarify('请给出当前这一笔订单的两个明确查询项。',['查询成交股数','查询当前冻结']);
     const t=compileIntents(topicScope(part));
+    arms.push(t.direct);
     if(!t.required.length)clarify('条件中的查询项不够明确。',['查询订单状态','查询成交均价']);
   }
   const o=publicOrder(selectOrder(lab,body.order_id));
   const truth={filled:o.filled_quantity>0,cancelled:o.cancelled_quantity>0,held:cents(o.reserved)>0}[spec.test];
-  return {test:spec.test,truth,question,chosen:truth?spec.yes:spec.no};
+  return {test:spec.test,truth,question,when:{test:spec.test,yes:arms[0],no:arms[1]},chosen:truth?spec.yes:spec.no};
 }
 function probeFact(source,test,lab,order){
   if(source==='order')return {filled:order.filled_quantity>0,cancelled:order.cancelled_quantity>0,held:cents(order.reserved)>0}[test];
@@ -91,7 +93,7 @@ async function runLoop(env,body,ctx,task,orders,lab,decision){
     try{
       const response=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',redirect:'manual',
         signal:AbortSignal.timeout(Math.max(1,Math.min(12000,loopLimits.ms-(Date.now()-start)))),
-        headers:{'Content-Type':'application/json','User-Agent':'OrderLab/1.12','Authorization':'Bearer '+env.DEEPSEEK_API_KEY.trim()},body:wire});
+        headers:{'Content-Type':'application/json','User-Agent':'OrderLab/1.13','Authorization':'Bearer '+env.DEEPSEEK_API_KEY.trim()},body:wire});
       if(!response.ok)return noteFailure('provider_'+response.status+'_provider');
       const data=await response.json(),u=data.usage;
       const meter=usageSummary({input:u?.prompt_tokens,output:u?.completion_tokens,hit:u?.prompt_cache_hit_tokens},MODEL);

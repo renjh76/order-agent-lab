@@ -43,28 +43,25 @@ function refreshIntent(q){
 }
 const isRepeat=q=>!!refreshIntent(q)||/^(?:再核对一次|重新核对|再算一遍|再比较一次|刚才那两笔呢|重新对比|再对比一下)[?？。！!]*$/.test(q.replace(/\s/g,''))||
   repeatRE.test(q.replace(/\s/g,''))&&/呢|再算|再查|重新算|现在/.test(q);
-async function resolve(ctx,body,revision){
-  const {question:q,order_id:oid,previous_run_id:prior}=body;
+async function resolve(ctx,body,revision,lab){
+  const {question:q}=body;
   const compact=q.replace(/\s/g,'');
   const append=addsToLast(compact);
-  const inherited=append||isRepeat(q)||/^(那|那么|这笔|它|刚才那笔)/.test(compact)&&/呢|现在|还剩|另外|这部分|还是/.test(compact);
   const historyNeeded=isRepeat(q)||/刚才那笔|上一笔|上次那单/.test(compact);
-  let focus=null;
-  if((inherited||historyNeeded)&&typeof prior==='string'&&/^[a-zA-Z0-9-]{12,64}$/.test(prior)){
-    const row=await sql(ctx.db,'SELECT outcome FROM requests WHERE lab=? AND rid=? AND created>?',ctx.id,prior,ctx.now-300000).first();
-    const old=row?.outcome&&JSON.parse(row.outcome);
-    if(old?.status==='ok'&&old.order_id===oid&&(old.compare_order_id??null)===(body.compare_order_id??null)&&old.result?.plan?.length){
-      focus={conditional:old.result.iteration?.condition?.question,sections:old.result.plan.filter(k=>Object.hasOwn(meaning,k)),revision:old.result.evidence.revision,
-        goals:Object.keys(old.result.derived||{}).filter(k=>objectives.includes(k))};
-    }
-  }
+  const frames=await readThread(ctx,body);
+  const cmd=memoryCommand(q);
+  if(cmd)return memorySelection(cmd,frames,body,revision,ctx.now,lab);
+  const switchTopic=!append&&!historyNeeded&&/^(那|那么|这笔|它|刚才那笔)/.test(compact)&&/呢|现在|还剩|另外|这部分|还是/.test(compact);
+  const focus=(append||historyNeeded||switchTopic)&&frames.length?ctx.last:null;
+  if(isRepeat(q)&&frames[0]?.when)
+    return memorySelection({offset:1,edit:'keep',keys:[]},frames,body,revision,ctx.now,lab);
   if(append&&!focus)needFocus();
   const refresh=refreshIntent(q);
   if(refresh&&(!focus||(refresh==='number'&&(focus.goals.length>1||focus.sections.length>1))))
     clarify('请先明确要重新核验的项目。',['查询成交均价','查询成交股数','查询剩余冻结金额']);
   requireThat(!historyNeeded||focus,'请先在相同的订单范围内提出具体问题。追问上下文保留 5 分钟。');
   const resolved=isRepeat(q)?focus.sections.map(k=>meaning[k]).join('，'):q;
-  return {resolved,append,repeatBranch:isRepeat(q)?focus?.conditional:null,previousGoals:focus?.goals||[],previous:focus?.sections||[],inherited:!!focus,revision_changed:!!focus&&focus.revision!==revision};
+  return {resolved,append,frames,origin:switchTopic&&focus?'switch':undefined,previousGoals:focus?.goals||[],previous:focus?.sections||[],inherited:!!focus,revision_changed:!!focus&&focus.revision!==revision};
 }
 // Similarity is only a candidate signal. Verify the event and requested topic before citation.
 function applicable(q,hits,order){

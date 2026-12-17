@@ -47,6 +47,7 @@ function inspectQuestion(body,lab,archive=false,compound=false){
     requireThat(typeof other==='string'&&/^O-\d{6,10}$/.test(other)&&other!==oid,'请选择两笔不同的订单。');
     selectOrder(lab,other);
   }
+  if(compound&&memoryCommand(original))return;
   if(compound&&branchSpec(original)){
     branchTask(original,{},body,lab);
     return;
@@ -121,9 +122,10 @@ async function assistant(env,lab,body,ctx){
   const start=ctx.now,context=ctx.context,steps=ctx.steps,events=[];
   const stage=(name,state)=>span(ctx.sample,name,state);
   stage('decompose');
-  const branch=env.OL_RAG_V14||env.OL_PLAN_V16||env.OL_PLAN_V110?null:branchTask(q,context,body,lab);
-  const activeQuestion=branch?.chosen??q;
-  const task=plannerTask(activeQuestion,branch?{...context,resolved:activeQuestion,append:false}:context,
+  const branch=env.OL_RAG_V14||env.OL_PLAN_V16||env.OL_PLAN_V110?null:context.selected?.branch??branchTask(q,context,body,lab);
+  const activeQuestion=context.selected?context.resolved:branch?.chosen??q;
+  const task=context.selected?{...context.selected,normalized:activeQuestion,scope:topicScope(activeQuestion),
+    expanded:expandQuestion(activeQuestion)}:plannerTask(activeQuestion,branch?{...context,resolved:activeQuestion,append:false}:context,
     env.OL_RAG_V14,env.OL_PLAN_V16,env.OL_PLAN_V110);
   task.branch=branch;
   const {scope,normalized,expanded,required,goals}=task;
@@ -150,6 +152,8 @@ async function assistant(env,lab,body,ctx){
   const request=scope?.excluded?{...body,question:scope.positive}:body;
   stage('route',hits.length?'ok':'fallback');
   const decision=routingDecision(body,task);
+  // Explicit memory commands are deterministic. The profile and stored frames stay out of provider prompts.
+  if(context.selected)Object.assign(decision,{selected:'rules',policy:'rules',code:'memory'});
   const looping=branch||['react','hybrid'].includes(decision.policy);
   const {usage,mode,reason,calls,tokens,rawPlan,plan,routing,iteration}=await plannerAgent(task,activeQuestion,context.previous,orders,
     ()=>looping?runLoop(env,body,ctx,task,orders,lab,decision):chooseSections(env,request,ctx,{order:orders[0]},hits,decision));
@@ -233,7 +237,7 @@ async function assistant(env,lab,body,ctx){
     started_at:new Date(start).toISOString(),completed_at:new Date().toISOString(),
     result:{status:'ok',answer:parts.join('\n\n'),mode,plan,raw_plan:rawPlan,usage,routing,comparison,iteration,
       derived:claims,execution:coverage?{tasks:graph,repaired:coverage.repaired}:undefined,collaboration:{handoffs,goals,rounds:review?rounds:0,approved:!!review?.ok,checked:review?.checked||0},
-      context:{inherited:context.inherited,revision_changed:context.revision_changed},steps,
+      context:{inherited:context.inherited,revision_changed:context.revision_changed,memory:saveFocus(ctx,task,plan,goals,lab.ledger.length)},steps,
       rules:refs,retrieval:scope?{method:'scoped',expanded:expanded!==scope.positive,candidates,
         selected:hits.map(h=>h.id),limit:result.limit,excluded:scope.excluded,supplements:refs.filter(r=>r.score==null).map(r=>r.id)}:
         {method:'hybrid',expanded:expanded!==normalized,candidates},

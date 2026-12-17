@@ -1,10 +1,20 @@
 # Order Lab · 模拟订单核验与只读 AI 助手
 
-**v1.12.0**　Cloudflare Workers · D1 · Python 3.12 · FastAPI · SQLite · LangGraph · LangChain · pytest · Playwright
+**v1.13.0**　Cloudflare Workers · D1 · Python 3.12 · FastAPI · SQLite · LangGraph · LangChain · pytest · Playwright
 
 [**在线体验**](https://order-lab-replay.fanghao378077.chatgpt.site/) · [**运行监控**](https://order-lab-replay.fanghao378077.chatgpt.site/ops) · [**真实模型评测**](https://order-lab-replay.fanghao378077.chatgpt.site/ops#models) · [交易逻辑](orderlab/domain.py) · [只读工具](orderlab/agent.py) · [评测题库](bench/cases.json) · [MIT](LICENSE)
 
 按限价 10 元买入 100 股，冻结 1,000 元。40 股以 9.80 元成交，撤单时只退 600 元。成交支出 392 元，另外 8 元在成交时已经释放。Order Lab 把这笔账落实到逐笔流水，让助手引用证据解释金额，并支持脱离服务独立复算。
+
+## v1.13 · 隔了一轮，原来的问题还能按最新成交重算吗？
+
+[试用对话记忆](https://order-lab-replay.fanghao378077.chatgpt.site/#memory) · [查看 41 项回归](https://order-lab-replay.fanghao378077.chatgpt.site/ops#memory) · [设计与验证](docs/Memory-v1.13.md)
+
+先问均价，再问手续费，模拟成交后输入“回到上上问”。当前订单的成交明细决定新答案。条件题会重新判断分支。还可以手动保存常用核验项，下次换单时输入“按我的偏好核对，不看手续费”。
+
+- 同一模拟账户、同一订单组合下，单次读取最近四轮的结构化摘要，每轮独立保留 5 分钟的引用资格。
+- 本机偏好需主动保存、主动使用，可随时清除，30 天后失效。只保存核验项目和版本、时间信息。
+- 41 个固定场景中，25 次完成核验、13 次澄清、3 次拒绝，均符合预期。CI 对全部 25 份有效导出再做独立复算。这是 Worker 的确定性回归，未使用付费推理。
 
 ## v1.12 · 先查条件，再选核验项
 

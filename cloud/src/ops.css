@@ -178,3 +178,21 @@ dt,dd{border-bottom:1px solid #eef2f4;padding:8px 0}dt{color:var(--sub)}dd{text-
 #react td:nth-child(6){grid-column:1/-1}
 #react td:nth-child(6):before{content:"请求累计耗时 "}
 }
+
+
+#memory a,#memRows b,#memDemo span{color:var(--teal);font-weight:650}
+#memDemo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+#memDemo>div{display:grid;gap:8px;border:1px solid var(--line);padding:16px;border-radius:12px;background:#f7fafb}
+#memory .line small,#memDemo small,#memRows small{font-size:14px;color:#49647a}
+#memFilters{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+#memFilters button{font-size:14px;color:#365873;background:#edf3f7;padding:8px 11px}
+#memFilters [aria-pressed=true]{color:white;background:var(--teal)}
+#memRows details{border-top:1px solid var(--line);margin:0;padding:12px 0}
+#memRows summary{cursor:pointer;display:grid;grid-template-columns:36px 1fr auto;gap:6px;align-items:center;font-size:16px;color:var(--ink)}
+#memRows summary strong{font-size:14px;color:var(--teal)}
+#memRows summary span:before{content:"＋ ";color:var(--sub)}
+#memRows details[open] summary span:before{content:"－ "}
+#memRows details[open]{background:#f8fbfa}
+#memRows p{margin:7px 0}
+@media(max-width:1140px){.switch a:first-child,.switch a:last-child{grid-column:span 1}}
+@media(max-width:760px){#memDemo{grid-template-columns:1fr;gap:6px}#memDemo>div{gap:4px;padding:12px}#memStats{grid-template-columns:1fr 1fr}#memStats div{padding:0 12px}#memStats div:nth-child(3){border:0}#memStats strong{font-size:21px}}

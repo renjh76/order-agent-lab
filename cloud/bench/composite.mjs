@@ -27,7 +27,7 @@ async function trial(card){
     return data;
   }
   try{
-    assert.equal((await invoke('ready')).version,mode==='--baseline'?'1.10.0':'1.12.0');
+    assert.equal((await invoke('ready')).version,mode==='--baseline'?'1.10.0':'1.13.0');
     for(const [k,[symbol,quantity,p,fills,cancel]] of Object.entries(deck.fixtures)){
       const {order_id}=await invoke('submit',{symbol,quantity,limit_price:cash(p)});
       ids[k]=order_id;

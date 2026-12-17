@@ -3,6 +3,7 @@ import argparse
 import json
 import re
 import sys
+from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
 
@@ -165,9 +166,70 @@ def verify_derived(result, snapshots):
                  f' ＋ 已释放 {fmt(initial-held-spent)} 元。') in answer, '正文资金分解与流水不符')
 
 
+def verify_memory(record):
+    """Validate the compact window only. An export cannot authenticate its source."""
+    result = record['result']
+    context = result.get('context') or {}
+    if 'memory' not in context:
+        return
+    memory = context['memory']
+    require(isinstance(memory, dict) and set(memory) == {'origin', 'edit', 'offset', 'frames'}, '记忆结构无效')
+    frames = memory['frames']
+    origin, edit, offset = memory['origin'], memory['edit'], memory['offset']
+    require(isinstance(frames, list) and 1 <= len(frames) <= 4 and type(offset) is int, '记忆窗口越界')
+    require(origin in ('direct', 'switch', 'repeat', 'append', 'recall', 'preference') and
+            edit in ('keep', 'only', 'add', 'remove'), '记忆来源或变更不明')
+    require(1 <= offset <= 4 if origin == 'recall' else offset == int(origin in ('switch', 'repeat', 'append')),
+            '回看轮次不一致')
+    require(context.get('inherited') is (offset > 0 and edit != 'only'), '上下文关联不一致')
+    if origin in ('recall', 'preference'):
+        require(result['metrics']['external_calls'] == 0, '记忆命令不应调用模型')
+    else:
+        require(edit == 'keep', '普通提问不可修改偏好')
+    topics = {'status', 'fills', 'price', 'balance', 'refund', 'frozen', 'fees', 'average', 'released', 'allocation'}
+
+    def expand(keys):
+        require(isinstance(keys, list) and 1 <= len(keys) <= len(topics) and
+                all(isinstance(k, str) and k in topics for k in keys) and len(set(keys)) == len(keys), '记忆核验项无效')
+        full = set(keys)
+        if 'allocation' in full:
+            full.update(('frozen', 'released'))
+        if 'released' in full:
+            full.update(('fills', 'refund'))
+        if 'average' in full:
+            full.add('fills')
+        return full
+
+    start = round(datetime.fromisoformat(record['started_at'].replace('Z', '+00:00')).timestamp() * 1000)
+    last, rev = start, result['evidence']['revision']
+    for i, frame in enumerate(frames):
+        require(isinstance(frame, dict) and set(frame) in ({'at', 'revision', 'keys'}, {'at', 'revision', 'keys', 'when'}),
+                '记忆中有多余或缺失字段')
+        require(type(frame['at']) is int and start-300000 < frame['at'] <= last and
+                type(frame['revision']) is int and 0 < frame['revision'] <= rev, '摘要时间或账本版本无效')
+        if i == 0:
+            require((frame['at'], frame['revision']) == (last, rev), '最新摘要与当前记录不符')
+            require(expand(frame['keys']) == set(result['plan']) | set(result['derived']), '记忆与已核验项目不一致')
+        last, rev = frame['at'], frame['revision']
+        expand(frame['keys'])
+        if 'when' in frame:
+            arm = frame['when']
+            require(isinstance(arm, dict) and set(arm) == {'test', 'yes', 'no'} and
+                    arm['test'] in ('held', 'cancelled', 'filled'), '条件摘要无效')
+            yes, no = expand(arm['yes']), expand(arm['no'])
+            if i == 0:
+                cond = (result.get('iteration') or {}).get('condition') or {}
+                require(cond.get('test') == arm['test'] and expand(frame['keys']) == (yes if cond.get('value') else no),
+                        '当前条件与记忆分支不符')
+    if offset < len(frames):
+        require(context['revision_changed'] is (context['inherited'] and
+                frames[offset]['revision'] != frames[0]['revision']), '账本刷新标记不一致')
+
+
 def verify(record):
     """Verify every selected order, and recompute comparison data from both snapshots."""
     result = record['result'] or {}
+    verify_memory(record)
     comparison = result.get('comparison')
     secondary = record.get('compare_order_id')
     events = result.get('events', [])

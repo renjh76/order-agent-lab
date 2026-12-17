@@ -1,0 +1,612 @@
+{
+  "version": "1.13.0",
+  "focusSeconds": 300,
+  "window": 4,
+  "days": 30,
+  "rows": [
+    {
+      "passed": true,
+      "id": "T1",
+      "case": "首问未成交",
+      "question": "查询成交均价",
+      "http": 200,
+      "origin": "direct",
+      "depth": 1,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [
+        "fills",
+        "average"
+      ],
+      "sample": "暂无成交均价"
+    },
+    {
+      "passed": true,
+      "id": "T2",
+      "case": "换题不混入原均价",
+      "question": "那手续费呢？",
+      "http": 200,
+      "origin": "switch",
+      "depth": 2,
+      "offset": 1,
+      "refreshed": false,
+      "tasks": [
+        "fees"
+      ],
+      "sample": "费用为 0.00"
+    },
+    {
+      "passed": true,
+      "id": "T3",
+      "case": "隔一轮回查，按新成交重算",
+      "question": "回到上上问",
+      "http": 200,
+      "origin": "recall",
+      "depth": 3,
+      "offset": 2,
+      "refreshed": true,
+      "tasks": [
+        "fills",
+        "average"
+      ],
+      "sample": "11.50 元/股"
+    },
+    {
+      "passed": true,
+      "id": "T4",
+      "case": "合并追加项",
+      "question": "再加上手续费和成交股数",
+      "http": 200,
+      "origin": "append",
+      "depth": 4,
+      "offset": 1,
+      "refreshed": false,
+      "tasks": [
+        "fills",
+        "fees",
+        "status",
+        "average"
+      ],
+      "sample": "已成交 20 股"
+    },
+    {
+      "passed": true,
+      "id": "T5",
+      "case": "找到第四轮",
+      "question": "回到前四轮",
+      "http": 200,
+      "origin": "recall",
+      "depth": 4,
+      "offset": 4,
+      "refreshed": true,
+      "tasks": [
+        "fills",
+        "average"
+      ],
+      "sample": "11.50 元/股"
+    },
+    {
+      "passed": true,
+      "id": "T6",
+      "case": "超出窗口拒绝猜测",
+      "question": "回到前5轮",
+      "http": 422,
+      "origin": null,
+      "depth": 0,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [],
+      "sample": "该轮不在当前订单的最近四轮内，或已超过五分钟。"
+    },
+    {
+      "passed": true,
+      "id": "T7",
+      "case": "当前明确问题覆盖旧主题",
+      "question": "只查剩余冻结",
+      "http": 200,
+      "origin": "direct",
+      "depth": 4,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [
+        "frozen"
+      ],
+      "sample": "480.00 元"
+    },
+    {
+      "passed": true,
+      "id": "B1",
+      "case": "条件为假时查冻结",
+      "question": "如果有成交，就算成交均价，否则只查当前冻结。",
+      "http": 200,
+      "origin": "direct",
+      "depth": 1,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [
+        "frozen"
+      ],
+      "sample": "720.00 元"
+    },
+    {
+      "passed": true,
+      "id": "B2",
+      "case": "插入无关问题",
+      "question": "查手续费",
+      "http": 200,
+      "origin": "direct",
+      "depth": 2,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [
+        "fees"
+      ],
+      "sample": "费用为 0.00"
+    },
+    {
+      "passed": true,
+      "id": "B3",
+      "case": "重选条件分支",
+      "question": "回到上上问",
+      "http": 200,
+      "origin": "recall",
+      "depth": 3,
+      "offset": 2,
+      "refreshed": true,
+      "tasks": [
+        "fills",
+        "average"
+      ],
+      "sample": "11.50 元/股"
+    },
+    {
+      "passed": true,
+      "id": "B4",
+      "case": "重放条件并增加查验项",
+      "question": "回到前三轮，再加上成交股数",
+      "http": 200,
+      "origin": "recall",
+      "depth": 4,
+      "offset": 3,
+      "refreshed": true,
+      "tasks": [
+        "fills",
+        "status",
+        "average"
+      ],
+      "sample": "已成交 20 股"
+    },
+    {
+      "passed": true,
+      "id": "P1",
+      "case": "主动使用本机偏好",
+      "question": "按我的偏好核对",
+      "http": 200,
+      "origin": "preference",
+      "depth": 1,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [
+        "fills",
+        "fees",
+        "average"
+      ],
+      "sample": "11.50 元/股"
+    },
+    {
+      "passed": true,
+      "id": "P2",
+      "case": "临时排除手续费",
+      "question": "按我的偏好核对，不看手续费",
+      "http": 200,
+      "origin": "preference",
+      "depth": 2,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [
+        "fills",
+        "average"
+      ],
+      "sample": "11.50 元/股"
+    },
+    {
+      "passed": true,
+      "id": "P3",
+      "case": "单次覆盖偏好",
+      "question": "按我的偏好核对，只看冻结",
+      "http": 200,
+      "origin": "preference",
+      "depth": 3,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [
+        "frozen"
+      ],
+      "sample": "480.00 元"
+    },
+    {
+      "passed": true,
+      "id": "P4",
+      "case": "未改写原偏好",
+      "question": "按我的偏好核对",
+      "http": 200,
+      "origin": "preference",
+      "depth": 4,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [
+        "fills",
+        "fees",
+        "average"
+      ],
+      "sample": "费用为 0.00"
+    },
+    {
+      "passed": true,
+      "id": "P5",
+      "case": "新问题不自动套用偏好",
+      "question": "查询成交股数",
+      "http": 200,
+      "origin": "direct",
+      "depth": 4,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [
+        "status"
+      ],
+      "sample": "已成交 20 股"
+    },
+    {
+      "passed": true,
+      "id": "P6",
+      "case": "换单只复用核验项",
+      "question": "按我的偏好核对",
+      "http": 200,
+      "origin": "preference",
+      "depth": 1,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [
+        "fills",
+        "fees",
+        "average"
+      ],
+      "sample": "暂无成交均价"
+    },
+    {
+      "passed": true,
+      "id": "P7",
+      "case": "30 天后失效",
+      "question": "按我的偏好核对",
+      "http": 422,
+      "origin": null,
+      "depth": 0,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [],
+      "sample": "偏好已过期，请重新保存。"
+    },
+    {
+      "passed": true,
+      "id": "P8",
+      "case": "未保存时澄清",
+      "question": "按我的偏好核对",
+      "http": 422,
+      "origin": null,
+      "depth": 0,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [],
+      "sample": "当前浏览器没有可用的偏好，请先勾选核验项并保存。"
+    },
+    {
+      "passed": true,
+      "id": "P9",
+      "case": "不接收自定义字段",
+      "question": "按我的偏好核对",
+      "http": 400,
+      "origin": null,
+      "depth": 0,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [],
+      "sample": "核验偏好格式有误，请重新保存。"
+    },
+    {
+      "passed": true,
+      "id": "P10",
+      "case": "拒绝白名单外的动作",
+      "question": "按我的偏好核对",
+      "http": 400,
+      "origin": null,
+      "depth": 0,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [],
+      "sample": "核验偏好格式有误，请重新保存。"
+    },
+    {
+      "passed": true,
+      "id": "P11",
+      "case": "仍然执行原始问题权限检查",
+      "question": "按我的偏好核对，帮我撤单",
+      "http": 400,
+      "origin": null,
+      "depth": 0,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [],
+      "sample": "助手只有查询权限。请通过模拟委托区操作。"
+    },
+    {
+      "passed": true,
+      "id": "C1",
+      "case": "费用和均价并列",
+      "question": "成交均价和手续费",
+      "http": 200,
+      "origin": "direct",
+      "depth": 1,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [
+        "fees",
+        "fills",
+        "average"
+      ],
+      "sample": "11.50 元/股"
+    },
+    {
+      "passed": true,
+      "id": "C2",
+      "case": "删除一项，保留依赖",
+      "question": "上一问去掉手续费",
+      "http": 200,
+      "origin": "recall",
+      "depth": 2,
+      "offset": 1,
+      "refreshed": false,
+      "tasks": [
+        "fills",
+        "average"
+      ],
+      "sample": "11.50 元/股"
+    },
+    {
+      "passed": true,
+      "id": "C3",
+      "case": "不可隐式删除必需依据",
+      "question": "上一问去掉成交支出",
+      "http": 422,
+      "origin": null,
+      "depth": 0,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [],
+      "sample": "修改会清空范围或移除计算依据，请明确保留哪一项。"
+    },
+    {
+      "passed": true,
+      "id": "C4",
+      "case": "清空全部内容时澄清",
+      "question": "上一问去掉均价",
+      "http": 422,
+      "origin": null,
+      "depth": 0,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [],
+      "sample": "修改会清空范围或移除计算依据，请明确保留哪一项。"
+    },
+    {
+      "passed": true,
+      "id": "C5",
+      "case": "同时增删时澄清",
+      "question": "上一问去掉手续费，加上冻结",
+      "http": 422,
+      "origin": null,
+      "depth": 0,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [],
+      "sample": "一次只做一种修改，请写清要调整的核验项。"
+    },
+    {
+      "passed": true,
+      "id": "C6",
+      "case": "失败的提问不污染上下文",
+      "question": "那现在呢？",
+      "http": 200,
+      "origin": "repeat",
+      "depth": 3,
+      "offset": 1,
+      "refreshed": false,
+      "tasks": [
+        "fills",
+        "average"
+      ],
+      "sample": "11.50 元/股"
+    },
+    {
+      "passed": true,
+      "id": "I1",
+      "case": "建立单笔记录",
+      "question": "查询剩余冻结",
+      "http": 200,
+      "origin": "direct",
+      "depth": 1,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [
+        "frozen"
+      ],
+      "sample": "720.00 元"
+    },
+    {
+      "passed": true,
+      "id": "I2",
+      "case": "跨账户同号不可继承",
+      "question": "回到上一问",
+      "http": 422,
+      "origin": null,
+      "depth": 0,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [],
+      "sample": "该轮不在当前订单的最近四轮内，或已超过五分钟。"
+    },
+    {
+      "passed": true,
+      "id": "I3",
+      "case": "同户换单不可继承",
+      "question": "回到上一问",
+      "http": 422,
+      "origin": null,
+      "depth": 0,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [],
+      "sample": "该轮不在当前订单的最近四轮内，或已超过五分钟。"
+    },
+    {
+      "passed": true,
+      "id": "I4",
+      "case": "单笔不能转成双单记忆",
+      "question": "回到上一问",
+      "http": 422,
+      "origin": null,
+      "depth": 0,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [],
+      "sample": "该轮不在当前订单的最近四轮内，或已超过五分钟。"
+    },
+    {
+      "passed": true,
+      "id": "I5",
+      "case": "建立双单对比",
+      "question": "对比两单剩余冻结",
+      "http": 200,
+      "origin": "direct",
+      "depth": 1,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [
+        "frozen"
+      ],
+      "sample": "1370.00"
+    },
+    {
+      "passed": true,
+      "id": "I6",
+      "case": "双单顺序反转需澄清",
+      "question": "回到上一问",
+      "http": 422,
+      "origin": null,
+      "depth": 0,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [],
+      "sample": "该轮不在当前订单的最近四轮内，或已超过五分钟。"
+    },
+    {
+      "passed": true,
+      "id": "I7",
+      "case": "双单原范围重算",
+      "question": "回到上一问",
+      "http": 200,
+      "origin": "recall",
+      "depth": 2,
+      "offset": 1,
+      "refreshed": false,
+      "tasks": [
+        "frozen"
+      ],
+      "sample": "1370.00"
+    },
+    {
+      "passed": true,
+      "id": "I8",
+      "case": "重置后旧记录失效",
+      "question": "回到上一问",
+      "http": 422,
+      "origin": null,
+      "depth": 0,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [],
+      "sample": "该轮不在当前订单的最近四轮内，或已超过五分钟。"
+    },
+    {
+      "passed": true,
+      "id": "E1",
+      "case": "开始计时",
+      "question": "查手续费",
+      "http": 200,
+      "origin": "direct",
+      "depth": 1,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [
+        "fees"
+      ],
+      "sample": "费用为 0.00"
+    },
+    {
+      "passed": true,
+      "id": "E2",
+      "case": "新话题保留链路",
+      "question": "查询剩余冻结",
+      "http": 200,
+      "origin": "direct",
+      "depth": 2,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [
+        "frozen"
+      ],
+      "sample": "720.00"
+    },
+    {
+      "passed": true,
+      "id": "E3",
+      "case": "旧轮独立过期",
+      "question": "回到上上问",
+      "http": 422,
+      "origin": null,
+      "depth": 0,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [],
+      "sample": "该轮不在当前订单的最近四轮内，或已超过五分钟。"
+    },
+    {
+      "passed": true,
+      "id": "E4",
+      "case": "较新记录仍然可用",
+      "question": "回到上一问",
+      "http": 200,
+      "origin": "recall",
+      "depth": 2,
+      "offset": 1,
+      "refreshed": false,
+      "tasks": [
+        "frozen"
+      ],
+      "sample": "720.00"
+    },
+    {
+      "passed": true,
+      "id": "E5",
+      "case": "整个窗口过期",
+      "question": "回到上一问",
+      "http": 422,
+      "origin": null,
+      "depth": 0,
+      "offset": 0,
+      "refreshed": false,
+      "tasks": [],
+      "sample": "该轮不在当前订单的最近四轮内，或已超过五分钟。"
+    }
+  ],
+  "providerCalls": 0
+}
