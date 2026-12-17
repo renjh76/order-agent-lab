@@ -35,3 +35,5 @@ ol{list-style:none;padding:0;counter-reset:step;margin-top:20px}li{counter-incre
 #workPlan li span:last-child{color:#465f74}
 #workPlan a,#workPlan>div span{color:#096956;font-weight:600}
 @media(max-width:620px){#workPlan li{grid-template-columns:1fr auto}#workPlan li span:last-child{grid-column:1/-1}#workPlan{padding:13px}}
+
+#iteration{margin:16px 0;border-left:3px solid var(--teal);background:#f0f7f5;padding:13px 15px;font-size:14px}#iteration p{margin:7px 0}#iteration a{color:var(--teal);font-weight:600}

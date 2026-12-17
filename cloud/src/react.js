@@ -5,7 +5,7 @@ const checkNames={'有成交':'filled','已经成交':'filled','已成交':'fill
   '已撤单':'cancelled','已经撤单':'cancelled','撤单了':'cancelled','还有冻结':'held','有冻结':'held','仍有冻结':'held'};
 function branchSpec(q){
   const compact=q.normalize('NFKC').replace(/\s/g,'');
-  if(!/否则|不然|^(?:如果|假如|要是|若)(?:这笔订单|这单|本单)?(?:有成交|已成交|已撤单|还有冻结)/.test(compact))return null;
+  if(!/否则|不然|^(?:如果|假如|要是|若)(?:这笔订单|这单|本单)?(?:已经有成交|有过成交|有成交|已经成交|已成交|已撤单|已经撤单|撤单了|还有冻结|仍有冻结|有冻结)/.test(compact))return null;
   const m=compact.match(/^(?:如果|假如|要是|若)(?:这笔订单|这单|本单)?(已经有成交|有过成交|有成交|已经成交|已成交|已撤单|已经撤单|撤单了|还有冻结|仍有冻结|有冻结)(?:金额|资金|款)?[,;]?(?:就|则)?(.+?)[,;。]?(?:否则|不然)[,;]?(.+?)["。!?]*$/);
   if(!m||[m[2],m[3]].some(x=>/如果|假如|要是|否则|不然|^若/.test(x)))
     clarify('请明确一个订单条件和两种处理方式。',['如果有成交，就算成交均价，否则只看冻结。','如果已撤单，就看退款，否则查待成交股数。']);
@@ -17,7 +17,7 @@ function branchTask(q,ctx,body,lab){
   if(body.compare_order_id)clarify('条件查询一次只核验一笔订单。',['比较两单成交金额','比较两单待成交数量']);
   for(const part of [spec.yes,spec.no]){
     validateInput(part,body.order_id);
-    if(/两单|两笔订单|另一单|另一笔|上一单|比较|对比/.test(part)||isRepeat(part)||addsToLast(part))
+    if(/两单|两笔订单|另一单|另一笔|上一单|第二单|第二笔订单|比较|对比/.test(part)||isRepeat(part)||addsToLast(part))
       clarify('请给出当前这一笔订单的两个明确查询项。',['查询成交股数','查询当前冻结']);
     const t=compileIntents(topicScope(part));
     if(!t.required.length)clarify('条件中的查询项不够明确。',['查询订单状态','查询成交均价']);
@@ -39,7 +39,7 @@ const actionSystem='你是模拟订单的只读规划器。每轮只输出一个
 function actionPayload(question,observations){
   return {model:MODEL,thinking:{type:'disabled'},temperature:0,stream:false,max_tokens:loopLimits.output,
     response_format:{type:'json_object'},messages:[{role:'system',content:actionSystem},
-      {role:'user',content:JSON.stringify({question,observations})}]};
+      {role:'user',content:JSON.stringify({question:question.replace(/[oｏＯ]\s*[-－]\s*(?:[0-9０-９]\s*){6,10}/ig,'本单'),observations})}]};
 }
 function validateAction(value){
   if(!value||typeof value!=='object'||Array.isArray(value))return false;
@@ -51,7 +51,7 @@ function validateAction(value){
 async function runLoop(env,body,ctx,task,orders,lab,decision){
   const {policy,selected}=decision,s=ctx.sample,c=task.branch;
   const turns=[],observations=[],readings=[],start=Date.now(),calls=[];
-  const multi=['react','hybrid'].includes(policy);
+  const multi=policy==='react';
   const limit=multi?loopLimits.turns:1;
   const record={policy,turns,limits:{...loopLimits,turns:selected==='rules'?0:limit}};
   s.route=decision;

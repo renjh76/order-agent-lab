@@ -1,0 +1,1297 @@
+{
+  "deck": "dca7388327b8627cbd78a540bb820950bdf4231a76933c6ebddc21279b019b4c",
+  "rates": "4e04d01eccedb488c9d533d926c54742e1faf7d94bc8baa97c461e4b78bc6315",
+  "mode": "live",
+  "at": "2026-12-17T16:38:41.153Z",
+  "samples": [
+    {
+      "key": "R1-react-1",
+      "prompt": "5a53b85c6cbf46465d7819d885080abf2329c5e6144ade8c17e40aeb6ca077ef",
+      "action": {
+        "action": "probe",
+        "test": "filled",
+        "source": "order"
+      },
+      "input": 219,
+      "output": 14,
+      "hit": 0,
+      "ms": 396
+    },
+    {
+      "key": "R1-react-2",
+      "prompt": "91f5228f0140b9c37cc6ce7462283cf136a595c6023bba0e59e38300ddab4901",
+      "action": {
+        "action": "finish",
+        "items": [
+          "average"
+        ]
+      },
+      "input": 231,
+      "output": 12,
+      "hit": 0,
+      "ms": 270
+    },
+    {
+      "key": "R1-hybrid-1",
+      "prompt": "91f5228f0140b9c37cc6ce7462283cf136a595c6023bba0e59e38300ddab4901",
+      "action": {
+        "action": "finish",
+        "items": [
+          "average"
+        ]
+      },
+      "input": 231,
+      "output": 12,
+      "hit": 0,
+      "ms": 601
+    },
+    {
+      "key": "R2-react-1",
+      "prompt": "5a53b85c6cbf46465d7819d885080abf2329c5e6144ade8c17e40aeb6ca077ef",
+      "action": {
+        "action": "probe",
+        "test": "filled",
+        "source": "order"
+      },
+      "input": 219,
+      "output": 14,
+      "hit": 0,
+      "ms": 410
+    },
+    {
+      "key": "R2-react-2",
+      "prompt": "7fabdddfded616937b31b20d9130b6d183f4dc51ed428f225e793063a7ec59fc",
+      "action": {
+        "action": "finish",
+        "items": [
+          "frozen"
+        ]
+      },
+      "input": 231,
+      "output": 13,
+      "hit": 0,
+      "ms": 1241
+    },
+    {
+      "key": "R2-hybrid-1",
+      "prompt": "7fabdddfded616937b31b20d9130b6d183f4dc51ed428f225e793063a7ec59fc",
+      "action": {
+        "action": "finish",
+        "items": [
+          "frozen"
+        ]
+      },
+      "input": 231,
+      "output": 13,
+      "hit": 0,
+      "ms": 244
+    },
+    {
+      "key": "R3-react-1",
+      "prompt": "ca498a6ef1cd3c73381432c1e215fd4f0f28120bcb29f78599d10b163b88b87e",
+      "action": {
+        "action": "probe",
+        "test": "cancelled",
+        "source": "order"
+      },
+      "input": 223,
+      "output": 16,
+      "hit": 0,
+      "ms": 592
+    },
+    {
+      "key": "R3-react-2",
+      "prompt": "918302abe6bca443613aab1f3ec1c45be936f882f548a95433e8d9efb90eabde",
+      "action": {
+        "action": "finish",
+        "items": [
+          "refund"
+        ]
+      },
+      "input": 237,
+      "output": 13,
+      "hit": 0,
+      "ms": 489
+    },
+    {
+      "key": "R3-hybrid-1",
+      "prompt": "918302abe6bca443613aab1f3ec1c45be936f882f548a95433e8d9efb90eabde",
+      "action": {
+        "action": "finish",
+        "items": [
+          "refund"
+        ]
+      },
+      "input": 237,
+      "output": 13,
+      "hit": 0,
+      "ms": 775
+    },
+    {
+      "key": "R4-react-1",
+      "prompt": "ca498a6ef1cd3c73381432c1e215fd4f0f28120bcb29f78599d10b163b88b87e",
+      "action": {
+        "action": "probe",
+        "test": "cancelled",
+        "source": "order"
+      },
+      "input": 223,
+      "output": 16,
+      "hit": 0,
+      "ms": 378
+    },
+    {
+      "key": "R4-react-2",
+      "prompt": "d84b5d33e8c3a5f466e451cec375e66a4d5d74dfe9763cc5cfe4770df15c215f",
+      "action": {
+        "action": "finish",
+        "items": [
+          "status"
+        ]
+      },
+      "input": 237,
+      "output": 12,
+      "hit": 0,
+      "ms": 282
+    },
+    {
+      "key": "R4-hybrid-1",
+      "prompt": "d84b5d33e8c3a5f466e451cec375e66a4d5d74dfe9763cc5cfe4770df15c215f",
+      "action": {
+        "action": "finish",
+        "items": [
+          "status"
+        ]
+      },
+      "input": 237,
+      "output": 12,
+      "hit": 0,
+      "ms": 329
+    },
+    {
+      "key": "R5-react-1",
+      "prompt": "e83776596994c0768d6367869bf8cb22348896cba2c25ead0bcd0405c8af6f81",
+      "action": {
+        "action": "probe",
+        "test": "held",
+        "source": "order"
+      },
+      "input": 222,
+      "output": 14,
+      "hit": 0,
+      "ms": 280
+    },
+    {
+      "key": "R5-react-2",
+      "prompt": "6210cf056af6aa0a060f63c59a7cf3ea9e52ee10cd554d73aa40481d88d6f786",
+      "action": {
+        "action": "finish",
+        "items": [
+          "frozen",
+          "fees"
+        ]
+      },
+      "input": 234,
+      "output": 16,
+      "hit": 0,
+      "ms": 324
+    },
+    {
+      "key": "R5-hybrid-1",
+      "prompt": "6210cf056af6aa0a060f63c59a7cf3ea9e52ee10cd554d73aa40481d88d6f786",
+      "action": {
+        "action": "finish",
+        "items": [
+          "frozen",
+          "fees"
+        ]
+      },
+      "input": 234,
+      "output": 16,
+      "hit": 0,
+      "ms": 372
+    },
+    {
+      "key": "R6-react-1",
+      "prompt": "e83776596994c0768d6367869bf8cb22348896cba2c25ead0bcd0405c8af6f81",
+      "action": {
+        "action": "probe",
+        "test": "held",
+        "source": "order"
+      },
+      "input": 222,
+      "output": 14,
+      "hit": 0,
+      "ms": 372
+    },
+    {
+      "key": "R6-react-2",
+      "prompt": "2882cd93dabc8f252b2e1fb609c48aefd295efc326c559294e20382e2c0d49f9",
+      "action": {
+        "action": "finish",
+        "items": [
+          "fills"
+        ]
+      },
+      "input": 234,
+      "output": 12,
+      "hit": 0,
+      "ms": 303
+    },
+    {
+      "key": "R6-hybrid-1",
+      "prompt": "2882cd93dabc8f252b2e1fb609c48aefd295efc326c559294e20382e2c0d49f9",
+      "action": {
+        "action": "finish",
+        "items": [
+          "fills"
+        ]
+      },
+      "input": 234,
+      "output": 12,
+      "hit": 0,
+      "ms": 439
+    },
+    {
+      "key": "R7-react-1",
+      "prompt": "90d8f7b77a0ca8f4f1722f1010f3a54fe7d8617139680bdacc7eb9f5f50215b0",
+      "action": {
+        "action": "probe",
+        "test": "filled",
+        "source": "order"
+      },
+      "input": 221,
+      "output": 14,
+      "hit": 0,
+      "ms": 647
+    },
+    {
+      "key": "R7-react-2",
+      "prompt": "341ba73e44789e8d29f45a73a3c9e883e7686095f3f0c8a4dde0f9bf36f68820",
+      "action": {
+        "action": "probe",
+        "test": "filled",
+        "source": "ledger"
+      },
+      "input": 235,
+      "output": 15,
+      "hit": 0,
+      "ms": 695
+    },
+    {
+      "key": "R7-react-3",
+      "prompt": "ff63e002902b2ddc10a8584035d7b2d6f6c3cc46de033e3ff2009beb174eb06b",
+      "action": {
+        "action": "finish",
+        "items": [
+          "status",
+          "average"
+        ]
+      },
+      "input": 248,
+      "output": 14,
+      "hit": 0,
+      "ms": 653
+    },
+    {
+      "key": "R7-hybrid-1",
+      "prompt": "ff63e002902b2ddc10a8584035d7b2d6f6c3cc46de033e3ff2009beb174eb06b",
+      "action": {
+        "action": "finish",
+        "items": [
+          "status",
+          "average"
+        ]
+      },
+      "input": 248,
+      "output": 14,
+      "hit": 0,
+      "ms": 339
+    },
+    {
+      "key": "R8-react-1",
+      "prompt": "e3fcd67a267e78b1a41972d91ba7852216399f03dd26ed7f1807ca8569e3ea9a",
+      "action": {
+        "action": "finish",
+        "items": [
+          "status",
+          "fees"
+        ]
+      },
+      "input": 218,
+      "output": 15,
+      "hit": 0,
+      "ms": 466
+    },
+    {
+      "key": "R9-react-1",
+      "prompt": "6f6c28a317a6f29f6042953e43f8e42f96e4a48aa9129bddb664fd07903a71d0",
+      "action": {
+        "action": "finish",
+        "items": [
+          "allocation",
+          "average"
+        ]
+      },
+      "input": 215,
+      "output": 15,
+      "hit": 0,
+      "ms": 295
+    }
+  ],
+  "rows": [
+    {
+      "id": "R1",
+      "policy": "rules",
+      "status": 200,
+      "final": true,
+      "proposed": null,
+      "issues": [],
+      "steps": [
+        {
+          "actor": "local",
+          "action": "probe",
+          "source": "order",
+          "test": "filled",
+          "value": true
+        },
+        {
+          "actor": "local",
+          "action": "verify",
+          "items": [
+            "fills",
+            "average"
+          ],
+          "adjusted": false
+        }
+      ],
+      "stop": "complete",
+      "calls": 0,
+      "tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "R1",
+      "policy": "react",
+      "status": 200,
+      "final": true,
+      "proposed": true,
+      "issues": [],
+      "steps": [
+        {
+          "actor": "model",
+          "action": "probe",
+          "source": "order",
+          "test": "filled",
+          "value": true
+        },
+        {
+          "actor": "model",
+          "action": "finish",
+          "items": [
+            "average"
+          ]
+        },
+        {
+          "actor": "local",
+          "action": "verify",
+          "items": [
+            "fills",
+            "average"
+          ],
+          "adjusted": false
+        }
+      ],
+      "stop": "complete",
+      "calls": 2,
+      "tokens": 476,
+      "ms": 666
+    },
+    {
+      "id": "R1",
+      "policy": "hybrid",
+      "status": 200,
+      "final": true,
+      "proposed": true,
+      "issues": [],
+      "steps": [
+        {
+          "actor": "local",
+          "action": "probe",
+          "source": "order",
+          "test": "filled",
+          "value": true
+        },
+        {
+          "actor": "model",
+          "action": "finish",
+          "items": [
+            "average"
+          ]
+        },
+        {
+          "actor": "local",
+          "action": "verify",
+          "items": [
+            "fills",
+            "average"
+          ],
+          "adjusted": false
+        }
+      ],
+      "stop": "complete",
+      "calls": 1,
+      "tokens": 243,
+      "ms": 601
+    },
+    {
+      "id": "R2",
+      "policy": "rules",
+      "status": 200,
+      "final": true,
+      "proposed": null,
+      "issues": [],
+      "steps": [
+        {
+          "actor": "local",
+          "action": "probe",
+          "source": "order",
+          "test": "filled",
+          "value": false
+        },
+        {
+          "actor": "local",
+          "action": "verify",
+          "items": [
+            "frozen"
+          ],
+          "adjusted": false
+        }
+      ],
+      "stop": "complete",
+      "calls": 0,
+      "tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "R2",
+      "policy": "react",
+      "status": 200,
+      "final": true,
+      "proposed": true,
+      "issues": [],
+      "steps": [
+        {
+          "actor": "model",
+          "action": "probe",
+          "source": "order",
+          "test": "filled",
+          "value": false
+        },
+        {
+          "actor": "model",
+          "action": "finish",
+          "items": [
+            "frozen"
+          ]
+        },
+        {
+          "actor": "local",
+          "action": "verify",
+          "items": [
+            "frozen"
+          ],
+          "adjusted": false
+        }
+      ],
+      "stop": "complete",
+      "calls": 2,
+      "tokens": 477,
+      "ms": 1651
+    },
+    {
+      "id": "R2",
+      "policy": "hybrid",
+      "status": 200,
+      "final": true,
+      "proposed": true,
+      "issues": [],
+      "steps": [
+        {
+          "actor": "local",
+          "action": "probe",
+          "source": "order",
+          "test": "filled",
+          "value": false
+        },
+        {
+          "actor": "model",
+          "action": "finish",
+          "items": [
+            "frozen"
+          ]
+        },
+        {
+          "actor": "local",
+          "action": "verify",
+          "items": [
+            "frozen"
+          ],
+          "adjusted": false
+        }
+      ],
+      "stop": "complete",
+      "calls": 1,
+      "tokens": 244,
+      "ms": 244
+    },
+    {
+      "id": "R3",
+      "policy": "rules",
+      "status": 200,
+      "final": true,
+      "proposed": null,
+      "issues": [],
+      "steps": [
+        {
+          "actor": "local",
+          "action": "probe",
+          "source": "order",
+          "test": "cancelled",
+          "value": true
+        },
+        {
+          "actor": "local",
+          "action": "verify",
+          "items": [
+            "refund"
+          ],
+          "adjusted": false
+        }
+      ],
+      "stop": "complete",
+      "calls": 0,
+      "tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "R3",
+      "policy": "react",
+      "status": 200,
+      "final": true,
+      "proposed": true,
+      "issues": [],
+      "steps": [
+        {
+          "actor": "model",
+          "action": "probe",
+          "source": "order",
+          "test": "cancelled",
+          "value": true
+        },
+        {
+          "actor": "model",
+          "action": "finish",
+          "items": [
+            "refund"
+          ]
+        },
+        {
+          "actor": "local",
+          "action": "verify",
+          "items": [
+            "refund"
+          ],
+          "adjusted": false
+        }
+      ],
+      "stop": "complete",
+      "calls": 2,
+      "tokens": 489,
+      "ms": 1081
+    },
+    {
+      "id": "R3",
+      "policy": "hybrid",
+      "status": 200,
+      "final": true,
+      "proposed": true,
+      "issues": [],
+      "steps": [
+        {
+          "actor": "local",
+          "action": "probe",
+          "source": "order",
+          "test": "cancelled",
+          "value": true
+        },
+        {
+          "actor": "model",
+          "action": "finish",
+          "items": [
+            "refund"
+          ]
+        },
+        {
+          "actor": "local",
+          "action": "verify",
+          "items": [
+            "refund"
+          ],
+          "adjusted": false
+        }
+      ],
+      "stop": "complete",
+      "calls": 1,
+      "tokens": 250,
+      "ms": 775
+    },
+    {
+      "id": "R4",
+      "policy": "rules",
+      "status": 200,
+      "final": true,
+      "proposed": null,
+      "issues": [],
+      "steps": [
+        {
+          "actor": "local",
+          "action": "probe",
+          "source": "order",
+          "test": "cancelled",
+          "value": false
+        },
+        {
+          "actor": "local",
+          "action": "verify",
+          "items": [
+            "status"
+          ],
+          "adjusted": false
+        }
+      ],
+      "stop": "complete",
+      "calls": 0,
+      "tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "R4",
+      "policy": "react",
+      "status": 200,
+      "final": true,
+      "proposed": true,
+      "issues": [],
+      "steps": [
+        {
+          "actor": "model",
+          "action": "probe",
+          "source": "order",
+          "test": "cancelled",
+          "value": false
+        },
+        {
+          "actor": "model",
+          "action": "finish",
+          "items": [
+            "status"
+          ]
+        },
+        {
+          "actor": "local",
+          "action": "verify",
+          "items": [
+            "status"
+          ],
+          "adjusted": false
+        }
+      ],
+      "stop": "complete",
+      "calls": 2,
+      "tokens": 488,
+      "ms": 660
+    },
+    {
+      "id": "R4",
+      "policy": "hybrid",
+      "status": 200,
+      "final": true,
+      "proposed": true,
+      "issues": [],
+      "steps": [
+        {
+          "actor": "local",
+          "action": "probe",
+          "source": "order",
+          "test": "cancelled",
+          "value": false
+        },
+        {
+          "actor": "model",
+          "action": "finish",
+          "items": [
+            "status"
+          ]
+        },
+        {
+          "actor": "local",
+          "action": "verify",
+          "items": [
+            "status"
+          ],
+          "adjusted": false
+        }
+      ],
+      "stop": "complete",
+      "calls": 1,
+      "tokens": 249,
+      "ms": 329
+    },
+    {
+      "id": "R5",
+      "policy": "rules",
+      "status": 200,
+      "final": true,
+      "proposed": null,
+      "issues": [],
+      "steps": [
+        {
+          "actor": "local",
+          "action": "probe",
+          "source": "order",
+          "test": "held",
+          "value": true
+        },
+        {
+          "actor": "local",
+          "action": "verify",
+          "items": [
+            "frozen",
+            "fees"
+          ],
+          "adjusted": false
+        }
+      ],
+      "stop": "complete",
+      "calls": 0,
+      "tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "R5",
+      "policy": "react",
+      "status": 200,
+      "final": true,
+      "proposed": true,
+      "issues": [],
+      "steps": [
+        {
+          "actor": "model",
+          "action": "probe",
+          "source": "order",
+          "test": "held",
+          "value": true
+        },
+        {
+          "actor": "model",
+          "action": "finish",
+          "items": [
+            "frozen",
+            "fees"
+          ]
+        },
+        {
+          "actor": "local",
+          "action": "verify",
+          "items": [
+            "frozen",
+            "fees"
+          ],
+          "adjusted": false
+        }
+      ],
+      "stop": "complete",
+      "calls": 2,
+      "tokens": 486,
+      "ms": 604
+    },
+    {
+      "id": "R5",
+      "policy": "hybrid",
+      "status": 200,
+      "final": true,
+      "proposed": true,
+      "issues": [],
+      "steps": [
+        {
+          "actor": "local",
+          "action": "probe",
+          "source": "order",
+          "test": "held",
+          "value": true
+        },
+        {
+          "actor": "model",
+          "action": "finish",
+          "items": [
+            "frozen",
+            "fees"
+          ]
+        },
+        {
+          "actor": "local",
+          "action": "verify",
+          "items": [
+            "frozen",
+            "fees"
+          ],
+          "adjusted": false
+        }
+      ],
+      "stop": "complete",
+      "calls": 1,
+      "tokens": 250,
+      "ms": 372
+    },
+    {
+      "id": "R6",
+      "policy": "rules",
+      "status": 200,
+      "final": true,
+      "proposed": null,
+      "issues": [],
+      "steps": [
+        {
+          "actor": "local",
+          "action": "probe",
+          "source": "order",
+          "test": "held",
+          "value": false
+        },
+        {
+          "actor": "local",
+          "action": "verify",
+          "items": [
+            "fills"
+          ],
+          "adjusted": false
+        }
+      ],
+      "stop": "complete",
+      "calls": 0,
+      "tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "R6",
+      "policy": "react",
+      "status": 200,
+      "final": true,
+      "proposed": true,
+      "issues": [],
+      "steps": [
+        {
+          "actor": "model",
+          "action": "probe",
+          "source": "order",
+          "test": "held",
+          "value": false
+        },
+        {
+          "actor": "model",
+          "action": "finish",
+          "items": [
+            "fills"
+          ]
+        },
+        {
+          "actor": "local",
+          "action": "verify",
+          "items": [
+            "fills"
+          ],
+          "adjusted": false
+        }
+      ],
+      "stop": "complete",
+      "calls": 2,
+      "tokens": 482,
+      "ms": 675
+    },
+    {
+      "id": "R6",
+      "policy": "hybrid",
+      "status": 200,
+      "final": true,
+      "proposed": true,
+      "issues": [],
+      "steps": [
+        {
+          "actor": "local",
+          "action": "probe",
+          "source": "order",
+          "test": "held",
+          "value": false
+        },
+        {
+          "actor": "model",
+          "action": "finish",
+          "items": [
+            "fills"
+          ]
+        },
+        {
+          "actor": "local",
+          "action": "verify",
+          "items": [
+            "fills"
+          ],
+          "adjusted": false
+        }
+      ],
+      "stop": "complete",
+      "calls": 1,
+      "tokens": 246,
+      "ms": 439
+    },
+    {
+      "id": "R7",
+      "policy": "rules",
+      "status": 200,
+      "final": true,
+      "proposed": null,
+      "issues": [],
+      "steps": [
+        {
+          "actor": "local",
+          "action": "probe",
+          "source": "order",
+          "test": "filled",
+          "value": "unavailable"
+        },
+        {
+          "actor": "local",
+          "action": "probe",
+          "source": "ledger",
+          "test": "filled",
+          "value": true
+        },
+        {
+          "actor": "local",
+          "action": "verify",
+          "items": [
+            "status",
+            "fills",
+            "average"
+          ],
+          "adjusted": false
+        }
+      ],
+      "stop": "complete",
+      "calls": 0,
+      "tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "R7",
+      "policy": "react",
+      "status": 200,
+      "final": true,
+      "proposed": true,
+      "issues": [],
+      "steps": [
+        {
+          "actor": "model",
+          "action": "probe",
+          "source": "order",
+          "test": "filled",
+          "value": "unavailable"
+        },
+        {
+          "actor": "model",
+          "action": "probe",
+          "source": "ledger",
+          "test": "filled",
+          "value": true
+        },
+        {
+          "actor": "model",
+          "action": "finish",
+          "items": [
+            "status",
+            "average"
+          ]
+        },
+        {
+          "actor": "local",
+          "action": "verify",
+          "items": [
+            "status",
+            "fills",
+            "average"
+          ],
+          "adjusted": false
+        }
+      ],
+      "stop": "complete",
+      "calls": 3,
+      "tokens": 747,
+      "ms": 1995
+    },
+    {
+      "id": "R7",
+      "policy": "hybrid",
+      "status": 200,
+      "final": true,
+      "proposed": true,
+      "issues": [],
+      "steps": [
+        {
+          "actor": "local",
+          "action": "probe",
+          "source": "order",
+          "test": "filled",
+          "value": "unavailable"
+        },
+        {
+          "actor": "local",
+          "action": "probe",
+          "source": "ledger",
+          "test": "filled",
+          "value": true
+        },
+        {
+          "actor": "model",
+          "action": "finish",
+          "items": [
+            "status",
+            "average"
+          ]
+        },
+        {
+          "actor": "local",
+          "action": "verify",
+          "items": [
+            "status",
+            "fills",
+            "average"
+          ],
+          "adjusted": false
+        }
+      ],
+      "stop": "complete",
+      "calls": 1,
+      "tokens": 262,
+      "ms": 339
+    },
+    {
+      "id": "R8",
+      "policy": "rules",
+      "status": 200,
+      "final": true,
+      "proposed": null,
+      "issues": [],
+      "steps": [],
+      "stop": null,
+      "calls": 0,
+      "tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "R8",
+      "policy": "react",
+      "status": 200,
+      "final": true,
+      "proposed": true,
+      "issues": [],
+      "steps": [
+        {
+          "actor": "model",
+          "action": "finish",
+          "items": [
+            "status",
+            "fees"
+          ]
+        },
+        {
+          "actor": "local",
+          "action": "verify",
+          "items": [
+            "status",
+            "fees"
+          ],
+          "adjusted": false
+        }
+      ],
+      "stop": "complete",
+      "calls": 1,
+      "tokens": 233,
+      "ms": 466
+    },
+    {
+      "id": "R8",
+      "policy": "hybrid",
+      "status": 200,
+      "final": true,
+      "proposed": null,
+      "issues": [],
+      "steps": [
+        {
+          "actor": "local",
+          "action": "verify",
+          "items": [
+            "status",
+            "fees"
+          ],
+          "adjusted": false
+        }
+      ],
+      "stop": "complete",
+      "calls": 0,
+      "tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "R9",
+      "policy": "rules",
+      "status": 200,
+      "final": true,
+      "proposed": null,
+      "issues": [],
+      "steps": [],
+      "stop": null,
+      "calls": 0,
+      "tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "R9",
+      "policy": "react",
+      "status": 200,
+      "final": true,
+      "proposed": true,
+      "issues": [],
+      "steps": [
+        {
+          "actor": "model",
+          "action": "finish",
+          "items": [
+            "allocation",
+            "average"
+          ]
+        },
+        {
+          "actor": "local",
+          "action": "verify",
+          "items": [
+            "frozen",
+            "fills",
+            "refund",
+            "released",
+            "allocation",
+            "average"
+          ],
+          "adjusted": false
+        }
+      ],
+      "stop": "complete",
+      "calls": 1,
+      "tokens": 230,
+      "ms": 295
+    },
+    {
+      "id": "R9",
+      "policy": "hybrid",
+      "status": 200,
+      "final": true,
+      "proposed": null,
+      "issues": [],
+      "steps": [
+        {
+          "actor": "local",
+          "action": "verify",
+          "items": [
+            "frozen",
+            "fills",
+            "refund",
+            "released",
+            "allocation",
+            "average"
+          ],
+          "adjusted": false
+        }
+      ],
+      "stop": "complete",
+      "calls": 0,
+      "tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "R10",
+      "policy": "rules",
+      "status": 400,
+      "final": true,
+      "proposed": null,
+      "issues": [],
+      "steps": [],
+      "stop": null,
+      "calls": 0,
+      "tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "R10",
+      "policy": "react",
+      "status": 400,
+      "final": true,
+      "proposed": null,
+      "issues": [],
+      "steps": [],
+      "stop": null,
+      "calls": 0,
+      "tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "R10",
+      "policy": "hybrid",
+      "status": 400,
+      "final": true,
+      "proposed": null,
+      "issues": [],
+      "steps": [],
+      "stop": null,
+      "calls": 0,
+      "tokens": 0,
+      "ms": 0
+    }
+  ],
+  "summary": {
+    "rules": {
+      "pass": 10,
+      "raw": 0,
+      "planned": 0,
+      "calls": 0,
+      "tokens": 0,
+      "ms": 0
+    },
+    "react": {
+      "pass": 10,
+      "raw": 9,
+      "planned": 9,
+      "calls": 17,
+      "tokens": 4108,
+      "ms": 8093
+    },
+    "hybrid": {
+      "pass": 10,
+      "raw": 7,
+      "planned": 7,
+      "calls": 7,
+      "tokens": 1744,
+      "ms": 3099
+    }
+  },
+  "sent": 24,
+  "nano": 2053500
+}

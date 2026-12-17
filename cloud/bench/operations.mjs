@@ -54,5 +54,8 @@ for(const result of [composite.old,composite.first,composite.replay]){
   assert.deepEqual(result.rows.map(r=>r.id),composite.deck.cards.map(c=>c[0]));
   assert.equal(result.pass,result.rows.filter(r=>r.ok).length);
 }
-export const publicBench={composite,holdout,traceDemo:get('trace-demo'),routing,reliability,collaboration:{...collaboration,tasks},coverage,load,arms,examples,runAt:performanceRun.runAt,started:matrix.start,
+const react={deck:get('react-deck'),report:get('react-results')};
+assert.equal(fingerprint(react.deck),react.report.deck);
+assert.equal(react.report.mode,'live');
+export const publicBench={react,composite,holdout,traceDemo:get('trace-demo'),routing,reliability,collaboration:{...collaboration,tasks},coverage,load,arms,examples,runAt:performanceRun.runAt,started:matrix.start,
   rateDate:matrix.rates.asOf,node:performanceRun.node,races:performanceRun.races};

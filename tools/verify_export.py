@@ -70,6 +70,60 @@ def verify_execution(result, snapshots):
         require('费用为 0.00 元' in result['answer'], '费用核验缺失或有误')
 
 
+def verify_iteration(result, snapshots):
+    """Check bounded trace consistency against the already replayed order ledger."""
+    loop = result.get('iteration')
+    routing = result.get('routing') or {}
+    if loop is None:
+        require(routing.get('policy') not in ('react', 'hybrid'), '多步规划缺少核验轨迹')
+        return
+    require(isinstance(loop, dict) and loop.get('policy') == routing.get('policy'), '规划策略不一致')
+    maximum = 0 if routing.get('selected') == 'rules' else 3 if loop['policy'] == 'react' else 1
+    require(loop.get('limits') == dict(turns=maximum, tokens=3800, output=96, ms=18000), '规划上限不一致')
+    calls = result['metrics'].get('external_calls')
+    steps = loop.get('turns')
+    require(type(calls) is int and 0 <= calls <= maximum and isinstance(steps, list)
+            and 1 <= len(steps) <= 4 and all(isinstance(s, dict) for s in steps), '调用数或步骤越界')
+    last = steps[-1]
+    require(last.get('action') == 'verify' and last.get('actor') == 'local'
+            and last.get('items') == result['plan'] + result['collaboration']['goals'], '最终核验项不一致')
+    valid = sum(s.get('actor') == 'model' for s in steps)
+    require(valid == loop.get('valid') and valid <= calls <= valid + 1
+            and loop.get('stop') == (routing.get('fallback') or 'complete'), '模型请求记录不一致')
+    probes = steps[:-1]
+    if result.get('raw_plan') is not None:
+        require(probes and probes[-1].get('action') == 'finish' and probes[-1].get('actor') == 'model'
+                and valid == calls and not routing.get('fallback'), '模型计划缺失')
+        proposed = probes[-1].get('items')
+        require(isinstance(proposed, list) and proposed and all(isinstance(k, str) for k in proposed)
+                and len(set(proposed)) == len(proposed), '模型核验项不正确')
+        expanded = set(proposed)
+        if 'allocation' in expanded:
+            expanded.update(('frozen', 'released'))
+        if 'released' in expanded:
+            expanded.update(('refund', 'fills'))
+        if 'average' in expanded:
+            expanded.add('fills')
+        require(expanded == set(result['raw_plan'] + loop['rawGoals']), '模型步骤与提议不一致')
+        probes = probes[:-1]
+    cond = loop.get('condition')
+    if not cond:
+        require(not probes, '存在无条件的检查步骤')
+        return
+    require(len(snapshots) == 1 and isinstance(cond, dict) and len(probes) in (1, 2), '条件检查范围不符')
+    rows = snapshots[0]['audit']['ledger']
+    facts = dict(filled=any(r['event'] == 'FILL' for r in rows), cancelled=any(r['event'] == 'CANCEL' for r in rows),
+                 held=sum(amount(r['frozen_delta']) for r in rows) > 0)
+    test = cond.get('test')
+    require(isinstance(test, str) and test in facts and cond.get('value') is facts[test], '条件与流水不符')
+    for i, step in enumerate(probes):
+        require(step.get('action') == 'probe' and step.get('test') == test
+                and step.get('source') == ('order', 'ledger')[i]
+                and (step.get('actor') == 'local' or step.get('actor') == 'model' and loop['policy'] == 'react')
+                and (step.get('value') is facts[test] if i == len(probes)-1 else step.get('value') == 'unavailable'),
+                '条件检查步骤不一致')
+
+
 def verify_derived(result, snapshots):
     """Rebuild cooperative outputs from verified ledger deltas. Legacy exports have neither field."""
     if 'derived' not in result and 'collaboration' not in result:
@@ -84,6 +138,7 @@ def verify_derived(result, snapshots):
             and len(goals) == len(set(goals)) and set(goals) == set(facts), '协作目标和计算项不一致')
     require('allocation' not in goals or 'released' in goals, '资金分解缺少释放金额')
     verify_execution(result, snapshots)
+    verify_iteration(result, snapshots)
     def fmt(n):
         return f'{Decimal(n) / 100:.2f}'
     total = lambda event: sum(amount(r['available_delta']) for r in rows if r['event'] == event)

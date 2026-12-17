@@ -373,3 +373,56 @@ def test_compound_report_and_delivery(cloud, browser, width):
         assert not errors
     finally:
         context.close()
+
+
+
+@pytest.mark.parametrize("width", [375, 1280])
+def test_condition_report_and_export(cloud, browser, width):
+    context = browser.new_context(viewport={"width": width, "height": 900}, locale="zh-CN")
+    page = context.new_page()
+    page.set_default_timeout(6000)
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    try:
+        page.goto(cloud + "/ops#react")
+        expect(page.locator("#reactStats")).to_contain_text("58.8%")
+        expect(page.locator("#reactCase")).to_contain_text("模型选择改查流水")
+        page.locator('#reactTabs button[data-id="R2"]').click()
+        expect(page.locator("#reactCase")).to_contain_text("有成交？否")
+        page.locator('#reactTabs button[data-id="R10"]').click()
+        expect(page.locator("#reactCase")).to_contain_text("拒绝含交易指令")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        with page.expect_download() as download:
+            page.locator("#save").click()
+        data = json.loads(download.value.path().read_text(encoding="utf8"))
+        assert len(data["report"]["rows"]) == 30
+        assert data["report"]["sent"] == 24
+        page.locator('#react a[href="/#react"]').click()
+        page.locator("#example").click()
+        expect(page.locator("#question")).to_have_value("如果有成交，就算成交均价，否则只查当前冻结。")
+        expect(page.locator("#liveMode")).not_to_be_checked()
+        page.locator("#ask").click()
+        expect(page.locator("#iteration")).to_contain_text("有成交？是")
+        expect(page.locator("#reply")).to_contain_text("9.80 元/股")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        with page.expect_download() as download:
+            page.locator("#export").click()
+        record = json.loads(download.value.path().read_text(encoding="utf8"))
+        assert "支出 392.00" in verify(record)
+        for mutate in ("value", "source", "calls", "tasks"):
+            edited = copy.deepcopy(record)["result"]
+            flow = edited["iteration"]
+            if mutate == "value":
+                flow["condition"]["value"] = False
+                flow["turns"][0]["value"] = False
+            elif mutate == "source":
+                flow["turns"][0]["source"] = "ledger"
+            elif mutate == "calls":
+                edited["metrics"]["external_calls"] = 1
+            else:
+                flow["turns"][-1]["items"] = []
+            with pytest.raises(ValueError):
+                verify(dict(record, result=edited))
+        assert not errors
+    finally:
+        context.close()

@@ -1,10 +1,24 @@
 # Order Lab · 模拟订单核验与只读 AI 助手
 
-**v1.11.0**　Cloudflare Workers · D1 · Python 3.12 · FastAPI · SQLite · LangGraph · LangChain · pytest · Playwright
+**v1.12.0**　Cloudflare Workers · D1 · Python 3.12 · FastAPI · SQLite · LangGraph · LangChain · pytest · Playwright
 
 [**在线体验**](https://order-lab-replay.fanghao378077.chatgpt.site/) · [**运行监控**](https://order-lab-replay.fanghao378077.chatgpt.site/ops) · [**真实模型评测**](https://order-lab-replay.fanghao378077.chatgpt.site/ops#models) · [交易逻辑](orderlab/domain.py) · [只读工具](orderlab/agent.py) · [评测题库](bench/cases.json) · [MIT](LICENSE)
 
 按限价 10 元买入 100 股，冻结 1,000 元。40 股以 9.80 元成交，撤单时只退 600 元。成交支出 392 元，另外 8 元在成交时已经释放。Order Lab 把这笔账落实到逐笔流水，让助手引用证据解释金额，并支持脱离服务独立复算。
+
+## v1.12 · 先查条件，再选核验项
+
+[工作台](https://order-lab-replay.fanghao378077.chatgpt.site/#react) · [三组逐题回放](https://order-lab-replay.fanghao378077.chatgpt.site/ops#react) · [设计、复现与限制](docs/React-v1.12.md)
+
+试问“如果有成交，就算成交均价，否则只查当前冻结。”同一问题在不同订单上会走不同路径。R7 展示了摘要探针不可用时模型改查流水的过程。模型只选择受限动作，金额由本地账本复算。
+
+| 10 道定向合成题 | 最终通过 | 模型提议命中 | Flash 请求 | 输入与输出 tokens |
+| --- | ---: | ---: | ---: | ---: |
+| 本地规则 | 10/10 | — | 0 | 0 |
+| 多步 Flash | 10/10 | 9/9 | 17 | 4,108 |
+| 混合规划 | 10/10 | 7/7 | 7 | 1,744 |
+
+模型提议按实际请求过模型的题计分，包含固定依赖展开。混合规划相比多步 Flash 少发 10 次请求。题目由开发者设计，每个组合只运行一次，三组共享本地校验。结果支持保留免费默认路径，无法证明模型提升了泛化表现。
 
 ## v1.11 · 一句话里问了三件事，助手能答全吗？
 
@@ -32,7 +46,7 @@
 
 [在线切换四种策略](https://order-lab-replay.fanghao378077.chatgpt.site/ops#routing) · [方法与失败分析](docs/Routing-v1.8.md) · [题库](cloud/bench/route-cases.json) · [逐题结果](cloud/bench/route-results.json) · [离线复现](cloud/bench/routing.mjs)
 
-工作台默认只使用规则。开启模型后，按需 Flash 可直接跳过核验项明确的查询。遇到“多少钱暂时动不了”这类口语问题时，模型帮助选取核验项，账本负责计算。复合口语问题可另选 Pro。每次查询最多请求一次模型，导出记录可查看实际路径与回退原因。
+工作台默认只使用规则。开启模型后，按需 Flash 可直接跳过核验项明确的查询。遇到“多少钱暂时动不了”这类口语问题时，模型帮助选取核验项，账本负责计算。复合口语问题可另选 Pro。按需、固定、自适应和混合模式每问最多请求一次模型。多步 Flash 最多请求三次。导出记录可查看实际路径与回退原因。
 
 用 15 次真实请求回放 12 道自拟题，按需 Flash 与固定 Flash 均通过 11/12，模型调用从 12 次降到 6 次，按峰时费率估算费用低约 49%。允许 Pro 后通过 12/12。差异来自一道把单笔成交支出误判成账户资金核对的题目。仅 3 道题做了双模型对照，尚不能推断线上收益。
 
@@ -48,7 +62,7 @@
 
 在[工作台](https://order-lab-replay.fanghao378077.chatgpt.site/)运行双单示例，点「资金去向与均价」再查询。两笔委托最初冻结 1,600 元，支出 612 元，仍冻结 360 元，释放 628 元。展开轨迹可以看到调度器如何分配任务、补查规则和核验流水。
 
-- 规划、检索、账本、复核、调度五个角色在同一 Worker 中协作。规划可以请求一次模型，账本和复核分别从订单汇总与逐笔流水计算。缺项最多补查一次，金额、来源或版本冲突时停止回答。
+- 规划、检索、账本、复核、调度五个角色在同一 Worker 中协作。多步模式下规划最多请求三次模型，账本和复核分别从订单汇总与逐笔流水计算。缺项最多补查一次，金额、来源或版本冲突时停止回答。
 - [协作评测](https://order-lab-replay.fanghao378077.chatgpt.site/ops#team)中，24 道自拟任务原版通过 8 道，新增计算后的单遍和协作流程均通过 24 道。另测 9 类人为故障，协作流程补齐 2 类并拦截 7 类。主对照采用免费规则模式。
 - [实验与局限](docs/Team-v1.6.md) · [分工与复核](cloud/src/team.js) · [编排](cloud/src/planner.js) · [故障注入与同题对照](cloud/bench/team.mjs)
 

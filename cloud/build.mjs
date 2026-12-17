@@ -12,12 +12,14 @@ await writeFile('dist/.openai/hosting.json',JSON.stringify(config));
 const files={'/':'index.html','/app.js':'app.js','/style.css':'style.css','/replay':'replay.html'};
 const assets={};
 for(const [path,f] of Object.entries(files))assets[path]=await read('src/'+f);
+const stepText=await read('src/step-text.js');
+assets['/app.js']+='\n'+stepText;
 const header=assets['/'].slice(assets['/'].indexOf('<header>'),assets['/'].indexOf('</header>')+9)
   .replace('class="active" href="/"','href="/"').replace('href="/ops"','class="active" aria-current="page" href="/ops"');
 assets['/ops']=(await read('src/ops.html')).replace('<!-- NAV -->',header);
 assets['/ops.css']=await read('src/ops.css');
 const health=(await read('src/health.js')).replace('export function agentHealth','function agentHealth');
-assets['/ops.js']="'use strict';\nconst BENCH="+JSON.stringify(publicBench)+";\n"+health+'\n'+await read('src/live.js')+'\n'+await read('src/composite-panel.js')+'\n'+await read('src/holdout.js')+'\n'+await read('src/ops.js');
+assets['/ops.js']="'use strict';\nconst BENCH="+JSON.stringify(publicBench)+";\n"+health+'\n'+await read('src/live.js')+'\n'+stepText+'\n'+await read('src/react-panel.js')+'\n'+await read('src/composite-panel.js')+'\n'+await read('src/holdout.js')+'\n'+await read('src/ops.js');
 assets['/evaluation/v1-1']=reportHtml(assets['/']);
 assets['/scenarios']=scenarios(assets['/']);
 assets['/evaluation']=comparison(assets['/']);

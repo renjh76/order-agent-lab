@@ -10,7 +10,9 @@ for await(const line of createInterface({input:process.stdin})){
     if(x.type!=='orderlab.event'||x.op!=='ask'||x.schema!==2||
        !/^[0-9a-f-]{36}$/.test(x.trace_id)||!integer(x.at)||!integer(x.ms)||
        !Array.isArray(x.spans)||x.spans.some(s=>!integer(s.ms))||
-       ![0,1].includes(x.external)||!['completed','degraded','replay','rejected','conflict','clarify','error'].includes(x.outcome)||
+       ![0,1,2,3].includes(x.external)||
+       ((x.external>1||x.model_calls!==undefined)&&(!Array.isArray(x.model_calls)||x.model_calls.length!==x.external||
+         x.model_calls.some(a=>typeof a.valid!=='boolean'||(a.usage!==null&&![a.usage.nano,a.usage.input,a.usage.output].every(integer)))))||!['completed','degraded','replay','rejected','conflict','clarify','error'].includes(x.outcome)||
        (x.route&&!['rules','deepseek-flash','deepseek-v4-pro'].includes(x.route.selected))||
        (x.usage&&![x.usage.nano,x.usage.input,x.usage.output].every(integer))){skipped++;continue}
     if(seen.has(x.trace_id)){duplicates++;continue}

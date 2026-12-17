@@ -42,6 +42,9 @@ jobs:
           node bench/compound-contract.mjs
           node bench/composite-author.mjs
           node bench/composite.mjs
+          node bench/react.mjs
+          node bench/react.mjs --mock
+          node bench/react-contract.mjs
           node bench/load.mjs --smoke
           node bench/matrix.mjs --replay
           node bench/planning.mjs --export ../paired-export.json

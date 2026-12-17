@@ -1,8 +1,9 @@
-## Order Lab v1.11.0 · 复合意图与动态任务规划
+## Order Lab v1.12.0 · 条件规划与受限工具调用
 
-[打开工作台](https://order-lab-replay.fanghao378077.chatgpt.site/#compound) · [查看逐题结果](https://order-lab-replay.fanghao378077.chatgpt.site/ops#composite) · [评测方法](https://github.com/renjh76/order-agent-lab/blob/v1.11.0/docs/Composite-v1.11.md)
+[工作台](https://order-lab-replay.fanghao378077.chatgpt.site/#react) · [三组逐题对照](https://order-lab-replay.fanghao378077.chatgpt.site/ops#react) · [评测与复现](https://github.com/renjh76/order-agent-lab/blob/v1.12.0/docs/React-v1.12.md)
 
-- 一次核验成交均价、初始冻结款去向和费用。任务清单显示每项依据、需要的前置数据以及从上轮继承的内容。
-- 支持同账户、同订单范围内的追加追问。缺失回答片段最多本地补全一次，复核失败时停止输出。导出记录支持离线校验任务依赖。
-- 24 道定向合成题的规则路径对照中，旧版通过 15 道，新版首次通过 22 道，随后修复两项排除指令并在同题回放中通过 24 道。旧版 32 道回归题单列。
-- 附件包含复合问题题卡、问法、旧版基线、首测、回放和旧题本版回归记录。可使用 SHA256SUMS 核验。
+- 单笔订单支持按是否有成交、是否已撤单和当前是否有冻结选择查询分支。短时追问会重新检查最新快照。
+- 选用多步 Flash 时，模型可以选择检查条件、在模拟摘要故障时改查流水，再提议核验项。混合规划先在本地查条件。默认使用本地规则。
+- 每次模型请求独立检查额度，验证模型动作和用量。工作台显示执行过程，监控按请求统计有效步骤、耗时及未知用量。离线导出支持复算分支条件。
+- 10 道自建合成题，三组均通过 10 道。本地规则、多步 Flash、混合规划分别请求模型 0、17、7 次。样本有限，未观察到准确率优势。
+- 附件新增 react-deck.json 和 react-results.json，包含题卡、脱敏动作与逐题计数。可用 SHA256SUMS 核验。

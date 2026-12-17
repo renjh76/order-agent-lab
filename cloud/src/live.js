@@ -1,6 +1,6 @@
 // The dashboard reads the account's existing telemetry. No questions or ledger requests.
 let feed=null,feedEpoch=0,feedTimer,feedPending,feedKey='',focusTrace='',paused=false,practice=false,misses=0;
-const stepNames={input:'接收请求',snapshot:'读取快照',guard:'问题与权限检查',dedup:'重复请求检查',
+const stepNames={probe:'核对分支条件',input:'接收请求',snapshot:'读取快照',guard:'问题与权限检查',dedup:'重复请求检查',
   resolve:'追问上下文',audit:'账本审计',reserve:'登记问答',decompose:'拆分任务',orders:'读取订单',
   retrieve:'检索规则',route:'选择路径',budget:'额度检查',provider:'请求模型',plan:'确定核验项',
   rules:'补齐规则',ledger:'账本复算',critic:'独立复核',repair:'补查缺项',compose:'生成答复',
@@ -26,11 +26,12 @@ function drawDetail(r,review=false){
     write('tracePanel','<h2>单次执行</h2><p>选中左侧或上方的一次问答，查看各阶段耗时与复核结果。</p>');
     return;
   }
-  const provider=r.spans.find(x=>x.name==='provider');
+  const calls=r.spans.filter(x=>x.name==='provider');
+  const provider=calls.length?{ms:calls.reduce((n,x)=>n+x.ms,0)}:null;
   const failure=r.spans.find(x=>['error','stopped'].includes(x.state));
   const actual=r.replay?'沿用原结果':r.actual?pathLabel(r.actual):'未形成计划';
   const u=r.usage;
-  const money=u?f(u.input+u.output)+' tokens · '+cost(u.nano):r.external?'用量未知，未计入费用':'未发出模型请求';
+  const money=u?(r.model_calls?.some(x=>!x.usage)?'已知部分 ':'')+f(u.input+u.output)+' tokens · '+cost(u.nano):r.external?'用量未知，未计入费用':'未发出模型请求';
   const check=r.approved===true?'通过 · '+r.rounds+' 轮':r.approved===false?'未通过':'未执行';
   const detail=r.outcome==='error'?'执行中止于'+(stepNames[failure?.name]||'服务处理')+'。请先核对账本版本与执行记录。':
     r.outcome==='conflict'?'请先刷新账本，确认版本或重复请求状态。':
@@ -44,7 +45,7 @@ function drawDetail(r,review=false){
   if(r.adjusted)tell.push('模型选择的核验项经规则修正。');
   if(r.rounds>1)tell.push('首次复核要求补查，补查没有重发模型请求。');
   const meta=[['所选路径 → 实际规划',pathLabel(r.route?.selected)+' → '+actual],
-    ['模型阶段',msText(provider?.ms)],['用量与峰时估算',money],['独立复核',check],['工具调用 / 读取重试',r.tools+' / '+r.retries]];
+    ['模型阶段',msText(provider?.ms)+(r.external?' · '+r.external+' 次':'')],['用量与峰时估算',money],['独立复核',check],['工具调用 / 读取重试',r.tools+' / '+r.retries]];
   write('tracePanel','<div class="line"><h2>单次执行 · '+esc(outcomeNames[r.outcome])+'</h2><strong>'+msText(r.ms)+'</strong></div>'+
     '<small>'+when(r.at)+' · HTTP '+r.http+'</small><code>'+esc(r.trace_id)+'</code>'+
     (tell.length?'<p class="traceNote">'+esc(tell.join(' '))+'</p>':'')+
@@ -85,8 +86,8 @@ function drawFeed(review=false){
     ' 次。拦截或澄清 '+h.blocked+' 次，复用 '+h.replayed+' 次，处理失败 '+h.failed+' 次。</p>'+
     (h.requests?table(['所选路径','请求','模型有效 / 调用','复核通过','规则接管','问答 P95','已知费用','未知用量'],h.paths.map(p=>
       [pathLabel(p.path),p.n,p.calls?p.valid+' / '+p.calls:'—',p.approved,p.fallback,msText(p.p95),p.missing===p.calls&&p.calls?'未知':cost(p.nano),p.missing])):'')+
-    '<p>模型有效计划 '+h.valid+' / '+h.calls+' 次，模型阶段 P95 '+msText(h.provider_p95)+'。已知用量 '+f(h.tokens)+' tokens，未知 '+h.unknown+
-    ' 次。计划修正 '+h.adjusted+' 次，补查通过 '+h.repaired+' 次。</p><small>有效计划指通过格式与核验项检查的返回。复用、未发出模型请求的规则接管都不计入模型调用分母。费用未知时仅汇总已知部分。</small>');
+    '<p>有效模型返回 '+h.valid+' / '+h.calls+' 次，模型阶段 P95 '+msText(h.provider_p95)+'。已知用量 '+f(h.tokens)+' tokens，未知 '+h.unknown+
+    ' 次。计划修正 '+h.adjusted+' 次，补查通过 '+h.repaired+' 次。</p><small>按每次请求计数，包括已验证的条件检查和最终规划。复用、未发出模型请求的规则接管都不计入模型调用分母。费用未知时仅汇总已知部分。</small>');
 }
 function stopFeed(){
   clearTimeout(feedTimer);feedEpoch++;

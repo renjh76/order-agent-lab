@@ -33,7 +33,7 @@ function plannerTask(q,context,archive,legacyFill=false,legacyPlan=false){
 async function plannerAgent(task,q,previous,orders,select){
   const selection=await select();
   const {required,scope}=task;
-  const plan=planSections(q,previous,required,selection.rawPlan,orders);
+  const plan=planSections(q,previous,required,selection.rawPlan,task.branch?[]:orders);
   if(scope?.excluded&&scope.suppressed.has('F2')&&!required.includes('fills')&&plan.includes('fills'))
     plan.splice(plan.indexOf('fills'),1);
   return {...selection,plan};

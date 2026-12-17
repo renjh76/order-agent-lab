@@ -148,3 +148,33 @@ dt,dd{border-bottom:1px solid #eef2f4;padding:8px 0}dt{color:var(--sub)}dd{text-
 @media(max-width:880px){#composite .split{display:block}}
 @media(max-width:580px){.switch{gap:2px}.switch a{font-size:14px;line-height:1.5}.switch a:first-child{grid-column:span 2}.switch a:last-child{grid-column:span 2}.switch{grid-template-columns:repeat(4,1fr)}
 #comboStats{grid-template-columns:1fr 1fr}#comboStats div{padding:0 8px}#comboStats strong{font-size:21px}#comboStats div:nth-child(3){border:0}#comboFilters button{padding:6px 9px}#composite .case span{margin-left:5px}}
+
+
+.switch{gap:16px;justify-content:space-between}
+#react a,.reactSteps b{color:var(--teal);font-weight:650}
+#reactTabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+#reactTabs button{padding:7px 11px;font-size:14px;background:#edf3f7;color:#365873}
+#reactTabs [aria-pressed=true]{background:var(--teal);color:#fff}
+#reactCase h3{font-size:17px;margin-bottom:5px}
+.reactSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.reactSteps div{border:1px solid var(--line);border-radius:12px;padding:16px}
+.reactSteps p{border-top:1px solid var(--line);padding-top:7px;font-size:14px}
+#react .reactSteps small,#react .line small{color:#49647a}
+@media(max-width:1140px){.switch{gap:1px 6px;grid-template-columns:repeat(6,minmax(0,1fr))}.switch a:first-child{grid-column:span 2}}
+@media(max-width:880px){.reactSteps{grid-template-columns:1fr}.switch{grid-template-columns:repeat(4,minmax(0,1fr))}.switch a:last-child{grid-column:span 1}}
+@media(max-width:650px){#reactStats{grid-template-columns:1fr 1fr}#reactStats div{padding:0 10px}#reactStats div:nth-child(3){border:0}#reactStats strong{font-size:21px}#reactTabs button{padding:6px 8px}#react .scroll{max-width:100%;overflow:auto}}
+
+@media(max-width:650px){
+#react table,#react tbody{display:block;width:100%;min-width:0}
+#react thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+#react tr{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:10px 0 15px}
+#react td{padding:2px;text-align:left;font-size:14px;border:0}
+#react td:first-child{grid-column:1/-1;border-bottom:1px solid var(--line);color:var(--teal);font-weight:650}
+#react td:before{color:#49647a;font-size:12px}
+#react td:nth-child(2):before{content:"通过 "}
+#react td:nth-child(3):before{content:"原计划命中 "}
+#react td:nth-child(4):before{content:"请求 "}
+#react td:nth-child(5):before{content:"Tokens "}
+#react td:nth-child(6){grid-column:1/-1}
+#react td:nth-child(6):before{content:"请求累计耗时 "}
+}

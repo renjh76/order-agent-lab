@@ -75,6 +75,8 @@ function showStrategy(){
   txt('strategyTip',{
     auto:'明确的查账、计算和重复追问使用规则。未识别主题时请求 Flash。',
     adaptive:'明确的问题使用规则。未识别主题时，单问用 Flash，包含多个问句时用成本较高的 Pro。',
+    react:'Flash 逐步决定先查什么、怎样改查及最后核验哪些项。每问最多扣 3 次额度。',
+    hybrid:'先在本地核实条件，再由 Flash 选择核验项。明确的普通问题不调用模型。',
     fixed:'每次有效提问都请求 Flash。适合对照测试，明确的问题也消耗额度。'
   }[$('strategy').value]);
 }
@@ -87,6 +89,12 @@ function describeRouting(r){
   const {policy,code,selected,fallback}=choice;
   const reason={compute:'计算目标明确',repeat:'已沿用上轮主题',explicit:'核验项明确',
     implicit:'规则未能确定核验主题',compound:'多个问句的核验主题尚未确定'}[code];
+  if(r.iteration){
+    const n=r.metrics.external_calls;
+    const name={rules:'本地规则',react:'多步 Flash',hybrid:'混合规划',fixed:'固定 Flash',auto:'按需 Flash',adaptive:'自适应'}[policy];
+    txt('routeNote',name+' · '+(n?'模型请求 '+n+' 次，'+(r.usage.incomplete?'已知用量 ':'')+r.metrics.tokens+' tokens':'未调用模型，未消耗额度')+(fallback?' · 规则接管':''));
+    return;
+  }
   const msg=policy==='fixed'?'固定使用 Flash':policy==='rules'?'仅使用规则':reason;
   const detail=fallback?modelLabel[selected]+' 未完成，已由规则接管':
     selected==='rules'?'未调用模型，未消耗额度':'已调用 '+modelLabel[selected]+' 一次';
@@ -124,6 +132,14 @@ function show(record){
   $('follow').hidden=!record;
   $('addPrompt').hidden=!record;
   showTasks(record?.result?.execution);
+  const flow=$('iteration'),loop=record?.result.iteration;
+  flow.replaceChildren();flow.hidden=!loop;
+  if(loop){
+    const a=mk('a','对比三种策略 →');a.href='/ops#react';
+    flow.append(mk('b','规划过程'));
+    for(const [i,t] of loop.turns.entries())flow.append(mk('p',(i+1)+'　'+stepText(t)));
+    flow.append(a);
+  }
   $('context').hidden=!record?.result.context?.inherited;
   if(record?.result.context?.inherited)txt('context',record.result.context.revision_changed?'已按新的账本重新核验':'沿用原话题并重新核验');
   if(!record)return;
@@ -209,6 +225,7 @@ function render(){
   selector.replaceChildren(new Option(db.orders.length<2?'仅查当前订单':'不对比，仅查当前订单',''));
   for(const t of db.orders)if(t.order_id!==oid)selector.add(new Option(t.order_id+' · '+t.symbol,t.order_id));
   selector.value=peer;
+  $('branchPrompt').hidden=!!peer;
   sessionStorage.setItem('ol.peer',peer);
   $('clarify').hidden=true;
   $('question').placeholder=peer?'输入想对比的项目…':'输入关于当前订单的问题…';
@@ -225,7 +242,7 @@ function render(){
   amounts();disable();
 }
 async function api(path,body){
-  const response=await fetch('/api/'+path,{method:body?'POST':'GET',cache:'no-store',headers:{'X-Lab-Key':session,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(24000)});
+  const response=await fetch('/api/'+path,{method:body?'POST':'GET',cache:'no-store',headers:{'X-Lab-Key':session,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(path==='ask'&&body?.routing==='react'?36000:24000)});
   const res=await response.json();if(!response.ok){const e=Error(res.error||'请求失败');e.known=response.status<500;e.options=res.options;e.trace=response.headers.get('X-OrderLab-Trace');throw e}return res;
 }
 function remember(p){
@@ -273,6 +290,7 @@ $('example').onclick=()=>run(async()=>{
   $('question').value='为什么冻结 1000 元，撤单却只退回 600 元？';
   await act('ask',{question:$('question').value,order_id:oid,live:false});
   $('detail').scrollIntoView({block:'start'});toast('示例已完成，可查看流水和规则核验结果');
+  if(location.hash==='#react'){choosePrompt($('branchPrompt').dataset.prompt);toast('点击查询，查看条件判断和核验过程。')}
 });
 $('peer').onchange=()=>{peer=$('peer').value;render()};
 $('examplePair').onclick=async()=>{
@@ -303,6 +321,13 @@ try{
   session=localStorage.getItem('ol.key')||crypto.randomUUID().replaceAll('-','')+crypto.randomUUID().replaceAll('-','');
   localStorage.setItem('ol.key',session);remember(JSON.parse(sessionStorage.getItem('ol.retry')||'null'));amounts();run(async()=>{
     await load();
+    if(location.hash==='#react'){
+      if(chosen&&!peer)choosePrompt($('branchPrompt').dataset.prompt);
+      else{
+        $('example').scrollIntoView({block:'center'});
+        toast('先运行撤单示例，再点“按成交情况查询”。');
+      }
+    }
     if(location.hash==='#compound'){
       if(chosen)choosePrompt($('comboPrompt').dataset.prompt);
       else{

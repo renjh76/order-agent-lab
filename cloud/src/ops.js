@@ -12,7 +12,7 @@ const table=(cols,rows)=>'<div class="scroll"><table><thead><tr>'+cols.map(h=>'<
   rows.map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 const band=(name,num,peak,display)=>'<div class="band"><span>'+esc(name)+'</span><i><em style="width:'+100*num/peak+'%"></em></i><b>'+esc(display)+'</b></div>';
 const labels={ask:'问答',submit:'提交委托',fill:'模拟成交',cancel:'撤单'};
-const reasons={verification:'核验失败',conflict:'版本或状态冲突',invalid:'输入或范围不符',missing:'订单不存在',service:'服务异常',
+const reasons={invalid_step:'模型步骤不匹配',turn_limit:'轮次上限',token_limit:'用量上限',usage_unknown:'用量缺失',verification:'核验失败',conflict:'版本或状态冲突',invalid:'输入或范围不符',missing:'订单不存在',service:'服务异常',
   clarify:'需要澄清',quota:'额度限制',disabled:'模型未启用',evidence:'模型格式不符',timeout:'模型超时',size:'内容过长',network:'模型连接失败',format:'模型响应无法解析',unavailable:'模型不可用',rejected:'请求被拒绝'};
 const describe=reason=>reasons[reason]||(/^provider_\d+_/.test(reason)?'模型服务异常 '+reason.split('_')[1]:'请求异常');
 const outcome=r=>r.replay?'复用原结果':r.reason?(r.fallback?'规则接管 · ':'')+describe(r.reason):'完成';
@@ -22,7 +22,7 @@ function draw(){
   const lat=rows.map(r=>r.ms).sort((a,b)=>a-b);
   const pct=q=>lat.length?f(lat[Math.ceil(lat.length*q)-1])+' ms':'—';
   const usage=rows.map(x=>x.usage).filter(Boolean),calls=sum(rows,'external');
-  const unknown=calls-usage.length,tokens=sum(usage,'input')+sum(usage,'output');
+  const unknown=calls-sum(rows.map(r=>({n:r.model_calls?r.model_calls.filter(a=>a.usage).length:Number(!!r.usage)})),'n'),tokens=sum(usage,'input')+sum(usage,'output');
   const changes=rows.filter(x=>x.adjusted).length,fall=rows.filter(x=>x.fallback).length;
   const shown=rows.filter(r=>!$('unusual').checked||r.reason||r.retries||r.adjusted);
   const counts=new Map();
@@ -35,7 +35,7 @@ function draw(){
   write('metrics',cards([['请求数',rows.length],['P95 耗时',pct(.95)],['模型请求',calls],[unknown?'已知部分估算费用':'峰时估算费用',unknown&&usage.length===0?'用量未知':cost(sum(usage,'nano'))]]));
   $('p50').textContent='P50 '+pct(.50);
   write('usage','<dl>'+[['已知用量',f(tokens)+' tokens'],['输入 / 输出',f(sum(usage,'input'))+' / '+f(sum(usage,'output'))],
-    ['按需跳过模型',rows.filter(r=>['auto','adaptive'].includes(r.route?.policy)&&r.route.selected==='rules').length+' 次'],['用量未知',unknown+' 次'],['规则接管 / 计划修正',fall+' / '+changes],['读取重试 / 复用结果',sum(rows,'retries')+' / '+rows.filter(x=>x.replay).length]].map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl>');
+    ['按需跳过模型',rows.filter(r=>['auto','adaptive','hybrid'].includes(r.route?.policy)&&r.route.selected==='rules').length+' 次'],['用量未知',unknown+' 次'],['规则接管 / 计划修正',fall+' / '+changes],['读取重试 / 复用结果',sum(rows,'retries')+' / '+rows.filter(x=>x.replay).length]].map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl>');
   const chart=rows.slice(0,32).reverse(),max=Math.max(1,...chart.map(x=>x.ms));
   write('bars',chart.length?chart.map(x=>'<i class="'+(x.reason?'warn':'')+'" style="height:'+Math.max(3,140*x.ms/max)+'px" title="'+at(x.at)+' '+labels[x.op]+' '+x.ms+' ms"></i>').join(''):
     '<p>当前筛选下没有记录。<br><a href="/">回工作台运行双单示例</a></p>');
@@ -67,7 +67,7 @@ async function refresh(){
   }
 }
 function save(){
-  const data=tab==='live'?liveExport():tab==='mine'?sample:tab==='composite'?BENCH.composite:tab==='holdout'?BENCH.holdout:tab==='routing'?BENCH.routing:tab==='reliability'?BENCH.reliability:tab==='team'?BENCH.collaboration:tab==='retrieval'?BENCH.coverage:tab==='load'?{runAt:BENCH.runAt,node:BENCH.node,load:BENCH.load,races:BENCH.races}:
+  const data=tab==='live'?liveExport():tab==='mine'?sample:tab==='react'?BENCH.react:tab==='composite'?BENCH.composite:tab==='holdout'?BENCH.holdout:tab==='routing'?BENCH.routing:tab==='reliability'?BENCH.reliability:tab==='team'?BENCH.collaboration:tab==='retrieval'?BENCH.coverage:tab==='load'?{runAt:BENCH.runAt,node:BENCH.node,load:BENCH.load,races:BENCH.races}:
     {started:BENCH.started,rateDate:BENCH.rateDate,arms:BENCH.arms,examples:BENCH.examples};
   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   const a=document.createElement('a');a.href=url;a.download='orderlab-'+tab+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
@@ -277,17 +277,17 @@ function routingPanel(){
 }
 function change(){
   stopFeed();
-  tab=/^#live(?:\/|$)/.test(location.hash)?'live':['load','models','retrieval','team','reliability','routing','holdout','composite'].includes(location.hash.slice(1))?location.hash.slice(1):'mine';
-  for(const name of ['live','mine','load','models','retrieval','team','reliability','routing','holdout','composite'])$(name).hidden=tab!==name;
+  tab=/^#live(?:\/|$)/.test(location.hash)?'live':['load','models','retrieval','team','reliability','routing','holdout','composite','react'].includes(location.hash.slice(1))?location.hash.slice(1):'mine';
+  for(const name of ['live','mine','load','models','retrieval','team','reliability','routing','holdout','composite','react'])$(name).hidden=tab!==name;
   for(const link of document.querySelectorAll('.switch a'))link.setAttribute('aria-current',link.hash==='#'+tab?'page':'false');
-  $('scope').textContent={composite:'复合规划 · 首测结果与修复回放',holdout:'泛化评测 · 合成留出集与修复回放',live:'Agent 追踪 · 模型调用、独立复核与异常定位',routing:'按需规划 · 费用估算与逐题对照',reliability:'DeepSeek 双模型对照 · 查看和导出免费',team:'五个角色协作 · 合并核算、补查与异常拦截',retrieval:'规则检索实验 · 观察模型接收了哪些依据',mine:'当前模拟账户 · 最近 24 小时的操作记录',load:'本地隔离压测 · 独立模拟账户，不含公网流量',models:'真实 API 实验 · 固定样本，浏览报告不消耗额度'}[tab];
+  $('scope').textContent={react:'多步规划 · 同题换单与故障恢复实验',composite:'复合规划 · 首测结果与修复回放',holdout:'泛化评测 · 合成留出集与修复回放',live:'Agent 追踪 · 模型调用、独立复核与异常定位',routing:'按需规划 · 费用估算与逐题对照',reliability:'DeepSeek 双模型对照 · 查看和导出免费',team:'五个角色协作 · 合并核算、补查与异常拦截',retrieval:'规则检索实验 · 观察模型接收了哪些依据',mine:'当前模拟账户 · 最近 24 小时的操作记录',load:'本地隔离压测 · 独立模拟账户，不含公网流量',models:'真实 API 实验 · 固定样本，浏览报告不消耗额度'}[tab];
   $('notice').hidden=true;$('refresh').hidden=!['mine','live'].includes(tab);
   document.querySelector('footer a[href*="/docs/"]').href='https://github.com/renjh76/order-agent-lab/blob/main/docs/'+
-    (tab==='composite'?'Composite-v1.11.md':tab==='holdout'?'Holdout-v1.10.md':tab==='live'||tab==='mine'?'Observability-v1.9.md':tab==='routing'?'Routing-v1.8.md':tab==='reliability'?'Reliability-v1.7.md':tab==='team'?'Team-v1.6.md':tab==='retrieval'?'Retrieval-v1.5.md':'Operations-v1.4.md');
+    (tab==='react'?'React-v1.12.md':tab==='composite'?'Composite-v1.11.md':tab==='holdout'?'Holdout-v1.10.md':tab==='live'||tab==='mine'?'Observability-v1.9.md':tab==='routing'?'Routing-v1.8.md':tab==='reliability'?'Reliability-v1.7.md':tab==='team'?'Team-v1.6.md':tab==='retrieval'?'Retrieval-v1.5.md':'Operations-v1.4.md');
   if(tab==='mine')refresh();else{serial++;$('save').disabled=false;if(tab==='live')startFeed()}
 }
 for(const btn of document.querySelectorAll('[data-op]'))btn.onclick=()=>{filter=btn.dataset.op;draw()};
 $('unusual').onchange=draw;$('refresh').onclick=()=>tab==='live'?updateFeed():refresh;$('save').onclick=save;
 window.addEventListener('hashchange',()=>{change();window.scrollTo(0,0)});
 window.addEventListener('load',()=>requestAnimationFrame(()=>window.scrollTo(0,0)));
-bindFeed();panels();retrievalPanel();teamPanel();reliabilityPanel();routingPanel();holdoutPanel();compositePanel();change();
+bindFeed();panels();retrievalPanel();teamPanel();reliabilityPanel();routingPanel();holdoutPanel();compositePanel();reactPanel();change();
