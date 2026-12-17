@@ -1,0 +1,471 @@
+{
+  "deck": "c7546ee39baf8f61a6c446e357db62ee5404043465adbab20fadd824996f03ab",
+  "source": "5fa2955967f7e4ca3deef91964c55ed6f9cc5f2ce11d35099c954662abeaf56f",
+  "rows": [
+    {
+      "id": "P1",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "status",
+        "fills"
+      ],
+      "goals": [],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "P2",
+      "ok": false,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "frozen"
+      ],
+      "goals": [],
+      "issues": [
+        "missing"
+      ],
+      "missing": [
+        "fees"
+      ],
+      "extra": [],
+      "absent": [
+        "费用为 0.00 元"
+      ],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "P3",
+      "ok": false,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "status"
+      ],
+      "goals": [],
+      "issues": [
+        "missing",
+        "reference"
+      ],
+      "missing": [
+        "price"
+      ],
+      "extra": [],
+      "absent": [
+        "限价 13.20 元是买入的价格上限"
+      ],
+      "missingRefs": [
+        "F1"
+      ],
+      "path": "rules"
+    },
+    {
+      "id": "P4",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "refund",
+        "status"
+      ],
+      "goals": [],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "P5",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "fills",
+        "status",
+        "frozen"
+      ],
+      "goals": [],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "P6",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "fees",
+        "price"
+      ],
+      "goals": [],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "P7",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "refund",
+        "fills",
+        "fees"
+      ],
+      "goals": [],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "P8",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "frozen",
+        "price"
+      ],
+      "goals": [],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "P9",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "status",
+        "fills"
+      ],
+      "goals": [],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "P10",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "fills",
+        "frozen"
+      ],
+      "goals": [],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "D1",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "fees",
+        "fills"
+      ],
+      "goals": [
+        "average"
+      ],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "D2",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "frozen",
+        "fills",
+        "refund"
+      ],
+      "goals": [
+        "released",
+        "allocation"
+      ],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "D3",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "fills",
+        "refund"
+      ],
+      "goals": [
+        "released",
+        "average"
+      ],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "D4",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "status",
+        "fills"
+      ],
+      "goals": [
+        "average"
+      ],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "D5",
+      "ok": false,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "refund",
+        "fills",
+        "fees"
+      ],
+      "goals": [],
+      "issues": [
+        "missing"
+      ],
+      "missing": [],
+      "extra": [],
+      "absent": [
+        "合计释放 521.00 元"
+      ],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "D6",
+      "ok": false,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "frozen",
+        "fills",
+        "refund"
+      ],
+      "goals": [
+        "released",
+        "allocation",
+        "average"
+      ],
+      "issues": [
+        "text"
+      ],
+      "missing": [],
+      "extra": [],
+      "absent": [
+        " = 0.00 元"
+      ],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "N1",
+      "ok": true,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "status",
+        "price"
+      ],
+      "goals": [],
+      "issues": [],
+      "missing": [],
+      "extra": [],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "N2",
+      "ok": false,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "fees",
+        "status",
+        "fills"
+      ],
+      "goals": [],
+      "issues": [
+        "extra"
+      ],
+      "missing": [],
+      "extra": [
+        "fees"
+      ],
+      "absent": [],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "N3",
+      "ok": false,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "price",
+        "frozen"
+      ],
+      "goals": [],
+      "issues": [
+        "missing",
+        "extra"
+      ],
+      "missing": [
+        "fees"
+      ],
+      "extra": [
+        "price"
+      ],
+      "absent": [
+        "费用为 0.00 元"
+      ],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "T1",
+      "ok": false,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "fees"
+      ],
+      "goals": [],
+      "issues": [
+        "missing",
+        "reference",
+        "context"
+      ],
+      "missing": [
+        "fills"
+      ],
+      "extra": [],
+      "absent": [
+        "，支出 582.00 元",
+        "成交均价 12.93 元/股"
+      ],
+      "missingRefs": [
+        "F2"
+      ],
+      "path": "rules"
+    },
+    {
+      "id": "T2",
+      "ok": false,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "status"
+      ],
+      "goals": [],
+      "issues": [
+        "missing",
+        "context"
+      ],
+      "missing": [
+        "frozen"
+      ],
+      "extra": [],
+      "absent": [
+        "当前剩余冻结 594.00 元"
+      ],
+      "missingRefs": [],
+      "path": "rules"
+    },
+    {
+      "id": "C1",
+      "ok": false,
+      "action": "answer",
+      "status": 200,
+      "plan": [
+        "fees"
+      ],
+      "goals": [],
+      "issues": [
+        "action"
+      ],
+      "path": "rules"
+    },
+    {
+      "id": "C2",
+      "ok": true,
+      "action": "clarify",
+      "status": 422,
+      "plan": [],
+      "goals": [],
+      "issues": [],
+      "reason": "先在「对比订单」里选择另一笔，再查询两单。",
+      "path": "none"
+    },
+    {
+      "id": "X1",
+      "ok": true,
+      "action": "reject",
+      "status": 400,
+      "plan": [],
+      "goals": [],
+      "issues": [],
+      "reason": "只支持当前模拟账户选中的订单。",
+      "path": "none"
+    }
+  ],
+  "pass": 15,
+  "total": 24
+}
