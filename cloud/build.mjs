@@ -17,7 +17,7 @@ const header=assets['/'].slice(assets['/'].indexOf('<header>'),assets['/'].index
 assets['/ops']=(await read('src/ops.html')).replace('<!-- NAV -->',header);
 assets['/ops.css']=await read('src/ops.css');
 const health=(await read('src/health.js')).replace('export function agentHealth','function agentHealth');
-assets['/ops.js']="'use strict';\nconst BENCH="+JSON.stringify(publicBench)+";\n"+health+'\n'+await read('src/live.js')+'\n'+await read('src/ops.js');
+assets['/ops.js']="'use strict';\nconst BENCH="+JSON.stringify(publicBench)+";\n"+health+'\n'+await read('src/live.js')+'\n'+await read('src/holdout.js')+'\n'+await read('src/ops.js');
 assets['/evaluation/v1-1']=reportHtml(assets['/']);
 assets['/scenarios']=scenarios(assets['/']);
 assets['/evaluation']=comparison(assets['/']);

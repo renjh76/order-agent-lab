@@ -92,7 +92,7 @@ export function summarize(rows){
     const a=rows.filter(t=>t.id.startsWith(g));
     groups[g]=score(a,'auto');
   }
-  return {rules:score(rows,'rules'),auto:score(rows,'auto'),fixed:score(rows,'fixed'),groups,
+  return {rules:score(rows,'rules'),auto:score(rows,'auto'),...(rows[0]?.fixed?{fixed:score(rows,'fixed')}:{}),groups,
     gained:pairs('auto','rules'),lost:pairs('rules','auto'),
     failed:rows.filter(t=>!t.auto.ok).map(t=>t.id)};
 }

@@ -40,5 +40,11 @@ assert.ok(reliability.sample.mode==='live'&&reliability.sample.rows.length===30&
 const routing={cases:get('route-cases'),report:get('route-results')};
 assert.equal(routing.report.sha,fingerprint(routing.cases));
 assert.ok(routing.report.mode==='live'&&routing.report.samples.length===15&&routing.report.tasks.length===12);
-export const publicBench={traceDemo:get('trace-demo'),routing,reliability,collaboration:{...collaboration,tasks},coverage,load,arms,examples,runAt:performanceRun.runAt,started:matrix.start,
+const holdout={deck:get('holdout-deck'),source:get('holdout-questions'),first:get('holdout-results'),replay:get('holdout-regression')};
+assert.equal(fingerprint(holdout.deck),holdout.first.deck);
+assert.equal(fingerprint(holdout.source),holdout.first.questions);
+assert.equal(fingerprint(holdout.first),holdout.replay.source);
+assert.equal(holdout.first.tasks.length,32);
+assert.equal(holdout.replay.newCalls,0);
+export const publicBench={holdout,traceDemo:get('trace-demo'),routing,reliability,collaboration:{...collaboration,tasks},coverage,load,arms,examples,runAt:performanceRun.runAt,started:matrix.start,
   rateDate:matrix.rates.asOf,node:performanceRun.node,races:performanceRun.races};

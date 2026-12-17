@@ -67,7 +67,7 @@ async function refresh(){
   }
 }
 function save(){
-  const data=tab==='live'?liveExport():tab==='mine'?sample:tab==='routing'?BENCH.routing:tab==='reliability'?BENCH.reliability:tab==='team'?BENCH.collaboration:tab==='retrieval'?BENCH.coverage:tab==='load'?{runAt:BENCH.runAt,node:BENCH.node,load:BENCH.load,races:BENCH.races}:
+  const data=tab==='live'?liveExport():tab==='mine'?sample:tab==='holdout'?BENCH.holdout:tab==='routing'?BENCH.routing:tab==='reliability'?BENCH.reliability:tab==='team'?BENCH.collaboration:tab==='retrieval'?BENCH.coverage:tab==='load'?{runAt:BENCH.runAt,node:BENCH.node,load:BENCH.load,races:BENCH.races}:
     {started:BENCH.started,rateDate:BENCH.rateDate,arms:BENCH.arms,examples:BENCH.examples};
   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   const a=document.createElement('a');a.href=url;a.download='orderlab-'+tab+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
@@ -277,17 +277,17 @@ function routingPanel(){
 }
 function change(){
   stopFeed();
-  tab=/^#live(?:\/|$)/.test(location.hash)?'live':['load','models','retrieval','team','reliability','routing'].includes(location.hash.slice(1))?location.hash.slice(1):'mine';
-  for(const name of ['live','mine','load','models','retrieval','team','reliability','routing'])$(name).hidden=tab!==name;
+  tab=/^#live(?:\/|$)/.test(location.hash)?'live':['load','models','retrieval','team','reliability','routing','holdout'].includes(location.hash.slice(1))?location.hash.slice(1):'mine';
+  for(const name of ['live','mine','load','models','retrieval','team','reliability','routing','holdout'])$(name).hidden=tab!==name;
   for(const link of document.querySelectorAll('.switch a'))link.setAttribute('aria-current',link.hash==='#'+tab?'page':'false');
-  $('scope').textContent={live:'Agent 追踪 · 模型调用、独立复核与异常定位',routing:'按需规划 · 费用估算与逐题对照',reliability:'DeepSeek 双模型对照 · 查看和导出免费',team:'五个角色协作 · 合并核算、补查与异常拦截',retrieval:'规则检索实验 · 观察模型接收了哪些依据',mine:'当前模拟账户 · 最近 24 小时的操作记录',load:'本地隔离压测 · 独立模拟账户，不含公网流量',models:'真实 API 实验 · 固定样本，浏览报告不消耗额度'}[tab];
+  $('scope').textContent={holdout:'泛化评测 · 合成留出集与修复回放',live:'Agent 追踪 · 模型调用、独立复核与异常定位',routing:'按需规划 · 费用估算与逐题对照',reliability:'DeepSeek 双模型对照 · 查看和导出免费',team:'五个角色协作 · 合并核算、补查与异常拦截',retrieval:'规则检索实验 · 观察模型接收了哪些依据',mine:'当前模拟账户 · 最近 24 小时的操作记录',load:'本地隔离压测 · 独立模拟账户，不含公网流量',models:'真实 API 实验 · 固定样本，浏览报告不消耗额度'}[tab];
   $('notice').hidden=true;$('refresh').hidden=!['mine','live'].includes(tab);
   document.querySelector('footer a[href*="/docs/"]').href='https://github.com/renjh76/order-agent-lab/blob/main/docs/'+
-    (tab==='live'||tab==='mine'?'Observability-v1.9.md':tab==='routing'?'Routing-v1.8.md':tab==='reliability'?'Reliability-v1.7.md':tab==='team'?'Team-v1.6.md':tab==='retrieval'?'Retrieval-v1.5.md':'Operations-v1.4.md');
+    (tab==='holdout'?'Holdout-v1.10.md':tab==='live'||tab==='mine'?'Observability-v1.9.md':tab==='routing'?'Routing-v1.8.md':tab==='reliability'?'Reliability-v1.7.md':tab==='team'?'Team-v1.6.md':tab==='retrieval'?'Retrieval-v1.5.md':'Operations-v1.4.md');
   if(tab==='mine')refresh();else{serial++;$('save').disabled=false;if(tab==='live')startFeed()}
 }
 for(const btn of document.querySelectorAll('[data-op]'))btn.onclick=()=>{filter=btn.dataset.op;draw()};
 $('unusual').onchange=draw;$('refresh').onclick=()=>tab==='live'?updateFeed():refresh;$('save').onclick=save;
 window.addEventListener('hashchange',()=>{change();window.scrollTo(0,0)});
 window.addEventListener('load',()=>requestAnimationFrame(()=>window.scrollTo(0,0)));
-bindFeed();panels();retrievalPanel();teamPanel();reliabilityPanel();routingPanel();change();
+bindFeed();panels();retrievalPanel();teamPanel();reliabilityPanel();routingPanel();holdoutPanel();change();

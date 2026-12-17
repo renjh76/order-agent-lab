@@ -205,6 +205,26 @@ def test_pair_workbench(cloud, browser, tmp_path, width):
         assert len(route_report["report"]["samples"]) == 15
         assert [x["calls"] for x in route_report["report"]["summary"]] == [0, 12, 6, 6]
         assert all(x["calls"] == 0 for x in paired["sample"]["guards"])
+        page.locator('.switch [href="#holdout"]').click()
+        expect(page.locator("#generalStats")).to_contain_text("19 / 32")
+        expect(page.locator("#generalStats")).to_contain_text("26 / 32")
+        expect(page.locator("#holdCases details")).to_have_count(6)
+        page.locator("#caseOutcome").select_option("repaired")
+        expect(page.locator("#holdCases details")).to_have_count(7)
+        page.locator("#caseKind").select_option("X")
+        expect(page.locator("#holdCases details")).to_have_count(1)
+        expect(page.locator("#holdCases")).to_contain_text("测试器拦截")
+        page.locator("#caseKind").select_option("")
+        page.locator("#caseOutcome").select_option("repeat")
+        expect(page.locator("#holdCases details")).to_have_count(8)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        with page.expect_download() as holdout:
+            page.locator("#save").click()
+        audit = json.loads(holdout.value.path().read_text(encoding="utf8"))
+        assert audit["first"]["bill"]["calls"] == 32
+        assert audit["replay"]["newCalls"] == 0
+        assert audit["first"]["summary"]["auto"]["pass"] == 19
+        assert audit["replay"]["summary"]["auto"]["pass"] == 26
         page.locator('.switch [href="#mine"]').click()
         expect(page.locator("#refresh")).to_be_enabled()
         assert not errors

@@ -31,7 +31,17 @@ function retrieve(question){
 }
 const meaning={refund:'撤单退回和未成交余量',fills:'实际成交与价差释放',status:'已成交和待成交数量',balance:'账户余额与资金守恒',fees:'手续费和税费',price:'限价与成交价格',frozen:'初始冻结和剩余冻结'};
 const repeatRE=/^(?:那|那么)?(?:现在|它|这笔|这单|刚才那笔|现在怎么样|再算一次|再查一次|重新算一下)?(?:呢|吗)?[?？。！!]*$/;
-const isRepeat=q=>/^(?:再核对一次|重新核对|再算一遍|再比较一次|刚才那两笔呢|重新对比|再对比一下)[?？。！!]*$/.test(q.replace(/\s/g,''))||
+// Only accept entire, topic-free refresh requests. Never treat a question with a
+// new explicit topic as a continuation. The prior record must still match the account and order(s).
+function refreshIntent(q){
+  const text=q.normalize('NFKC').replace(/\s/g,'').replace(/[?。!.]+$/,'');
+  if(/^(?:那|那么)?(?:现在|目前|最新)(?:的结果)?是多少(?:了|呢)?$/.test(text))return 'number';
+  if(/^(?:(?:请|麻烦|帮我|给我)|请帮我)?(?:更新|刷新|重算)(?:一下|下)?(?:刚才的|上次的|之前的)?(?:结果|数据|数字)$/.test(text))return 'refresh';
+  const body=text.replace(/^(?:请|麻烦|帮我)?(?:沿用|按照|按|照)?(?:上次|刚才|刚|上一轮)(?:比较|对比)?的?(?:那两笔|核验项|口径|问题|结果|标准)[,、]?/,'')
+    .replace(/^(?:请|麻烦|帮我)?(?:按|根据|用)(?:现在|目前|最新|当前)的?(?:情况|进展|数据|成交|结果|数字)[,、]?/,'');
+  return body!==text&&/^(?:请|麻烦|帮我)?(?:再|重新)(?:算|算算|计算|核对|核验|比较|对比|查)(?:一?[次遍下])?$/.test(body)?'refresh':null;
+}
+const isRepeat=q=>!!refreshIntent(q)||/^(?:再核对一次|重新核对|再算一遍|再比较一次|刚才那两笔呢|重新对比|再对比一下)[?？。！!]*$/.test(q.replace(/\s/g,''))||
   repeatRE.test(q.replace(/\s/g,''))&&/呢|再算|再查|重新算|现在/.test(q);
 async function resolve(ctx,body,revision){
   const {question:q,order_id:oid,previous_run_id:prior}=body;
@@ -47,6 +57,9 @@ async function resolve(ctx,body,revision){
         goals:Object.keys(old.result.derived||{}).filter(k=>objectives.includes(k))};
     }
   }
+  const refresh=refreshIntent(q);
+  if(refresh&&(!focus||(refresh==='number'&&(focus.goals.length>1||focus.sections.length>1))))
+    clarify('请先明确要重新核验的项目。',['查询成交均价','查询成交股数','查询剩余冻结金额']);
   requireThat(!historyNeeded||focus,'请先在相同的订单范围内提出具体问题。追问上下文保留 5 分钟。');
   const resolved=isRepeat(q)?focus.sections.map(k=>meaning[k]).join('，'):q;
   return {resolved,previousGoals:focus?.goals||[],previous:focus?.sections||[],inherited:!!focus,revision_changed:!!focus&&focus.revision!==revision};

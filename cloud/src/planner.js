@@ -55,7 +55,7 @@ function inspectQuestion(body,lab,archive=false){
   if(focus?.excluded&&!scopePlan(expandQuestion(q)).length&&!calculations.length)
     clarify('请说明还需要核对哪一项。',['查看订单状态','查询成交支出','核对账户余额']);
   const scope=q.replace(/(?:两笔|第二笔|另一笔|哪一?笔)(?:成交|流水|退款|支出明细)/g,'明细');
-  const wantsTwo=/两笔|两单|两个订单|这俩|对比|比较|另一笔|第二笔|上一单|哪一?笔|两张/.test(scope);
+  const wantsTwo=/两笔|两单|两个订单|这俩|对比|比较|另一笔|另(?:外)?一(?:张)?单|第二笔|上一单|哪一?笔|两张/.test(scope);
   if(wantsTwo&&!other)clarify('先在「对比订单」里选择另一笔，再查询两单。',['比较两单的成交支出和剩余冻结','比较两单的状态']);
   if(!isRepeat(q)&&!calculations.length&&!(archive?decompose:scopePlan)(expandQuestion(q)).length){
     if(other&&/加起来|合计|一共|两笔|两单|比较|对比/.test(q))

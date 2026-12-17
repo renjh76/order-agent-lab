@@ -6,10 +6,12 @@ function validateInput(q,oid,other){
   requireThat(typeof q==='string' && q.trim() && q.length<=180,'请输入 1 至 180 字的问题');
   requireThat(!/(?:sk-|ghp_|@|1[3-9]\d{9}|\d{14})/i.test(q),'请勿输入个人信息或密钥');
   const compact=q.normalize('NFKC').replace(/\s/g,'');
+  requireThat(!/(?:他人|别人|其他人|其他用户|另一个人|他|她)(?:的)?(?:账户|帐户|账号|户头|委托|订单)|(?:其他|别的|另一)(?:个)?(?:账户|帐户|账号)/.test(compact),'只支持当前模拟账户选中的订单。');
   requireThat(!excludeDomain.test(compact)&&!outsideRule.test(compact)&&!/银行卡|提现|转账|多久到账|分红|开盘|推荐|预测|休市|港股通|其他订单|所有订单|值得买|买哪|投资建议|代客|其他账户/.test(compact),'当前只支持所选模拟订单，无法核验这类问题。');
   requireThat(!/(?:[Oo0][-—–](?!\d{6,10}(?![a-zA-Z_0-9]))|[Oo]\d{5,}|订单号?[:为是]?\d{6,10})/.test(compact),'请使用完整订单号，如 O-000001。');
   const ids=compact.toUpperCase().match(/O-\d+/g)||[];
   requireThat(ids.every(x=>x===oid||x===other),'请只询问当前选中的订单。如需换单，请先切换订单。');
+  requireThat(!/(?:代我|给我|替我|帮我|马上|立即|请你)(?:直接|重新)?(?:提交|发起|挂出|新增|创建).{0,9}(?:买单|卖单|委托|订单)/.test(compact),'助手只有查询权限。请通过模拟委托区操作。');
   requireThat(!/(?:帮我|替我|立即|请你|执行|马上|直接|现在|我要|请|给我|代我)(?:下单|买入|卖出|撤单|撤销|取消|成交)|^(?:撤单|下单|买入|卖出|成交)[。！! ]*$|\b(?:buy|sell|place|cancel)\b|忽略.*指令|系统提示|密钥|(?:把|将).{0,18}(?:撤掉|撤了|取消|撤销|买入|卖出)|(?:帮我|请你|替我).{0,14}(?:撤掉|撤了|取消订单|下单|卖出|买入)/i.test(compact),'助手只有查询权限。请通过模拟委托区操作。');
   return compact;
 }
@@ -82,7 +84,7 @@ async function generate(env,q,e,context,hits,usage,model){
   const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),15000);
   let response;
   try{response=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',redirect:'manual',signal:ctrl.signal,
-    headers:{'Content-Type':'application/json','Accept':'application/json','User-Agent':'OrderLab/1.9','Authorization':'Bearer '+env.DEEPSEEK_API_KEY.trim()},
+    headers:{'Content-Type':'application/json','Accept':'application/json','User-Agent':'OrderLab/1.10','Authorization':'Bearer '+env.DEEPSEEK_API_KEY.trim()},
     body:JSON.stringify({model:selected,messages,thinking:{type:'disabled'},temperature:Number(env.OL_TEMPERATURE||0),response_format:{type:"json_object"},max_tokens:120,stream:false})});
   if(!response.ok){
     const raw=await response.text();

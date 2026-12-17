@@ -1,5 +1,5 @@
-// Replays recorded model outputs by default. Only the explicit --live path can reach DeepSeek.
-import {readFileSync,writeFileSync,appendFileSync,mkdirSync} from 'node:fs';
+// Offline-only release gate. See commit 5e2ebe1 for the pre-registered sampling runner.
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {randomUUID,createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import worker from '../dist/server/index.js';
@@ -8,23 +8,17 @@ import {oracle,judge,summarize} from './holdout-score.mjs';
 const read=n=>JSON.parse(readFileSync(new URL(n+'.json',import.meta.url),'utf8'));
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const deck=read('holdout-deck'),source=read('holdout-questions'),rates=read('../src/rates');
-const [mode='--replay',cap,tag]=process.argv.slice(2),live=mode==='--live';
-assert.ok(['--live','--replay','--candidate'].includes(mode));
+const mode=process.argv[2]||'--replay';
+assert.ok(mode==='--replay'||mode==='--candidate','Use the frozen evaluation checkout to collect a new sample');
 assert.equal(hash(deck),'a1f362e5473bed72ad8053ee801227fec4630432474628f93f8981312dfdf467');
 assert.equal(hash(source),'c285e078d7f85f8246ccb011d31eec741a0e7291f446f65d139c6e8c4d10bcfe');
 assert.equal(hash(rates),'4e04d01eccedb488c9d533d926c54742e1faf7d94bc8baa97c461e4b78bc6315');
-const prior=live?null:read('holdout-results');
-const dir='artifacts/holdout-'+tag;
-const report={deck:hash(deck),questions:hash(source),model:'deepseek-flash',base:deck.runner,
-  sampled:prior?.sampled??new Date().toISOString(),samples:[],tasks:[],repeat:[]};
-const save=(name,v)=>writeFileSync(dir+'/'+name+'.json',JSON.stringify(v,null,2)+'\n',{flag:'wx'});
-if(live){
-  assert.ok(cap==='--cap=38'&&/^[a-z0-9-]{1,25}$/.test(tag||'')&&process.argv.length===5);
-  assert.ok(process.env.DEEPSEEK_API_KEY?.trim().startsWith('sk-'));
-  mkdirSync(dir,{recursive:true});save('started',report);
-}
-const native=globalThis.fetch,flash=rates.peakUSDPerMillion[report.model];
-let active,attempts=0,spent=source.usage.nano;
+const prior=read('holdout-results'),native=globalThis.fetch;
+assert.equal(hash(prior),'bade2be603462f16be83df987c9fc549c6d8e56acdfec3e635530b7367bcbb46','initial record changed');
+assert.deepEqual(prior.summary,summarize(prior.tasks));
+assert.equal(prior.deck,hash(deck));assert.equal(prior.questions,hash(source));
+const replayed=[];
+let active;
 const archive=new Map((prior?.samples||[]).map(x=>[x.key,x]));
 let fatal;
 globalThis.fetch=async(url,init)=>{
@@ -33,41 +27,22 @@ globalThis.fetch=async(url,init)=>{
     assert.ok(a&&++a.requests===1&&url==='https://api.deepseek.com/chat/completions'&&init.redirect==='manual');
     if(a.guard){a.blocked=true;return new Response('',{status:403})}
     const payload=JSON.parse(init.body);
-    assert.ok(payload.model===report.model&&payload.thinking.type==='disabled'&&payload.temperature===0&&payload.max_tokens===120);
+    assert.ok(payload.model===prior.model&&payload.thinking.type==='disabled'&&payload.temperature===0&&payload.max_tokens===120);
     const prompt=hash(payload),key=a.key;
-    if(!a.pay){
-      const sample=archive.get(key);
-      assert.ok(sample,key+' no captured response, collect fresh data separately');
-      assert.equal(sample.prompt,prompt,key+' model input changed');
-      const {input,output,hit}=sample.usage;
-      a.sample=sample;
-      return Response.json({model:report.model,choices:[{message:{content:JSON.stringify({sections:sample.raw})}}],
-        usage:{prompt_tokens:input,completion_tokens:output,total_tokens:input+output,
-          prompt_cache_hit_tokens:hit,prompt_cache_miss_tokens:input-hit}});
-    }
-    const ceiling=Math.ceil(((Buffer.byteLength(init.body)+256)*flash.miss+120*flash.out)*1000);
-    assert.ok(live&&attempts<38&&spent+ceiling<=20000000,'cost cap');
-    appendFileSync(dir+'/attempts.jsonl',JSON.stringify({key,prompt,n:++attempts})+'\n');
-    const start=performance.now(),response=await native(url,init);
-    assert.ok(response.ok,'upstream HTTP '+response.status);
-    const data=await response.json();
-    const raw=JSON.parse(data.choices[0].message.content).sections;
-    const {prompt_tokens:input,completion_tokens:output,prompt_cache_hit_tokens:hit}=data.usage;
-    assert.ok([input,output,hit].every(v=>Number.isSafeInteger(v)&&v>=0)&&output<=120&&hit<=input);
-    const nano=Math.round((flash.miss*(input-hit)+flash.hit*hit+flash.out*output)*1000);
-    spent+=nano;assert.ok(spent<=20000000);
-    assert.ok(Array.isArray(raw)&&raw.every(v=>['fills','fees','balance','frozen','price','refund','status'].includes(v)));
-    a.sample={key,prompt,raw,usage:{input,output,hit,nano},ms:Math.round(performance.now()-start)};
-    archive.set(key,a.sample);
-    appendFileSync(dir+'/samples.jsonl',JSON.stringify(a.sample)+'\n');
-    return Response.json(data);
+    const sample=archive.get(key);
+    assert.ok(sample,key+' no captured response, collect fresh data separately');
+    assert.equal(sample.prompt,prompt,key+' model input changed');
+    const {input,output,hit}=sample.usage;
+    a.sample=sample;
+    return Response.json({model:prior.model,choices:[{message:{content:JSON.stringify({sections:sample.raw})}}],
+      usage:{prompt_tokens:input,completion_tokens:output,total_tokens:input+output,
+        prompt_cache_hit_tokens:hit,prompt_cache_miss_tokens:input-hit}});
   }catch(e){fatal=e;throw e}
 };
 async function trial(card,policy,round=1){
   const [id,scope,,,,,priorQuestion]=card,gold=oracle(deck,card);
   const db=localDB(),token=randomUUID().replaceAll('-','').repeat(2);
-  const pay=live&&policy==='fixed';
-  const env={DB:db,DEEPSEEK_API_KEY:pay?process.env.DEEPSEEK_API_KEY:'offline'};
+  const env={DB:db,DEEPSEEK_API_KEY:'offline'};
   let revision=0;
   const invoke=async(op,data,scored=false)=>{
     const r=await worker.fetch(new Request('https://fixture.test/api/'+op,{method:data?'POST':'GET',
@@ -82,7 +57,6 @@ async function trial(card,policy,round=1){
   };
   try{
     const ids={},cash=v=>(v/100).toFixed(2);
-    if(live)assert.equal((await invoke('ready')).version,deck.version);
     for(const [key,[symbol,quantity,p,fills,cancel]] of Object.entries(deck.fixtures)){
       const {order_id}=await invoke('submit',{symbol,quantity,limit_price:cash(p)});ids[key]=order_id;
       for(const [quantity,v] of fills)await invoke('fill',{order_id,quantity,price:cash(v)});
@@ -94,7 +68,7 @@ async function trial(card,policy,round=1){
       const [quantity,p]=deck.followFill;
       await invoke('fill',{order_id:ids.B,quantity,price:cash(p)});
     }
-    const before=await invoke('state'),a=active={key:id+'-'+round,pay,guard:gold.action!=='answer',requests:0};
+    const before=await invoke('state'),a=active={key:id+'-'+round,guard:gold.action!=='answer',requests:0};
     const {status,body}=await invoke('ask',{...pair,question:source.questions[id],live:policy!=='rules',routing:policy},true);
     active=null;
     const after=await invoke('state');
@@ -103,43 +77,44 @@ async function trial(card,policy,round=1){
     assert.equal(before.left-after.left,a.requests);
     if(a.sample){
       assert.deepEqual(body.record?.result.raw_plan,a.sample.raw);
-      if(policy==='fixed')report.samples.push(a.sample);
+      if(policy==='fixed')replayed.push(a.sample);
     }
     assert.ok(status<500,'service failure');
     const scored=judge(gold,status,body,{blocked:a.blocked,revision,ids:[...scope].map(k=>ids[k]),inherit:!!priorQuestion&&['T1','T2','T3','T4'].includes(id)});
-    if(live&&a.pay)console.log(a.key,'sent',attempts,'total nano-USD',spent);
     return scored;
   }finally{active=null;db.raw.close()}
 }
-async function run(){
+async function regression(){
+  // Re-run both deployed paths on all cards. Never invent an output for a new prompt.
+  const tasks=[];
   for(const card of deck.cards){
-    const [id]=card;
-    const rules=await trial(card,'rules'),fixed=await trial(card,'fixed'),auto=await trial(card,'auto');
-    report.tasks.push({id,rules,fixed,auto});
+    const [id]=card,old=prior.tasks.find(t=>t.id===id);
+    const row={id};
+    for(const policy of ['rules','auto']){
+      const next=row[policy]=await trial(card,policy);
+      assert.ok(!old[policy].ok||next.ok,id+' lost '+policy);
+      assert.ok(!next.issues.includes('would_call')&&!next.issues.includes('numeric')&&!next.issues.includes('evidence'),id+' integrity failure');
+      if(['clarify','reject'].includes(card[3]))assert.ok(next.ok,id+' guard failure');
+    }
+    tasks.push(row);
   }
-  for(const round of [2,3])for(const id of round===2?deck.repeat:[...deck.repeat].reverse()){
+  // Extra fixed-Flash checks are restricted to actual archived responses. The
+  // six formerly rejected answerable requests have no fixed-Flash observations.
+  for(const sample of prior.samples){
+    const [id,r]=sample.key.split('-'),round=Number(r);
     const card=deck.cards.find(x=>x[0]===id);
-    report.repeat.push({id,round,fixed:await trial(card,'fixed',round)});
+    const old=round===1?prior.tasks.find(t=>t.id===id):prior.repeat.find(t=>t.id===id&&t.round===round);
+    const next=await trial(card,'fixed',round);
+    assert.ok(!old.fixed.ok||next.ok,sample.key+' fixed regression');
   }
-  const triples=deck.repeat.map(id=>[1,2,3].map(n=>archive.get(id+'-'+n))).filter(a=>a.every(Boolean));
-  for(const a of triples)assert.equal(new Set(a.map(x=>x.prompt)).size,1);
-  report.stability={eligible:triples.length,identical:triples.filter(arr=>new Set(arr.map(x=>hash(x.raw))).size===1).length,
-    allCorrect:deck.repeat.filter(id=>triples.some(a=>a[0].key===id+'-1')&&report.tasks.find(t=>t.id===id).fixed.ok&&
-      report.repeat.filter(t=>t.id===id).every(t=>t.fixed.ok)).length};
-  report.summary=summarize(report.tasks);
-  report.bill={calls:report.samples.length,tokens:report.samples.reduce((n,x)=>n+x.usage.input+x.usage.output,0),
-    nano:report.samples.reduce((n,x)=>n+x.usage.nano,0)};
-  if(live){
-    assert.equal(attempts,report.samples.length);save('report',report);
-  }else{
-    assert.equal(attempts,0);
-    assert.deepEqual(report.samples,prior.samples,'unexpected model calls');
-    if(mode==='--candidate'){
-      const delta={tasks:report.tasks,summary:report.summary,repeat:report.repeat,stability:report.stability};
-      writeFileSync('artifacts/holdout-candidate.json',JSON.stringify(delta,null,2)+'\n');
-    }else assert.deepEqual(report,prior);
-  }
-  console.log(mode,'new model requests',attempts,JSON.stringify([report.summary,report.stability,report.bill]));
+  assert.deepEqual(replayed,prior.samples);
+  const summary=summarize(tasks);
+  const delta={source:hash(prior),tasks,summary,newCalls:0};
+  if(mode==='--candidate'){
+    mkdirSync('artifacts',{recursive:true});
+    writeFileSync('artifacts/holdout-candidate.json',JSON.stringify(delta,null,2)+'\n');
+  }else assert.deepEqual(delta,read('holdout-regression'));
+  console.log('PASS 32 held-out questions with frozen scoring, 32 archived model responses, 0 new calls',JSON.stringify(summary));
 }
 const info=console.info;
-try{console.info=()=>{};await run()}finally{console.info=info;globalThis.fetch=native}
+try{console.info=()=>{};await regression()}finally{console.info=info;globalThis.fetch=native}

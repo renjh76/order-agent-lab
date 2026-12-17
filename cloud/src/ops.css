@@ -110,3 +110,21 @@ dt,dd{border-bottom:1px solid #eef2f4;padding:8px 0}dt{color:var(--sub)}dd{text-
 .spanRow.flag em{background:#c37b25}.spanRow.flag,#tracePanel .flag small{color:#915512}
 @media(max-width:860px){.switch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px 4px;text-align:center}.investigate{display:block}#traceList{max-height:245px}}
 @media(max-width:500px){.liveTools{gap:6px}#live select,#live button:not(.traceRow){font-size:13px;padding:6px}.spanRow{grid-template-columns:86px 1fr 40px 61px;gap:4px;font-size:12px}.spanRow small{font-size:12px}#live .numbers4 strong{font-size:clamp(17px,5.2vw,22px)}#tracePanel dl{font-size:13px}#live .numbers4 div{padding:0 10px}}
+
+#holdout .line,.holdControls,.holdArm{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#holdout small,#caseCount{color:#526c80;font-size:14px}
+#generalStats small{color:#c2d9e5}
+#holdout .match,#holdout a{color:var(--teal);font-weight:600}
+#holdout .split{grid-template-columns:1.22fr 1fr}
+.holdRow{display:grid;grid-template-columns:50px 1fr;gap:12px;align-items:center;margin-top:13px}
+.holdBars>div{display:grid;grid-template-columns:1fr 80px;gap:12px;align-items:center;font-size:14px;color:#47617a;line-height:1.55}
+.holdBars i{display:block;border-radius:4px;background:#edf2f5;overflow:hidden}
+.holdBars b{display:block;background:#426985;height:8px}
+.holdBars>div+div b{background:#128571}
+.holdArm{justify-content:space-between;border-bottom:1px solid var(--line);padding:13px 0}
+.holdArm strong{flex:1}
+#holdout summary{line-height:1.6}
+#holdout summary b{min-width:90px;display:inline-block}
+#holdout select{width:auto;max-width:100%;font:inherit;font-size:14px;padding:8px 28px 8px 10px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23345d71' fill='none' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 9px center;appearance:none}
+@media(max-width:960px){.switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;text-align:center}.switch a{padding:8px 0}#holdout .split{display:block}}
+@media(max-width:520px){#holdout .numbers4 div{padding:0 10px}#holdout .numbers4 strong{font-size:21px}.holdArm{font-size:14px}#holdout summary b{min-width:78px}.holdControls{gap:6px}}
