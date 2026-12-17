@@ -26,7 +26,7 @@ const signals=JSON.parse(await read('src/intent_signals.json'));
 const terms=JSON.parse(await read('src/query_terms.json'));
 const rates=JSON.parse(await read('src/rates.json'));
 const code=[health,'const RATES='+JSON.stringify(rates)+';', 'const TERMS='+JSON.stringify(terms)+';', 'const SIGNALS='+JSON.stringify(signals)+';', 'const ASSETS='+JSON.stringify(assets)+';', 'const RULES='+JSON.stringify(rules)+';',
-  ...await Promise.all(['ledger','search','hybrid','scope','compound','agent','planner','team','telemetry','worker'].map(x=>read('src/'+x+'.js')))].join('\n');
+  ...await Promise.all(['ledger','search','hybrid','scope','compound','agent','planner','team','react','telemetry','worker'].map(x=>read('src/'+x+'.js')))].join('\n');
 await writeFile('dist/server/index.js',code);
 await rm('dist/index.html',{force:true});
 await import('./scripts/validate-artifact.mjs');

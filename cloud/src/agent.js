@@ -57,7 +57,7 @@ function readTools(e,refs){
 const PRO='deepseek-v4-pro';
 function routingDecision(body,task){
   const policy=body.live!==true?'rules':body.routing??'fixed';
-  requireThat(['rules','auto','adaptive','fixed'].includes(policy),'请选择有效的规划方式。');
+  requireThat(['rules','auto','adaptive','fixed','react','hybrid'].includes(policy),'请选择有效的规划方式。');
   const q=task.scope?.positive??task.normalized;
   // Known tasks already constrain the exact set of allowed tools. Asking another
   // model to rank them cannot change the computation or the evidence boundary.
@@ -66,7 +66,7 @@ function routingDecision(body,task){
   const clauses=q.split(/[?？;；!！。]+|另外|还想问|顺便问|同时还|以及/).filter(s=>s.trim().length>=3);
   const code=repeated?'repeat':task.goals.length?'compute':known?'explicit':clauses.length>=2?'compound':'implicit';
   const recommended=known?'rules':code==='compound'&&policy==='adaptive'?PRO:MODEL;
-  const selected=policy==='rules'?'rules':policy==='fixed'?MODEL:recommended;
+  const selected=policy==='rules'?'rules':policy==='fixed'||policy==='react'||(policy==='hybrid'&&task.branch)?MODEL:recommended;
   return {policy,code,selected,recommended};
 }
 async function generate(env,q,e,context,hits,usage,model){
@@ -85,7 +85,7 @@ async function generate(env,q,e,context,hits,usage,model){
   const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),15000);
   let response;
   try{response=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',redirect:'manual',signal:ctrl.signal,
-    headers:{'Content-Type':'application/json','Accept':'application/json','User-Agent':'OrderLab/1.11','Authorization':'Bearer '+env.DEEPSEEK_API_KEY.trim()},
+    headers:{'Content-Type':'application/json','Accept':'application/json','User-Agent':'OrderLab/1.12','Authorization':'Bearer '+env.DEEPSEEK_API_KEY.trim()},
     body:JSON.stringify({model:selected,messages,thinking:{type:'disabled'},temperature:Number(env.OL_TEMPERATURE||0),response_format:{type:"json_object"},max_tokens:120,stream:false})});
   if(!response.ok){
     const raw=await response.text();

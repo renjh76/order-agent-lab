@@ -1,10 +1,10 @@
-const TTL=86400000,VERSION='1.11.0';
+const TTL=86400000,VERSION='1.12.0';
 const digest=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),n=>n.toString(16).padStart(2,'0')).join('');
 const sql=(db,s,...params)=>params.length?db.prepare(s).bind(...params):db.prepare(s);
 const headers={'cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer','x-robots-tag':'noindex'};
 const json=(x,status=200)=>new Response(JSON.stringify(x),{status,headers:{...headers,'content-type':'application/json;charset=UTF-8'}});
 async function reserve({db,id,network,day},rid){
-  // One atomic INSERT reserves at most one provider attempt, even on concurrent retries.
+  // Every attempt has its own idempotent ticket. Colons in step suffixes cannot occur in a request ID.
   const s='INSERT OR IGNORE INTO credits(ticket,visitor,network,day) SELECT ?,?,?,? WHERE '+
     '(SELECT count(*) FROM credits) < ? AND (SELECT count(*) FROM credits WHERE day=?) < ? AND '+
     '(SELECT count(*) FROM credits WHERE day=? AND (visitor=? OR network=?)) < ?';

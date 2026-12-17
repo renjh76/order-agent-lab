@@ -41,7 +41,8 @@ function metricEvent(sample,status){
   return {op:sample.op,...trace,...(sample.route?{route:sample.route}:{}),http:status,ms:end-sample.start,
     reason:trace.outcome==='error'&&status===409?'verification':classifyFailure(status)||sample.failure||'',fallback:!!sample.failure,
     replay:!!sample.replay,external,tools:sample.tools||0,retries:sample.retries||0,
-    adjusted:!!sample.adjusted,usage:external?usageSummary(sample.usage,sample.usage?.model||MODEL):null};
+    adjusted:!!sample.adjusted,...(sample.model_calls?{model_calls:sample.model_calls}:{}),
+    usage:external&&(!sample.model_calls||sample.model_calls.some(a=>a.usage))?usageSummary(sample.usage,sample.usage?.model||MODEL):null};
 }
 async function observe(db,sample,status){
   if(!sample.op)return;

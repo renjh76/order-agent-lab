@@ -47,6 +47,10 @@ function inspectQuestion(body,lab,archive=false,compound=false){
     requireThat(typeof other==='string'&&/^O-\d{6,10}$/.test(other)&&other!==oid,'请选择两笔不同的订单。');
     selectOrder(lab,other);
   }
+  if(compound&&branchSpec(original)){
+    branchTask(original,{},body,lab);
+    return;
+  }
   const spec=compound&&!isRepeat(q)?compileIntents(focus):null;
   const calculations=archive?[]:spec?.goals??requestedCalculations(q);
   if((calculations.length&&focus?.suppressed.has('F2'))||
@@ -117,7 +121,11 @@ async function assistant(env,lab,body,ctx){
   const start=ctx.now,context=ctx.context,steps=ctx.steps,events=[];
   const stage=(name,state)=>span(ctx.sample,name,state);
   stage('decompose');
-  const task=plannerTask(q,context,env.OL_RAG_V14,env.OL_PLAN_V16,env.OL_PLAN_V110);
+  const branch=env.OL_RAG_V14||env.OL_PLAN_V16||env.OL_PLAN_V110?null:branchTask(q,context,body,lab);
+  const activeQuestion=branch?.chosen??q;
+  const task=plannerTask(activeQuestion,branch?{...context,resolved:activeQuestion,append:false}:context,
+    env.OL_RAG_V14,env.OL_PLAN_V16,env.OL_PLAN_V110);
+  task.branch=branch;
   const {scope,normalized,expanded,required,goals}=task;
   const handoffs=[];
   const report=(agent,work,detail)=>handoffs.push({agent,work,detail});
@@ -142,10 +150,13 @@ async function assistant(env,lab,body,ctx){
   const request=scope?.excluded?{...body,question:scope.positive}:body;
   stage('route',hits.length?'ok':'fallback');
   const decision=routingDecision(body,task);
-  const {usage,mode,reason,calls,tokens,rawPlan,plan,routing}=await plannerAgent(task,q,context.previous,orders,
-    ()=>chooseSections(env,request,ctx,{order:orders[0]},hits,decision));
+  const looping=branch||['react','hybrid'].includes(decision.policy);
+  const {usage,mode,reason,calls,tokens,rawPlan,plan,routing,iteration}=await plannerAgent(task,activeQuestion,context.previous,orders,
+    ()=>looping?runLoop(env,body,ctx,task,orders,lab,decision):chooseSections(env,request,ctx,{order:orders[0]},hits,decision));
   report('planner','plan',mode==='deepseek'?'模型选择核验项':reason?'模型不可用，规则接管':'规则规划');
-  const adjusted=!!rawPlan&&rawPlan.join()!==plan.join();
+  const adjusted=!!rawPlan&&(rawPlan.join()!==plan.join()||!!iteration&&
+    (iteration.rawGoals.length!==goals.length||goals.some(k=>!iteration.rawGoals.includes(k))));
+  if(iteration)iteration.turns.push({actor:'local',action:'verify',items:[...plan,...goals],adjusted});
   steps.push({name:'plan',state:reason?'fallback':adjusted?'replan':'ok',sections:plan});
   ctx.sample.adjusted=adjusted;
   stage('rules',adjusted?'adjusted':'ok');
@@ -194,7 +205,7 @@ async function assistant(env,lab,body,ctx){
       report('ledger','repair','重新计算 '+review.missingFacts.length+' 项');
     }
   }
-  requireThat(calls<=1&&(review?.ok===true||(harness&&review===undefined)),'协作流程未通过核验。',409);
+  requireThat(calls<=(iteration?.limits.turns??1)&&(review?.ok===true||(harness&&review===undefined)),'协作流程未通过核验。',409);
   stage('compose');
   report('supervisor','finish','复核 '+(review?rounds:0)+' 轮 · 模型请求 '+calls+' 次');
   const coverage=graph&&review?.ok?checkedDelivery(graph,plan,claims,snapshots,events,refs,scope.suppressed,
@@ -220,7 +231,7 @@ async function assistant(env,lab,body,ctx){
   steps.push({name:'verify',state:'ok',revision:lab.ledger.length});
   return {run_id:rid,schema_version:2,simulation:true,status:'ok',order_id:oid,compare_order_id:other,question:q,
     started_at:new Date(start).toISOString(),completed_at:new Date().toISOString(),
-    result:{status:'ok',answer:parts.join('\n\n'),mode,plan,raw_plan:rawPlan,usage,routing,comparison,
+    result:{status:'ok',answer:parts.join('\n\n'),mode,plan,raw_plan:rawPlan,usage,routing,comparison,iteration,
       derived:claims,execution:coverage?{tasks:graph,repaired:coverage.repaired}:undefined,collaboration:{handoffs,goals,rounds:review?rounds:0,approved:!!review?.ok,checked:review?.checked||0},
       context:{inherited:context.inherited,revision_changed:context.revision_changed},steps,
       rules:refs,retrieval:scope?{method:'scoped',expanded:expanded!==scope.positive,candidates,
