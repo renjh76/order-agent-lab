@@ -576,6 +576,10 @@ def test_resumable_workflow(cloud, browser, width):
         expect(page.locator("#reply")).to_contain_text("612.00")
         page.locator("#flowNew").click()
         expect(page.locator("#flowNodes li")).to_have_count(14)
+        for pseudo in ("::before", "::after"):
+            assert page.locator("#flowNodes li").first.evaluate(
+                "(node,pseudo)=>getComputedStyle(node,pseudo).content", pseudo
+            ) == "none"
         page.locator("#flowStep").click()
         expect(page.locator("#flowCount")).to_contain_text("检查点 2")
         page.reload()
