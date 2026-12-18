@@ -267,11 +267,76 @@ def verify_memory(record):
                 frames[offset]['revision'] != frames[0]['revision']), '账本刷新标记不一致')
 
 
+def verify_workflow(record):
+    """Rebuild the dependency graph independently of the Worker and check the saved sequence."""
+    result = record['result']
+    if not result or 'workflow' not in result:
+        return
+    w = result['workflow']
+    require(isinstance(w, dict), '无效任务')
+    ids = [record['order_id']]
+    if record.get('compare_order_id'):
+        ids.append(record['compare_order_id'])
+    require(w.get('state') == 'completed' and w.get('run') == record['run_id'] and
+            w.get('question') == record['question'] and w.get('order_ids') == ids and
+            result['metrics']['external_calls'] == 0 and result['model'] == 'rules' and
+            result['collaboration']['approved'] is True, '分步任务范围不一致')
+    counters = ('seq', 'revision', 'created', 'expires', 'retained', 'invalidated', 'replans',
+                'retries', 'completed', 'elapsed_ms')
+    require(all(type(w.get(k)) is int and w[k] >= 0 for k in counters), '任务计数无效')
+    start = round(datetime.fromisoformat(record['started_at'].replace('Z', '+00:00')).timestamp() * 1000)
+    end = round(datetime.fromisoformat(record['completed_at'].replace('Z', '+00:00')).timestamp() * 1000)
+    rev = w['revision']
+    require(w['created'] <= start <= end < w['expires'] <= w['created'] + 1800000 and
+            end - w['created'] == w['elapsed_ms'] and w['retries'] <= 2 and
+            rev == result['evidence']['revision'] and w['replans'] < rev and
+            (w['replans'] or not (w['retained'] or w['invalidated'])), '任务时间或版本不一致')
+    orders = ['order' + str(i) for i in range(len(ids))]
+    expected = {k: [] for k in orders}
+    expected['rules'] = orders
+    for i, key in enumerate(orders):
+        for kind in ('fills', 'refund', 'cash'):
+            if kind == 'cash' or kind in result['plan']:
+                expected[kind + str(i)] = [key]
+    if len(ids) == 2:
+        expected['pair'] = orders
+    for key in result['derived']:
+        fills = ['fills' + str(i) for i in range(len(ids))]
+        refunds = ['refund' + str(i) for i in range(len(ids))]
+        links = {'average': fills, 'released': fills + refunds, 'allocation': orders + ['released']}
+        require(key in links, '未知派生目标')
+        expected[key] = links[key]
+    expected['review'] = list(expected)
+    require(isinstance(w.get('nodes'), list) and len(w['nodes']) == w['completed'] == len(expected),
+            '任务节点数量不一致')
+    seen = {}
+    retained = snapshots = 0
+    for n in w['nodes']:
+        require(isinstance(n, dict) and isinstance(n.get('key'), str), '节点无效')
+        key = n['key']
+        require(key not in seen and key in expected and n.get('after') == expected[key] and
+                n.get('state') == 'done' and n.get('via') in ('direct', 'snapshot') and
+                type(n.get('seq')) is int and 1 < n['seq'] <= w['seq'] and
+                type(n.get('rev')) is int and 0 < n['rev'] <= rev, '节点、进度或依赖不一致')
+        require(all(d in seen and seen[d]['seq'] < n['seq'] and seen[d]['rev'] <= n['rev']
+                    for d in expected[key]), '前置节点尚未完成')
+        if key.startswith('cash') or key == 'review':
+            require(n['rev'] == rev, '账户级证据来自旧版本')
+        if n['via'] == 'snapshot':
+            require(re.fullmatch(r'(order|fills|cash|refund)[01]', key), '非法快照路径')
+            snapshots += 1
+        retained += int(n['rev'] < rev)
+        seen[key] = n
+    require(seen['review']['seq'] == w['seq'] and retained == w['retained'] and
+            snapshots <= w['retries'], '最终检查点或复用统计不一致')
+
+
 def verify(record):
     """Verify every selected order, and recompute comparison data from both snapshots."""
     result = record['result'] or {}
     verify_memory(record)
     verify_recovery(result)
+    verify_workflow(record)
     comparison = result.get('comparison')
     secondary = record.get('compare_order_id')
     events = result.get('events', [])

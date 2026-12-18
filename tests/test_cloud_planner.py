@@ -551,3 +551,58 @@ def test_recovery_panel_and_trace(cloud, browser, width):
         assert not errors
     finally:
         context.close()
+
+@pytest.mark.parametrize("width", [375, 1280])
+def test_resumable_workflow(cloud, browser, width):
+    context = browser.new_context(viewport={"width": width, "height": 820}, locale="zh-CN")
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.set_default_timeout(8000)
+    try:
+        page.goto(cloud + "/ops#workflow")
+        expect(page.locator("#wfStory")).to_contain_text("10.18")
+        page.locator("#wfFilters button").nth(2).click()
+        page.locator("#wfCases button").nth(1).click()
+        expect(page.locator("#wfStory")).to_contain_text("一份结果")
+        with page.expect_download() as saved:
+            page.locator("#save").click()
+        assert json.loads(saved.value.path().read_text(encoding="utf8")) == json.loads(
+            (CLOUD / "bench/workflow-results.json").read_text(encoding="utf8"))
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.locator('#workflow a[href="/#workflow"]').click()
+        page.locator("#examplePair").click()
+        page.locator("#accept").click()
+        expect(page.locator("#reply")).to_contain_text("612.00")
+        page.locator("#flowNew").click()
+        expect(page.locator("#flowNodes li")).to_have_count(14)
+        page.locator("#flowStep").click()
+        expect(page.locator("#flowCount")).to_contain_text("检查点 2")
+        page.reload()
+        expect(page.locator("#flowCount")).to_contain_text("检查点 2")
+        expect(page.locator('#flowNodes li[data-state="done"]')).to_have_count(2)
+        page.locator("#flowGo").click()
+        page.locator("#flowPause").click()
+        expect(page.locator("#flowStep")).to_be_enabled()
+        expect(page.locator("#flowCount")).not_to_contain_text("检查点 2")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.locator("#flowGo").click()
+        expect(page.locator("#flowTitle")).to_contain_text("核验完成")
+        expect(page.locator("#reply")).to_contain_text("10.20")
+        with page.expect_download() as saved:
+            page.locator("#export").click()
+        record = json.loads(saved.value.path().read_text(encoding="utf8"))
+        verify(record)
+        assert record["result"]["workflow"]["seq"] == 6
+        page.locator("#flowDemo").click()
+        page.locator("#flowNew").click()
+        page.locator("#flowStep").click()
+        page.locator("#example").click()
+        expect(page.locator("#flowUpdate")).to_be_enabled()
+        page.locator("#flowUpdate").click()
+        expect(page.locator("#flowCount")).to_contain_text("复用 2 项")
+        page.locator("#flowStop").click()
+        expect(page.locator("#flowTitle")).to_contain_text("已取消")
+        assert not errors
+    finally:
+        context.close()

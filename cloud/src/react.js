@@ -93,7 +93,7 @@ async function runLoop(env,body,ctx,task,orders,lab,decision){
     try{
       const response=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',redirect:'manual',
         signal:AbortSignal.timeout(Math.max(1,Math.min(12000,loopLimits.ms-(Date.now()-start)))),
-        headers:{'Content-Type':'application/json','User-Agent':'OrderLab/1.14','Authorization':'Bearer '+env.DEEPSEEK_API_KEY.trim()},body:wire});
+        headers:{'Content-Type':'application/json','User-Agent':'OrderLab/1.15','Authorization':'Bearer '+env.DEEPSEEK_API_KEY.trim()},body:wire});
       if(!response.ok)return noteFailure('provider_'+response.status+'_provider');
       const data=await response.json(),u=data.usage;
       const meter=usageSummary({input:u?.prompt_tokens,output:u?.completion_tokens,hit:u?.prompt_cache_hit_tokens},MODEL);

@@ -136,7 +136,9 @@ async function assistant(env,lab,body,ctx){
   const ids=other?[oid,other]:[oid];
   const guard=ctx.guard=recoveryGuard(env,ctx.sample);
   const call=(name,args,fn,proof)=>{
-    const output=guard.read(name,fn,proof);
+    // Resume from server-owned outputs. Proof checks and the independent critic still run.
+    const saved=ctx.cache?.read(name,args);
+    const output=guard.read(name,saved===undefined?fn:()=>saved,proof);
     events.push({name,args,output,ok:true});ctx.sample.tools=events.length;
     steps.push({name,state:'ok',order_id:args.order_id});
     return output;
@@ -145,7 +147,7 @@ async function assistant(env,lab,body,ctx){
   stage('orders');
   const orders=ids.map(order_id=>call('lookup_order',{order_id},()=>publicOrder(selectOrder(lab,order_id)),()=>publicOrder(selectOrder(lab,order_id))));
   stage('retrieve');
-  const {result,candidates,hits}=retrievalAgent(task,orders);
+  const {result,candidates,hits}=ctx.cache?.search??retrievalAgent(task,orders);
   report('retrieval','select','命中 '+hits.length+' 条规则');
   steps.push({name:'retrieve',state:hits.length?'ok':'fallback',ids:hits.map(h=>h.id)});
   // Only this planner step can spend the model allowance. The worker already audited the snapshot.
@@ -177,12 +179,12 @@ async function assistant(env,lab,body,ctx){
   const orderedGoals=graph?graph.map(n=>n.key).filter(key=>objectives.includes(key)):goals;
   const mission=Object.freeze({revision:lab.ledger.length,ids:Object.freeze(ids),goals:Object.freeze(orderedGoals),
     required:Object.freeze(required),plan:Object.freeze(plan)});
-  let refs=ruleAgent(task,orders,hits,plan);
+  let refs=ctx.cache?.refs??ruleAgent(task,orders,hits,plan);
   lookup(refs);
   stage('ledger');
   const {snapshots,summary}=ledgerAgent(lab,ids,orders,plan,call);
   report('ledger','read','读取 '+ids.length+' 笔订单 · 账本版本 '+mission.revision);
-  let claims=ledgerClaims(mission.goals,snapshots);
+  let claims=ctx.cache?.claims??ledgerClaims(mission.goals,snapshots);
   // Test adapter is supplied only by the local runner. HTTP input cannot set this function.
   const harness=typeof env.OL_TEAM_LAB==='function'?env.OL_TEAM_LAB:null;
   // Keep the original source separate from the mutable draft, including the account and both order IDs.

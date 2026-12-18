@@ -1,10 +1,18 @@
 # Order Lab · 模拟订单核验与只读 AI 助手
 
-**v1.14.0**　Cloudflare Workers · D1 · Python 3.12 · FastAPI · SQLite · LangGraph · LangChain · pytest · Playwright
+**v1.15.0**　Cloudflare Workers · D1 · Python 3.12 · FastAPI · SQLite · LangGraph · LangChain · pytest · Playwright
 
 [**在线体验**](https://order-lab-replay.fanghao378077.chatgpt.site/) · [**运行监控**](https://order-lab-replay.fanghao378077.chatgpt.site/ops) · [**真实模型评测**](https://order-lab-replay.fanghao378077.chatgpt.site/ops#models) · [交易逻辑](orderlab/domain.py) · [只读工具](orderlab/agent.py) · [评测题库](bench/cases.json) · [MIT](LICENSE)
 
 按限价 10 元买入 100 股，冻结 1,000 元。40 股以 9.80 元成交，撤单时只退 600 元。成交支出 392 元，另外 8 元在成交时已经释放。Order Lab 把这笔账落实到逐笔流水，让助手引用证据解释金额，并支持脱离服务独立复算。
+
+## v1.15 · 核对到一半，订单又成交了怎么办？
+
+[试用分步核验](https://order-lab-replay.fanghao378077.chatgpt.site/#workflow) · [查看 20 项回放](https://order-lab-replay.fanghao378077.chatgpt.site/ops#workflow) · [执行协议与复现](docs/Workflow-v1.15.md)
+
+在工作台运行双单示例，创建任务，点两次「下一步」再刷新。已核对的明细会保留。此时给第二单增加一笔成交，原任务会暂停。选择「按新账本重规划」，可查看每一项的来源版本、哪些结果可以复用，以及为什么账户资金需要重新核对。
+
+分步核验使用确定性规则，浏览器按批请求，D1 保存进度。关闭页面后不再发起新批次。每个模拟账户保留一个任务，最长 30 分钟。20 项隔离测试中，14 项完成核验，6 项按预期停止或失效。未新增真实模型调用。
 
 ## v1.14 · 算错一分钱，助手能自己发现吗？
 

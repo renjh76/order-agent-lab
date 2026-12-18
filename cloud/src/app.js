@@ -38,6 +38,7 @@ function showTasks(execution){
 }
 function timeline(r,list){
   const path=$('path');path.replaceChildren();
+  if(r.workflow)path.append(mk('p','分步核验 · '+r.workflow.completed+' 个节点完成，共 '+r.workflow.seq+' 个检查点，跨版本复用 '+r.workflow.retained+' 项，含暂停共 '+(r.workflow.elapsed_ms/1000).toFixed(1)+' 秒。'));
   if(!r.steps)return;
   const info=mk('div','');info.className='stepList';
   for(const [i,s] of r.steps.entries()){
@@ -107,6 +108,7 @@ function describeRouting(r){
   txt('routeNote',msg+' · '+detail+warning);
 }
 function disable(){
+  drawFlow();
   for(const id of ['submit','fill','example','cancel','reset','newTab','fillTab','ask','retry','refresh'])$(id).disabled=locked||(!db&&!['refresh','retry'].includes(id));
   $('ask').disabled=locked||!chosen;
   $('examplePair').disabled=locked||!db;
@@ -285,7 +287,9 @@ async function act(path,data={},repeat=false){
   const p={path,body};remember(p);
   const res=await api(path,body);remember(null);
   if(path==='reset'){clearPreference();sessionStorage.removeItem('ol.peer');peer='';$('question').value='';localStorage.removeItem('ol.selected');await load();return}
+  const prior=db.workflow;
   db=res.state;
+  db.workflow=flowActive(prior)&&prior.revision!==db.revision?{...prior,state:'stale'}:prior;
   if(path==='ask'){oid=body.order_id;peer=body.compare_order_id||'';render();show(res.record);$('answer').scrollIntoView({block:'nearest'});return}
   choose(res.order_id);if(res.replayed)toast('已恢复原结果，没有重复记账');
 }
@@ -323,6 +327,7 @@ $('examplePair').onclick=async()=>{
     $('question').value=repair?'两笔委托从最初冻结到现在，资金去向能对上吗？':'对比两单的成交支出和剩余冻结';
     await act('ask',{question:$('question').value,order_id:main,compare_order_id:other,live:false});
     if(repair)$('answer').querySelector('details').open=true;
+    if(location.hash==='#workflow'&&!flowActive(db.workflow)){flowDemo();toast('问题已填好，请点击“创建任务”。');return}
     toast('已完成两单核验，可展开执行轨迹');
   });
 };
@@ -336,8 +341,8 @@ $('refresh').onclick=()=>run(async()=>{await load();remember(null);toast('已刷
 try{
   session=localStorage.getItem('ol.key')||crypto.randomUUID().replaceAll('-','')+crypto.randomUUID().replaceAll('-','');
   localStorage.setItem('ol.key',session);remember(JSON.parse(sessionStorage.getItem('ol.retry')||'null'));amounts();run(async()=>{
-    await bindMemory();
-    await load();
+    bindFlow();await bindMemory();
+    await load();startFlowUI();
     if(location.hash==='#memory')openMemory();
     if(location.hash==='#react'){
       if(chosen&&!peer)choosePrompt($('branchPrompt').dataset.prompt);

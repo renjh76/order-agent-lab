@@ -47,6 +47,7 @@ jobs:
           node bench/react-contract.mjs
           node bench/memory.mjs --export "$RUNNER_TEMP/memory-audits.json"
           node bench/recovery.mjs --export "$RUNNER_TEMP/recovery-audits.json"
+          node bench/workflow.mjs --export "$RUNNER_TEMP/workflow-audits.json"
           node ../tools/check_memory_matrix.mjs
           node bench/load.mjs --smoke
           node bench/matrix.mjs --replay
@@ -58,6 +59,7 @@ jobs:
           node bench/round2/paired.mjs --current
           python3 -c "from tools.verify_export import verify; import json, os; records=json.load(open(os.environ['RUNNER_TEMP']+'/memory-audits.json')); assert len(records)==25 and all(verify(x) for x in records)"
           python3 -m tools.check_recovery "$RUNNER_TEMP/recovery-audits.json"
+          python3 -m tools.check_workflow "$RUNNER_TEMP/workflow-audits.json"
           python3 -m tools.verify_export paired-export.json
           python3 -m tools.verify_export team-export.json
           python3 -m tools.verify_export team-export.json.single

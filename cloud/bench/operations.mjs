@@ -63,5 +63,8 @@ assert.equal(new Set(memory.rows.map(x=>x.id)).size,memory.rows.length);
 const recovery=get('recovery-results');
 assert.equal(recovery.version,'1.14.0');
 assert.equal(new Set(recovery.rows.map(x=>x.id)).size,recovery.rows.length);
-export const publicBench={recovery,memory,react,composite,holdout,traceDemo:get('trace-demo'),routing,reliability,collaboration:{...collaboration,tasks},coverage,load,arms,examples,runAt:performanceRun.runAt,started:matrix.start,
+const workflow=get('workflow-results');
+assert.equal(workflow.version,'1.15.0');
+assert.equal(new Set(workflow.rows.map(x=>x.id)).size,workflow.rows.length);
+export const publicBench={workflow,recovery,memory,react,composite,holdout,traceDemo:get('trace-demo'),routing,reliability,collaboration:{...collaboration,tasks},coverage,load,arms,examples,runAt:performanceRun.runAt,started:matrix.start,
   rateDate:matrix.rates.asOf,node:performanceRun.node,races:performanceRun.races};

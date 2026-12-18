@@ -38,7 +38,7 @@ function classifyFailure(status){
 function metricEvent(sample,status){
   const external=sample.external||0,end=Math.max(Date.now(),sample.edge||sample.start);
   const trace=finishTrace(sample,status,end);
-  return {op:sample.op,...trace,...(sample.recovery?{recovery:sample.recovery}:{}),...(sample.memory?{memory:sample.memory}:{}),...(sample.route?{route:sample.route}:{}),http:status,ms:end-sample.start,
+  return {op:sample.op,...trace,...(sample.workflow?{workflow:sample.workflow}:{}),...(sample.recovery?{recovery:sample.recovery}:{}),...(sample.memory?{memory:sample.memory}:{}),...(sample.route?{route:sample.route}:{}),http:status,ms:end-sample.start,
     reason:trace.outcome==='error'&&status===409?'verification':classifyFailure(status)||sample.failure||'',fallback:!!sample.failure,
     replay:!!sample.replay,external,tools:sample.tools||0,retries:sample.retries||0,
     adjusted:!!sample.adjusted,...(sample.model_calls?{model_calls:sample.model_calls}:{}),

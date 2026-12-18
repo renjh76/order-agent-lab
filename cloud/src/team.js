@@ -57,7 +57,7 @@ function ruleAgent(task,orders,hits,plan,missing=[]){
   const direct=all.filter(r=>!task.scope?.suppressed.has(r.id));
   return direct.length?direct:all;
 }
-function ledgerClaims(goals,snapshots){
+function ledgerClaims(goals,snapshots,dependencies={}){
   // Compute from order totals in cents. Critic uses a separate event-by-event path.
   const sum=f=>snapshots.reduce((s,e)=>s+f(e.order),0);
   const values={};
@@ -68,7 +68,7 @@ function ledgerClaims(goals,snapshots){
     }
     if(goal==='allocation'){
       values.allocation={initial:money(sum(o=>o.quantity*price(o.limit_price))),spent:money(sum(o=>cents(o.spent))),
-        reserved:money(sum(o=>cents(o.reserved))),released:values.released.total};
+        reserved:money(sum(o=>cents(o.reserved))),released:(values.released??dependencies.released).total};
     }
     if(goal==='average'){
       const spent=sum(o=>cents(o.spent)),quantity=sum(o=>o.filled_quantity);

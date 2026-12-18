@@ -53,3 +53,17 @@ ol{list-style:none;padding:0;counter-reset:step;margin-top:20px}li{counter-incre
 .memActions{display:flex;gap:8px;margin:12px 0 6px;flex-wrap:wrap}
 .memActions button{font-size:14px;padding:8px 13px}#memContent #prefState{margin:0}
 @media(max-width:560px){#prefList{grid-template-columns:repeat(2,minmax(0,1fr))}#memBox{padding:10px}#memSummary{display:block;margin:4px 0 0}#turnList button{grid-template-columns:54px 1fr}#turnList small{display:none}}
+
+#flowBox{border:1px solid #c4d9d4;border-radius:12px;margin:16px 0;padding:14px 16px;background:#f7fbfa;overflow-wrap:anywhere}
+#flowBox summary{font-weight:650;cursor:pointer;color:#115f52}
+#flowBox a{display:inline-block;margin-top:10px;font-size:.88rem}
+#flowBox .flowActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#flowBox .flowActions:has(button:enabled){margin:10px 0}
+#flowGoal{display:block;margin:10px 0}
+#flowCount,#flowNote{font-size:.875rem;margin:6px 0;line-height:1.6}
+#flowBar{display:block;height:10px;width:100%;accent-color:#0a806c}
+#flowNodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(176px,100%),1fr));list-style:none;gap:6px;margin:12px 0 0;padding:0}
+#flowNodes li{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;padding:8px 10px;border-radius:8px;background:#edf2f4;font-size:.84rem}
+#flowNodes li[data-state=done]{background:#def3ec;color:#105749}
+#flowNodes li[data-state=ready],#flowNodes li[data-state=retry]{background:#fff0ce;color:#764c0b}
+#flowNodes small{width:100%;font-size:.79rem;line-height:1.5}

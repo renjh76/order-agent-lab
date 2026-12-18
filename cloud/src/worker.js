@@ -1,4 +1,4 @@
-const TTL=86400000,VERSION='1.14.0';
+const TTL=86400000,VERSION='1.15.0';
 const digest=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),n=>n.toString(16).padStart(2,'0')).join('');
 const sql=(db,s,...params)=>params.length?db.prepare(s).bind(...params):db.prepare(s);
 const headers={'cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer','x-robots-tag':'noindex'};
@@ -26,6 +26,7 @@ async function limits(ctx,write){
       sql(db,'DELETE FROM windows WHERE expires<?',now),
       sql(db,'DELETE FROM requests WHERE lab IN (SELECT id FROM labs WHERE expires<=?)',now),
       sql(db,'DELETE FROM labs WHERE expires<=?',now),
+      sql(db,'DELETE FROM workflows WHERE expires<=?',now),
       sql(db,'DELETE FROM requests WHERE created<=?',now-TTL),
       sql(db,"UPDATE credits SET visitor='',network='' WHERE day<>? AND visitor<>''",ctx.day)
     ]);
@@ -124,11 +125,11 @@ async function serve(req,env,sample){
   }
   if(path==='/api/health')return json({version:VERSION,ok:true,simulation:true});
   if(path==='/api/ready'){
-    await sql(db,'SELECT 1 FROM labs,requests,windows,credits,observations LIMIT 0').all();
+    await sql(db,'SELECT 1 FROM labs,requests,windows,credits,observations,workflows LIMIT 0').all();
     return json({version:VERSION,ok:true,model:!!env.DEEPSEEK_API_KEY});
   }
   const write=method==='POST';
-  requireThat((method==='GET'&&['/api/state','/api/metrics'].includes(path))||(write&&['/api/submit','/api/fill','/api/cancel','/api/ask','/api/reset'].includes(path)),'接口不存在',404);
+  requireThat((method==='GET'&&['/api/state','/api/metrics','/api/workflow'].includes(path))||(write&&['/api/submit','/api/fill','/api/cancel','/api/ask','/api/reset','/api/workflow'].includes(path)),'接口不存在',404);
   const key=req.headers.get('x-lab-key')||'';
   requireThat(/^[a-f0-9]{64}$/.test(key),'请使用本页独立体验账户',401);
   requireThat(!req.headers.get('origin')||req.headers.get('origin')===url.origin,'请从当前站点操作',403);
@@ -140,7 +141,11 @@ async function serve(req,env,sample){
   if(path==='/api/metrics')return readMetrics(ctx);
   if(write&&path!=='/api/reset'){sample.op=path.slice(5);sample.visitor=id}
   if(sample.op==='ask')initTrace(sample);
-  if(!write)return json(await snapshot(ctx,env,await loadLab(ctx)));
+  if(!write){
+    const row=await loadLab(ctx);
+    const workflow=await currentFlow(ctx,row);
+    return json(path==='/api/workflow'?{workflow}:{...await snapshot(ctx,env,row),workflow});
+  }
   requireThat(req.headers.get('content-type')?.split(';')[0]==='application/json','需使用 JSON 请求',415);
   requireThat(Number(req.headers.get('content-length')||0)<=2048,'请求过长',413);
   const reader=req.body?.getReader();let len=0,buf=new Uint8Array(2048);
@@ -149,10 +154,11 @@ async function serve(req,env,sample){
   try{body=JSON.parse(raw)}catch{throw new Problem(400,'请求格式错误')}
   requireThat(typeof body?.request_id==='string'&&/^[a-zA-Z0-9-]{12,64}$/.test(body.request_id),'无效请求号');
   if(path==='/api/reset'){
-    await db.batch([sql(db,'DELETE FROM labs WHERE id=?',id),sql(db,'DELETE FROM requests WHERE lab=?',id),sql(db,'DELETE FROM observations WHERE lab=?',id)]);
+    await db.batch([sql(db,'DELETE FROM workflows WHERE lab=?',id),sql(db,'DELETE FROM labs WHERE id=?',id),sql(db,'DELETE FROM requests WHERE lab=?',id),sql(db,'DELETE FROM observations WHERE lab=?',id)]);
     return json({ok:true});
   }
   const fp=await digest(path+'|'+raw);
+  if(path==='/api/workflow')return advanceFlow(ctx,env,body,fp);
   return path==='/api/ask'?ask(ctx,env,body,fp):writeOrder(ctx,env,path.split('/')[2],body,fp);
 }
 export default {fetch:handleRequest};

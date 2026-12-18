@@ -60,11 +60,18 @@
 <p id="strategyTip" class="hint"></p>
 </div>
 <p class="hint" id="privacy">默认使用本地规则。开启后，多步 Flash 每问最多请求 3 次，其他模式最多 1 次，按请求扣减。多步与混合模式发送问题及条件检查结果，其他模式可能附带模拟订单状态、追问主题和规则。请勿输入个人信息。每天最多 5 次，同一网络可能共享额度。</p></form>
+<details id="flowBox"><summary id="flowTitle">分步核验</summary>
+<p class="hint">使用上方选中的订单和问题。只读规则模式，不调用模型。一次保存一个任务，最长 30 分钟。</p>
+<div class="flowActions"><button class="link" id="flowDemo">填入示例问题</button><button id="flowNew" class="primary">创建任务</button></div>
+<div id="flowSaved" hidden><strong id="flowGoal"></strong><progress id="flowBar" aria-label="已核验节点"></progress>
+<div id="flowCount" role="status"></div><p id="flowNote"></p>
+<div class="flowActions"><button id="flowStep">下一步</button><button id="flowGo" class="primary">继续到完成</button><button id="flowPause" hidden>暂停</button><button id="flowUpdate" class="primary" hidden>按新账本重规划</button><button id="flowStop" class="link">取消任务</button></div>
+<ol id="flowNodes"></ol></div><a href="/ops#workflow">查看续跑评测 →</a></details>
 <div id="answer" hidden><div class="line"><b id="source"></b><button class="link" id="export">导出核验 JSON</button></div><p id="routeNote" hidden></p><p id="context" class="hint" hidden></p><p id="reply"></p>
 <div id="path"></div><section id="iteration" hidden></section><section id="workPlan" hidden></section><a id="openTrace" class="link" hidden>查看本次问答追踪 →</a><details><summary>展开执行轨迹与核验依据</summary><div id="evidence"></div></details></div>
 <div id="history"></div><a href="/scenarios" class="cases">查看 24 道场景题和参考答案 →</a></section>
 </div></div>
-<footer>Order Lab v1.14　<a href="/ops#recovery">纠错评测</a>　·　<a href="/ops#memory">记忆评测</a>　·　<a href="/ops#react">多步规划</a>　·　<a href="/ops#composite">复合规划</a>　·　<a href="/ops#holdout">泛化评测</a>　·　<a href="/ops#live">Agent 追踪</a>　·　<a href="/ops#routing">查看模型路由实验</a>　·　模拟数据，无真实交易。账户仅限当前浏览器，24 小时后过期。<a href="/replay">查看故障复现与测试结果</a></footer>
+<footer>Order Lab v1.15　<a href="/ops#workflow">任务续跑</a>　·　<a href="/ops#recovery">纠错评测</a>　·　<a href="/ops#memory">记忆评测</a>　·　<a href="/ops#react">多步规划</a>　·　<a href="/ops#composite">复合规划</a>　·　<a href="/ops#holdout">泛化评测</a>　·　<a href="/ops#live">Agent 追踪</a>　·　<a href="/ops#routing">查看模型路由实验</a>　·　模拟数据，无真实交易。账户仅限当前浏览器，24 小时后过期。<a href="/replay">查看故障复现与测试结果</a></footer>
 </main><div id="toast" role="status" hidden></div>
 <dialog id="confirm"><form method="dialog"><h2 id="confirmTitle"></h2><p id="confirmText"></p><div class="actions"><button value="cancel">返回</button><button class="primary" value="yes" id="accept">确认</button></div></form></dialog>
 </body></html>

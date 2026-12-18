@@ -39,6 +39,7 @@ function drawDetail(r,review=false){
     r.outcome==='rejected'?'请检查输入内容和当前选中的模拟订单。':
     r.replay?'该次请求复用了已保存的答复，没有再次核验或计费。':'';
   const tell=[];
+  if(r.workflow)tell.push('分步核验 '+r.workflow.done+'/'+r.workflow.total+'，重规划 '+r.workflow.replans+' 次，复用 '+r.workflow.retained+' 项。');
   if(r.recovery?.actions.length)tell.push(recoveryText(r.recovery.actions)+'。');
   if(r.memory){
     const name={direct:'独立提问',switch:'切换话题',repeat:'沿用上一问',append:'追加核验项',recall:'回看指定轮次',preference:'使用本机偏好'}[r.memory.origin];
