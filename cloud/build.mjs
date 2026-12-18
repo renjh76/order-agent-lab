@@ -19,7 +19,7 @@ const header=assets['/'].slice(assets['/'].indexOf('<header>'),assets['/'].index
 assets['/ops']=(await read('src/ops.html')).replace('<!-- NAV -->',header);
 assets['/ops.css']=await read('src/ops.css');
 const health=(await read('src/health.js')).replace('export function agentHealth','function agentHealth');
-assets['/ops.js']="'use strict';\nconst BENCH="+JSON.stringify(publicBench)+";\n"+health+'\n'+await read('src/live.js')+'\n'+stepText+'\n'+await read('src/memory-panel.js')+'\n'+await read('src/react-panel.js')+'\n'+await read('src/composite-panel.js')+'\n'+await read('src/holdout.js')+'\n'+await read('src/ops.js');
+assets['/ops.js']="'use strict';\nconst BENCH="+JSON.stringify(publicBench)+";\n"+health+'\n'+await read('src/live.js')+'\n'+stepText+'\n'+await read('src/recovery-panel.js')+'\n'+await read('src/memory-panel.js')+'\n'+await read('src/react-panel.js')+'\n'+await read('src/composite-panel.js')+'\n'+await read('src/holdout.js')+'\n'+await read('src/ops.js');
 assets['/evaluation/v1-1']=reportHtml(assets['/']);
 assets['/scenarios']=scenarios(assets['/']);
 assets['/evaluation']=comparison(assets['/']);
@@ -28,7 +28,7 @@ const signals=JSON.parse(await read('src/intent_signals.json'));
 const terms=JSON.parse(await read('src/query_terms.json'));
 const rates=JSON.parse(await read('src/rates.json'));
 const code=[health,'const RATES='+JSON.stringify(rates)+';', 'const TERMS='+JSON.stringify(terms)+';', 'const SIGNALS='+JSON.stringify(signals)+';', 'const ASSETS='+JSON.stringify(assets)+';', 'const RULES='+JSON.stringify(rules)+';',
-  ...await Promise.all(['ledger','search','hybrid','scope','compound','agent','planner','team','react','memory','telemetry','worker'].map(x=>read('src/'+x+'.js')))].join('\n');
+  ...await Promise.all(['ledger','search','hybrid','scope','compound','agent','planner','team','react','memory','recovery','telemetry','worker'].map(x=>read('src/'+x+'.js')))].join('\n');
 await writeFile('dist/server/index.js',code);
 await rm('dist/index.html',{force:true});
 await import('./scripts/validate-artifact.mjs');

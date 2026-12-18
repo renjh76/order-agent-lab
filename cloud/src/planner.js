@@ -134,15 +134,16 @@ async function assistant(env,lab,body,ctx){
   report('supervisor','dispatch',other?'限定两笔订单':'限定当前订单');
   report('planner','decompose',required.length+' 项核验，'+goals.length+' 项合并计算');
   const ids=other?[oid,other]:[oid];
-  const call=(name,args,fn)=>{
-    const output=fn();
+  const guard=ctx.guard=recoveryGuard(env,ctx.sample);
+  const call=(name,args,fn,proof)=>{
+    const output=guard.read(name,fn,proof);
     events.push({name,args,output,ok:true});ctx.sample.tools=events.length;
     steps.push({name,state:'ok',order_id:args.order_id});
     return output;
   };
   steps.push({name:'decompose',state:'ok',sections:required});
   stage('orders');
-  const orders=ids.map(order_id=>call('lookup_order',{order_id},()=>publicOrder(selectOrder(lab,order_id))));
+  const orders=ids.map(order_id=>call('lookup_order',{order_id},()=>publicOrder(selectOrder(lab,order_id)),()=>publicOrder(selectOrder(lab,order_id))));
   stage('retrieve');
   const {result,candidates,hits}=retrievalAgent(task,orders);
   report('retrieval','select','命中 '+hits.length+' 条规则');
@@ -157,16 +158,21 @@ async function assistant(env,lab,body,ctx){
   const looping=branch||['react','hybrid'].includes(decision.policy);
   const {usage,mode,reason,calls,tokens,rawPlan,plan,routing,iteration}=await plannerAgent(task,activeQuestion,context.previous,orders,
     ()=>looping?runLoop(env,body,ctx,task,orders,lab,decision):chooseSections(env,request,ctx,{order:orders[0]},hits,decision));
+  guard.sealPlan();
   report('planner','plan',mode==='deepseek'?'模型选择核验项':reason?'模型不可用，规则接管':'规则规划');
   const adjusted=!!rawPlan&&(rawPlan.join()!==plan.join()||!!iteration&&
     (iteration.rawGoals.length!==goals.length||goals.some(k=>!iteration.rawGoals.includes(k))));
   if(iteration)iteration.turns.push({actor:'local',action:'verify',items:[...plan,...goals],adjusted});
   steps.push({name:'plan',state:reason?'fallback':adjusted?'replan':'ok',sections:plan});
   ctx.sample.adjusted=adjusted;
+  if(reason)guard.log('provider','rules');
+  if(adjusted)guard.log('scope','replan');
+  if(iteration?.turns.some(t=>t.value==='unavailable'))guard.log('probe','ledger');
   stage('rules',adjusted?'adjusted':'ok');
-  const lookup=refs=>call('lookup_rule',{ids:refs.map(r=>r.id)},()=>({
+  const ruleText=refs=>({
     rule_id:refs[0].rule_id,text:refs.map(r=>'['+r.id+'] '+r.text).join(' ')
-  }));
+  });
+  const lookup=refs=>call('lookup_rule',{ids:refs.map(r=>r.id)},()=>ruleText(refs),()=>ruleText(refs));
   const graph=task.direct?taskGraph(task,plan):null;
   const orderedGoals=graph?graph.map(n=>n.key).filter(key=>objectives.includes(key)):goals;
   const mission=Object.freeze({revision:lab.ledger.length,ids:Object.freeze(ids),goals:Object.freeze(orderedGoals),
@@ -179,6 +185,8 @@ async function assistant(env,lab,body,ctx){
   let claims=ledgerClaims(mission.goals,snapshots);
   // Test adapter is supplied only by the local runner. HTTP input cannot set this function.
   const harness=typeof env.OL_TEAM_LAB==='function'?env.OL_TEAM_LAB:null;
+  // Keep the original source separate from the mutable draft, including the account and both order IDs.
+  const seal=JSON.stringify({snapshots,summary});
   let review,rounds=0;
   for(;rounds<2;){
     rounds++;
@@ -189,24 +197,30 @@ async function assistant(env,lab,body,ctx){
     }
     stage('critic');
     ctx.sample.rounds=rounds;ctx.sample.approved=false;
+    if(JSON.stringify({snapshots:draft.snapshots,summary:draft.summary})!==seal)guard.stop('source_conflict');
     review=criticAgent(mission,draft);
     if(review.ok){
       ctx.sample.approved=true;
       report('critic','approve','从 '+review.checked+' 条流水独立复算，通过');
       break;
     }
-    requireThat(rounds===1,'补查后证据仍不充分，已停止回答。',409);
+    // Historical planning replays must reproduce the archived fail-closed outcome.
+    if(env.OL_PLAN_V16&&review.disputed.length)guard.stop('source_conflict');
+    if(rounds!==1)guard.stop('review_limit');
+    guard.permit();
     stage('repair','retry');
-    report('critic','return','缺少规则 '+review.missingRules.length+' 条，计算 '+review.missingFacts.length+' 项');
-    report('supervisor','retry','仅补查缺项，不再次调用模型');
+    report('critic','return','缺少规则 '+review.missingRules.length+' 条，缺少计算 '+review.missingFacts.length+' 项，计算冲突 '+review.disputed.length+' 项');
+    report('supervisor','retry','限定在当前快照内修复，随后重新复核');
     if(review.missingRules.length){
+      guard.log('missing_rule','retrieve');
       refs=ruleAgent(task,orders,hits,plan,review.missingRules);
       lookup(refs);
       report('retrieval','repair','补查规则 '+review.missingRules.join('、'));
     }
-    if(review.missingFacts.length){
-      claims=ledgerClaims(mission.goals,snapshots);
-      report('ledger','repair','重新计算 '+review.missingFacts.length+' 项');
+    if(review.missingFacts.length||review.disputed.length){
+      guard.log(review.disputed.length?'calculation':'missing_fact','recompute');
+      claims=rebuildClaims(mission.goals,snapshots);
+      report('ledger','repair','按原始成交和订单数量重新核算 '+mission.goals.length+' 项');
     }
   }
   requireThat(calls<=(iteration?.limits.turns??1)&&(review?.ok===true||(harness&&review===undefined)),'协作流程未通过核验。',409);
@@ -214,6 +228,7 @@ async function assistant(env,lab,body,ctx){
   report('supervisor','finish','复核 '+(review?rounds:0)+' 轮 · 模型请求 '+calls+' 次');
   const coverage=graph&&review?.ok?checkedDelivery(graph,plan,claims,snapshots,events,refs,scope.suppressed,
     typeof env.OL_DELIVERY_LAB==='function'?env.OL_DELIVERY_LAB:null):null;
+  if(coverage?.repaired.length)guard.log('missing_output','render');
   if(coverage)report('critic','coverage','核验项覆盖 '+graph.length+' / '+graph.length+
     (coverage.repaired.length?' · 本地补全 '+coverage.repaired.length+' 项':''));
   const parts=[],each=other?plan.filter(k=>!['balance','fees'].includes(k)):plan;
@@ -236,7 +251,7 @@ async function assistant(env,lab,body,ctx){
   return {run_id:rid,schema_version:2,simulation:true,status:'ok',order_id:oid,compare_order_id:other,question:q,
     started_at:new Date(start).toISOString(),completed_at:new Date().toISOString(),
     result:{status:'ok',answer:parts.join('\n\n'),mode,plan,raw_plan:rawPlan,usage,routing,comparison,iteration,
-      derived:claims,execution:coverage?{tasks:graph,repaired:coverage.repaired}:undefined,collaboration:{handoffs,goals,rounds:review?rounds:0,approved:!!review?.ok,checked:review?.checked||0},
+      recovery:guard.finish(),derived:claims,execution:coverage?{tasks:graph,repaired:coverage.repaired}:undefined,collaboration:{handoffs,goals,rounds:review?rounds:0,approved:!!review?.ok,checked:review?.checked||0},
       context:{inherited:context.inherited,revision_changed:context.revision_changed,memory:saveFocus(ctx,task,plan,goals,lab.ledger.length)},steps,
       rules:refs,retrieval:scope?{method:'scoped',expanded:expanded!==scope.positive,candidates,
         selected:hits.map(h=>h.id),limit:result.limit,excluded:scope.excluded,supplements:refs.filter(r=>r.score==null).map(r=>r.id)}:

@@ -39,6 +39,7 @@ function drawDetail(r,review=false){
     r.outcome==='rejected'?'请检查输入内容和当前选中的模拟订单。':
     r.replay?'该次请求复用了已保存的答复，没有再次核验或计费。':'';
   const tell=[];
+  if(r.recovery?.actions.length)tell.push(recoveryText(r.recovery.actions)+'。');
   if(r.memory){
     const name={direct:'独立提问',switch:'切换话题',repeat:'沿用上一问',append:'追加核验项',recall:'回看指定轮次',preference:'使用本机偏好'}[r.memory.origin];
     tell.push(name+'，已记录 '+r.memory.depth+' 轮摘要。'+(r.memory.refreshed?'账本已变化，已重新计算。':''));
@@ -47,7 +48,7 @@ function drawDetail(r,review=false){
   if(detail)tell.push(detail);
   if(r.ms>=5000)tell.push('超过 5 秒阈值，耗时最长的阶段为'+stepNames[r.spans.reduce((a,b)=>a.ms>=b.ms?a:b).name]+'。');
   if(r.adjusted)tell.push('模型选择的核验项经规则修正。');
-  if(r.rounds>1)tell.push('首次复核要求补查，补查没有重发模型请求。');
+  if(!r.recovery&&r.rounds>1)tell.push('首次复核要求补查，补查没有重发模型请求。');
   const meta=[['所选路径 → 实际规划',pathLabel(r.route?.selected)+' → '+actual],
     ['模型阶段',msText(provider?.ms)+(r.external?' · '+r.external+' 次':'')],['用量与峰时估算',money],['独立复核',check],['工具调用 / 读取重试',r.tools+' / '+r.retries]];
   write('tracePanel','<div class="line"><h2>单次执行 · '+esc(outcomeNames[r.outcome])+'</h2><strong>'+msText(r.ms)+'</strong></div>'+
@@ -74,9 +75,11 @@ function drawFeed(review=false){
     (h.alerts.length?h.alerts.map(a=>issueNames[a.code]+' '+a.n+' 次').join(' · '):h.requests?'当前窗口内未发现模型故障、处理失败、慢请求或用量缺失。':'在工作台查询订单，或查看故障演练。')+'</span>'+
     (h.alerts.length?'<button id="showAlarm">定位告警</button>':!h.requests?'<a href="/">打开工作台 →</a>':'')+'</div>');
   if($('showAlarm'))$('showAlarm').onclick=()=>{$('traceFilter').value='alert';focusTrace='';drawFeed(true);$('traceList').scrollIntoView({block:'nearest'})};
+  const stats=h.recovery;
+  $('healthNotes').insertAdjacentHTML('beforeend','<p class="caption">已纠错 '+stats.recovered+' 次，含快照改查 '+stats.rerouted+' 次、重新计算 '+stats.rebuilt+' 次。停止回答 '+stats.stopped+' 次。 <a href="/ops#recovery">查看纠错评测</a></p>');
   const mode=$('traceFilter').value;
   const selected=records.filter(r=>mode==='all'||(mode==='alert'?isAlarm(r):mode==='fallback'?r.fallback:mode==='external'?r.external:
-    mode==='blocked'?['clarify','rejected','conflict'].includes(r.outcome):r.retries||r.rounds>1));
+    mode==='blocked'?['clarify','rejected','conflict'].includes(r.outcome):r.retries||r.rounds>1||r.recovery?.actions.length));
   const current=selected.find(r=>r.trace_id===focusTrace)||selected[0];
   const missing=!practice&&location.hash.startsWith('#live/')&&focusTrace&&!records.some(r=>r.trace_id===focusTrace);
   const box=$('traceList'),top=box.scrollTop;

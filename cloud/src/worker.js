@@ -1,4 +1,4 @@
-const TTL=86400000,VERSION='1.13.0';
+const TTL=86400000,VERSION='1.14.0';
 const digest=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),n=>n.toString(16).padStart(2,'0')).join('');
 const sql=(db,s,...params)=>params.length?db.prepare(s).bind(...params):db.prepare(s);
 const headers={'cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer','x-robots-tag':'noindex'};
@@ -97,9 +97,18 @@ async function ask(ctx,env,body,fp){
     ctx.sample.tools=result.result.metrics.tool_calls;
     ctx.sample.retries=result.result.metrics.retries;
     ctx.sample.adjusted=result.result.steps?.some(s=>s.state==='replan');
-    const saved=await sql(db,'UPDATE requests SET outcome=? WHERE lab=? AND rid=? AND digest=? AND outcome IS NULL',JSON.stringify(result),id,rid,fp).run();
-    requireThat(saved.meta.changes===1,'会话已重置，请重新查询。',409);
+    // A model can finish after a fill or reset. Check revision and account generation
+    // in the write itself, without spending another model ticket on a changed order.
+    const saved=await sql(db,'UPDATE requests SET outcome=? WHERE lab=? AND rid=? AND digest=? AND outcome IS NULL '+
+      'AND EXISTS (SELECT 1 FROM labs WHERE id=? AND rev=? AND expires=? AND expires>?)',
+      JSON.stringify(result),id,rid,fp,id,row.rev,row.expires,Date.now()).run();
+    if(!saved.meta.changes){
+      delete ctx.sample.memory;
+      if(ctx.guard)ctx.guard.stop('stale');
+      throw new Problem(409,'会话已变化，请刷新后重新查询。');
+    }
   }catch(err){
+    if(ctx.guard&&ctx.sample.stage!=='persist')ctx.guard.reject(ctx.sample.stage);
     await sql(db,'DELETE FROM requests WHERE lab=? AND rid=? AND digest=? AND outcome IS NULL',id,rid,fp).run();
     throw err;
   }

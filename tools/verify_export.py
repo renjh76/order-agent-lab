@@ -166,6 +166,47 @@ def verify_derived(result, snapshots):
                  f' ＋ 已释放 {fmt(initial-held-spent)} 元。') in answer, '正文资金分解与流水不符')
 
 
+def verify_recovery(result):
+    """Check action consistency with the trace. Old exports have no recovery block."""
+    if 'recovery' not in result:
+        return
+    rec = result['recovery']
+    require(isinstance(rec, dict) and set(rec) == {'v', 'state', 'actions', 'extra_calls', 'extra_tokens'}
+            and type(rec['v']) is int and rec['v'] == 1, '纠错协议不匹配')
+    require(all(type(rec[k]) is int and rec[k] == 0 for k in ('extra_calls', 'extra_tokens')),
+            '本地恢复不能追加模型费用')
+    actions = rec['actions']
+    require(isinstance(actions, list) and len(actions) <= 7 and
+            rec['state'] == ('recovered' if actions else 'clean'), '纠错状态不一致')
+    allowed = {'calculation': 'recompute', 'missing_fact': 'recompute', 'missing_rule': 'retrieve',
+               'missing_read': 'snapshot', 'timeout': 'snapshot', 'provider': 'rules',
+               'scope': 'replan', 'probe': 'ledger', 'missing_output': 'render'}
+    seen = set()
+    for action in actions:
+        require(isinstance(action, dict) and isinstance(action.get('issue'), str) and
+                action['issue'] in allowed and allowed[action['issue']] == action.get('action'),
+                '未识别的恢复动作')
+        key = action['action']
+        require(key not in seen, '恢复动作重复')
+        seen.add(key)
+        if key == 'snapshot':
+            require(set(action) == {'issue', 'action', 'tool'} and
+                    any(e['name'] == action['tool'] and e['ok'] for e in result['events']),
+                    '缺少已核验的工具记录')
+        else:
+            require(set(action) == {'issue', 'action'}, '恢复动作包含额外字段')
+    team = result['collaboration']
+    repairs = {h['agent'] for h in team['handoffs'] if h['work'] == 'repair'}
+    require(('recompute' in seen) == ('ledger' in repairs) and ('retrieve' in seen) == ('retrieval' in repairs)
+            and (team['rounds'] == 2) == bool(seen & {'recompute', 'retrieve'}), '复核轮次或补查轨迹不一致')
+    require(('rules' in seen) == bool(result.get('reason')) and
+            ('replan' in seen) == any(s['state'] == 'replan' for s in result['steps']) and
+            ('render' in seen) == bool(result.get('execution', {}).get('repaired')) and
+            ('ledger' in seen) == any(t.get('value') == 'unavailable'
+                                    for t in result.get('iteration', {}).get('turns', [])),
+            '规划、条件或交付记录不一致')
+
+
 def verify_memory(record):
     """Validate the compact window only. An export cannot authenticate its source."""
     result = record['result']
@@ -230,6 +271,7 @@ def verify(record):
     """Verify every selected order, and recompute comparison data from both snapshots."""
     result = record['result'] or {}
     verify_memory(record)
+    verify_recovery(result)
     comparison = result.get('comparison')
     secondary = record.get('compare_order_id')
     events = result.get('events', [])

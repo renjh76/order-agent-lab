@@ -89,17 +89,17 @@ function renderClaims(values,orders){
 function ledgerAgent(lab,ids,orders,plan,call){
   const snapshots=ids.map((order_id,i)=>{
     const args={order_id},order=orders[i],e=evidence(lab,order_id);
-    if(plan.includes('fills'))call('list_fills',args,()=>confirmFills(order,e.audit.fills));
-    if(plan.includes('refund'))call('check_refund',args,()=>confirmReleases(order,e.audit.ledger));
+    if(plan.includes('fills'))call('list_fills',args,()=>confirmFills(order,e.audit.fills),()=>snapshotRead(e,'list_fills'));
+    if(plan.includes('refund'))call('check_refund',args,()=>confirmReleases(order,e.audit.ledger),()=>snapshotRead(e,'check_refund'));
     call('reconcile_cash',args,()=>{
       requireThat(e.revision===lab.ledger.length&&e.cash.consistent&&
         order.quantity*price(order.limit_price)===cents(order.spent)+cents(order.reserved)+cents(order.cancel_released)+cents(order.price_improvement_released),
         '资金分解不一致，已停止核验。',409);
       return e.cash;
-    });
+    },()=>snapshotRead(e,'reconcile_cash'));
     return e;
   });
-  const summary=ids.length===2?call('compare_orders',{order_ids:ids},()=>compareOrders(...orders)):null;
+  const summary=ids.length===2?call('compare_orders',{order_ids:ids},()=>compareOrders(...orders),()=>compareOrders(...snapshots.map(s=>s.order))):null;
   return {snapshots,summary};
 }
 function criticAgent({revision,ids,goals,required,plan},draft){
@@ -148,7 +148,11 @@ function criticAgent({revision,ids,goals,required,plan},draft){
     allocation:{initial:money(initial),spent:money(spent),reserved:money(held),released:money(initial-held-spent)},
     average:{spent:money(spent),quantity,price:quantity?money(Math.trunc(spent/quantity)+Number(2*(spent%quantity)>=quantity)):null}
   };
-  for(const [key,data] of Object.entries(claims))check(goals.includes(key)&&JSON.stringify(data)===JSON.stringify(expected[key]));
+  const disputed=[];
+  for(const [key,data] of Object.entries(claims)){
+    check(goals.includes(key));
+    if(JSON.stringify(data)!==JSON.stringify(expected[key]))disputed.push(key);
+  }
   check(refs.every(r=>passages.some(p=>p.id===r.id&&p.text===r.text&&p.rule_id===r.rule_id)));
   const rules=new Set();
   if(goals.length)rules.add('F2');
@@ -156,5 +160,5 @@ function criticAgent({revision,ids,goals,required,plan},draft){
   if(goals.includes('allocation'))rules.add('K2');
   const missingRules=[...rules].filter(id=>!refs.some(r=>r.id===id));
   const missingFacts=goals.filter(k=>!Object.hasOwn(claims,k));
-  return {missingRules,missingFacts,checked:lines.size,ok:!missingRules.length&&!missingFacts.length};
+  return {missingRules,missingFacts,disputed,checked:lines.size,ok:!missingRules.length&&!missingFacts.length&&!disputed.length};
 }

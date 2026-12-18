@@ -85,7 +85,7 @@ async function generate(env,q,e,context,hits,usage,model){
   const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),15000);
   let response;
   try{response=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',redirect:'manual',signal:ctrl.signal,
-    headers:{'Content-Type':'application/json','Accept':'application/json','User-Agent':'OrderLab/1.13','Authorization':'Bearer '+env.DEEPSEEK_API_KEY.trim()},
+    headers:{'Content-Type':'application/json','Accept':'application/json','User-Agent':'OrderLab/1.14','Authorization':'Bearer '+env.DEEPSEEK_API_KEY.trim()},
     body:JSON.stringify({model:selected,messages,thinking:{type:'disabled'},temperature:Number(env.OL_TEMPERATURE||0),response_format:{type:"json_object"},max_tokens:120,stream:false})});
   if(!response.ok){
     const raw=await response.text();

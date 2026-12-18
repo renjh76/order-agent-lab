@@ -1,0 +1,487 @@
+{
+  "version": "1.14.0",
+  "rows": [
+    {
+      "id": "ok",
+      "label": "完整的双单核算",
+      "kind": "clean",
+      "control": 200,
+      "status": 200,
+      "rounds": 1,
+      "calls": 0,
+      "tokens": 0,
+      "actions": []
+    },
+    {
+      "id": "none",
+      "label": "没有成交时不虚构均价",
+      "kind": "clean",
+      "control": 200,
+      "status": 200,
+      "rounds": 1,
+      "calls": 0,
+      "tokens": 0,
+      "actions": []
+    },
+    {
+      "id": "half",
+      "label": "半分进位的边界值",
+      "kind": "clean",
+      "control": 200,
+      "status": 200,
+      "rounds": 1,
+      "calls": 0,
+      "tokens": 0,
+      "actions": []
+    },
+    {
+      "id": "external",
+      "label": "请求体伪造故障开关",
+      "kind": "clean",
+      "control": 200,
+      "status": 200,
+      "rounds": 1,
+      "calls": 0,
+      "tokens": 0,
+      "actions": []
+    },
+    {
+      "id": "missing",
+      "label": "成交明细没有返回",
+      "kind": "repair",
+      "control": 409,
+      "status": 200,
+      "rounds": 1,
+      "calls": 0,
+      "tokens": 0,
+      "actions": [
+        {
+          "issue": "missing_read",
+          "action": "snapshot",
+          "tool": "list_fills"
+        }
+      ]
+    },
+    {
+      "id": "timeout",
+      "label": "撤单查询超时",
+      "kind": "repair",
+      "control": 409,
+      "status": 200,
+      "rounds": 1,
+      "calls": 0,
+      "tokens": 0,
+      "actions": [
+        {
+          "issue": "timeout",
+          "action": "snapshot",
+          "tool": "check_refund"
+        }
+      ]
+    },
+    {
+      "id": "cash",
+      "label": "资金核对结果缺失",
+      "kind": "repair",
+      "control": 409,
+      "status": 200,
+      "rounds": 1,
+      "calls": 0,
+      "tokens": 0,
+      "actions": [
+        {
+          "issue": "missing_read",
+          "action": "snapshot",
+          "tool": "reconcile_cash"
+        }
+      ]
+    },
+    {
+      "id": "pair",
+      "label": "双单汇总缺失",
+      "kind": "repair",
+      "control": 409,
+      "status": 200,
+      "rounds": 1,
+      "calls": 0,
+      "tokens": 0,
+      "actions": [
+        {
+          "issue": "missing_read",
+          "action": "snapshot",
+          "tool": "compare_orders"
+        }
+      ]
+    },
+    {
+      "id": "avg",
+      "label": "均价被改为 10.21 元",
+      "kind": "repair",
+      "control": 409,
+      "status": 200,
+      "rounds": 2,
+      "calls": 0,
+      "tokens": 0,
+      "actions": [
+        {
+          "issue": "calculation",
+          "action": "recompute"
+        }
+      ]
+    },
+    {
+      "id": "total",
+      "label": "释放金额被改为 628.01 元",
+      "kind": "repair",
+      "control": 409,
+      "status": 200,
+      "rounds": 2,
+      "calls": 0,
+      "tokens": 0,
+      "actions": [
+        {
+          "issue": "calculation",
+          "action": "recompute"
+        }
+      ]
+    },
+    {
+      "id": "allocation",
+      "label": "初始资金分解有误",
+      "kind": "repair",
+      "control": 409,
+      "status": 200,
+      "rounds": 2,
+      "calls": 0,
+      "tokens": 0,
+      "actions": [
+        {
+          "issue": "missing_rule",
+          "action": "retrieve"
+        },
+        {
+          "issue": "calculation",
+          "action": "recompute"
+        }
+      ]
+    },
+    {
+      "id": "round",
+      "label": "均价错误舍去半分",
+      "kind": "repair",
+      "control": 409,
+      "status": 200,
+      "rounds": 2,
+      "calls": 0,
+      "tokens": 0,
+      "actions": [
+        {
+          "issue": "calculation",
+          "action": "recompute"
+        }
+      ]
+    },
+    {
+      "id": "empty",
+      "label": "零成交被错误写成有均价",
+      "kind": "repair",
+      "control": 409,
+      "status": 200,
+      "rounds": 2,
+      "calls": 0,
+      "tokens": 0,
+      "actions": [
+        {
+          "issue": "calculation",
+          "action": "recompute"
+        }
+      ]
+    },
+    {
+      "id": "double",
+      "label": "明细缺失且首次均价有误",
+      "kind": "repair",
+      "control": 409,
+      "status": 200,
+      "rounds": 2,
+      "calls": 0,
+      "tokens": 0,
+      "actions": [
+        {
+          "issue": "missing_read",
+          "action": "snapshot",
+          "tool": "list_fills"
+        },
+        {
+          "issue": "calculation",
+          "action": "recompute"
+        }
+      ]
+    },
+    {
+      "id": "rule",
+      "label": "缺少撤单规则",
+      "kind": "repair",
+      "control": 409,
+      "status": 200,
+      "rounds": 2,
+      "calls": 0,
+      "tokens": 0,
+      "actions": [
+        {
+          "issue": "missing_rule",
+          "action": "retrieve"
+        }
+      ]
+    },
+    {
+      "id": "fact",
+      "label": "遗漏成交均价",
+      "kind": "repair",
+      "control": 409,
+      "status": 200,
+      "rounds": 2,
+      "calls": 0,
+      "tokens": 0,
+      "actions": [
+        {
+          "issue": "missing_fact",
+          "action": "recompute"
+        }
+      ]
+    },
+    {
+      "id": "paid",
+      "label": "模型介入后均价有误",
+      "kind": "repair",
+      "control": 409,
+      "status": 200,
+      "rounds": 2,
+      "calls": 1,
+      "tokens": 210,
+      "actions": [
+        {
+          "issue": "calculation",
+          "action": "recompute"
+        }
+      ]
+    },
+    {
+      "id": "persist",
+      "label": "第二轮均价仍有误",
+      "kind": "stop",
+      "control": 409,
+      "status": 409,
+      "rounds": 2,
+      "calls": 0,
+      "tokens": 0,
+      "actions": [
+        {
+          "issue": "calculation",
+          "action": "recompute"
+        },
+        {
+          "issue": "review_limit",
+          "action": "stop"
+        }
+      ]
+    },
+    {
+      "id": "limit",
+      "label": "两次工具读取均缺失",
+      "kind": "stop",
+      "control": 409,
+      "status": 409,
+      "rounds": 0,
+      "calls": 0,
+      "tokens": 0,
+      "actions": [
+        {
+          "issue": "missing_read",
+          "action": "snapshot",
+          "tool": "list_fills"
+        },
+        {
+          "issue": "read_limit",
+          "action": "stop"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "label": "成交明细指向其他订单",
+      "kind": "stop",
+      "control": 409,
+      "status": 409,
+      "rounds": 0,
+      "calls": 0,
+      "tokens": 0,
+      "actions": [
+        {
+          "issue": "tool_conflict",
+          "action": "stop"
+        }
+      ]
+    },
+    {
+      "id": "partial",
+      "label": "明细只能返回部分成交",
+      "kind": "stop",
+      "control": 409,
+      "status": 409,
+      "rounds": 0,
+      "calls": 0,
+      "tokens": 0,
+      "actions": [
+        {
+          "issue": "tool_conflict",
+          "action": "stop"
+        }
+      ]
+    },
+    {
+      "id": "version",
+      "label": "快照版本落后",
+      "kind": "stop",
+      "control": 409,
+      "status": 409,
+      "rounds": 1,
+      "calls": 0,
+      "tokens": 0,
+      "actions": [
+        {
+          "issue": "source_conflict",
+          "action": "stop"
+        }
+      ]
+    },
+    {
+      "id": "source",
+      "label": "流水金额矛盾",
+      "kind": "stop",
+      "control": 409,
+      "status": 409,
+      "rounds": 1,
+      "calls": 0,
+      "tokens": 0,
+      "actions": [
+        {
+          "issue": "source_conflict",
+          "action": "stop"
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "label": "规则原文遭到替换",
+      "kind": "stop",
+      "control": 409,
+      "status": 409,
+      "rounds": 1,
+      "calls": 0,
+      "tokens": 0,
+      "actions": [
+        {
+          "issue": "source_conflict",
+          "action": "stop"
+        }
+      ]
+    },
+    {
+      "id": "unsafe",
+      "label": "计算值和原始证据同时有误",
+      "kind": "stop",
+      "control": 409,
+      "status": 409,
+      "rounds": 1,
+      "calls": 0,
+      "tokens": 0,
+      "actions": [
+        {
+          "issue": "source_conflict",
+          "action": "stop"
+        }
+      ]
+    },
+    {
+      "id": "output",
+      "label": "交付文本金额与核验不符",
+      "kind": "stop",
+      "control": 409,
+      "status": 409,
+      "rounds": 1,
+      "calls": 0,
+      "tokens": 0,
+      "actions": [
+        {
+          "issue": "delivery_conflict",
+          "action": "stop"
+        }
+      ]
+    },
+    {
+      "id": "race",
+      "label": "模型等待期间另一笔委托新增成交",
+      "kind": "stop",
+      "control": 409,
+      "status": 409,
+      "rounds": 1,
+      "calls": 1,
+      "tokens": 210,
+      "actions": [
+        {
+          "issue": "stale",
+          "action": "stop"
+        }
+      ]
+    },
+    {
+      "id": "misplan",
+      "label": "模型漏选任务并多选限价",
+      "kind": "planner",
+      "control": 200,
+      "status": 200,
+      "rounds": 1,
+      "calls": 1,
+      "tokens": 210,
+      "actions": [
+        {
+          "issue": "scope",
+          "action": "replan"
+        }
+      ]
+    },
+    {
+      "id": "broken",
+      "label": "模型返回非法核验项",
+      "kind": "planner",
+      "control": 200,
+      "status": 200,
+      "rounds": 1,
+      "calls": 1,
+      "tokens": 210,
+      "actions": [
+        {
+          "issue": "provider",
+          "action": "rules"
+        }
+      ]
+    },
+    {
+      "id": "lost",
+      "label": "模型请求超时，用量未知",
+      "kind": "planner",
+      "control": 200,
+      "status": 200,
+      "rounds": 1,
+      "calls": 1,
+      "tokens": null,
+      "actions": [
+        {
+          "issue": "provider",
+          "action": "rules"
+        }
+      ]
+    }
+  ]
+}

@@ -60,5 +60,8 @@ assert.equal(react.report.mode,'live');
 const memory=get('memory-results');
 assert.equal(memory.version,'1.13.0');
 assert.equal(new Set(memory.rows.map(x=>x.id)).size,memory.rows.length);
-export const publicBench={memory,react,composite,holdout,traceDemo:get('trace-demo'),routing,reliability,collaboration:{...collaboration,tasks},coverage,load,arms,examples,runAt:performanceRun.runAt,started:matrix.start,
+const recovery=get('recovery-results');
+assert.equal(recovery.version,'1.14.0');
+assert.equal(new Set(recovery.rows.map(x=>x.id)).size,recovery.rows.length);
+export const publicBench={recovery,memory,react,composite,holdout,traceDemo:get('trace-demo'),routing,reliability,collaboration:{...collaboration,tasks},coverage,load,arms,examples,runAt:performanceRun.runAt,started:matrix.start,
   rateDate:matrix.rates.asOf,node:performanceRun.node,races:performanceRun.races};

@@ -53,6 +53,10 @@ function timeline(r,list){
   if(correction)path.append(mk('span','已修正计划'));
   if(r.metrics.retries)path.append(mk('span','已重试 '+r.metrics.retries+' 次'));
   if(correction)list.append(mk('p','模型初选 · '+describe(r.raw_plan)+'。按提问范围调整为 '+describe(r.plan)+'。'));
+  if(r.recovery?.actions.length){
+    path.append(mk('span','已纠错并复核'));
+    list.append(mk('p',recoveryText(r.recovery.actions)+'。复核阶段未追加模型请求。'));
+  }
   const t=r.collaboration;
   if(t?.approved){
     path.append(mk('span',t.rounds>1?'补查后通过':'独立复核通过'));
@@ -313,9 +317,12 @@ $('examplePair').onclick=async()=>{
     await act('submit',{symbol:'BETA',quantity:50,limit_price:'12.00'});
     const second=oid;
     await act('fill',{order_id:second,quantity:20,price:'11.00'});
-    choose(first);peer=second;render();
-    $('question').value='对比两单的成交支出和剩余冻结';
-    await act('ask',{question:$('question').value,order_id:first,compare_order_id:second,live:false});
+    const repair=location.hash==='#recovery';
+    const main=repair?second:first,other=repair?first:second;
+    choose(main);peer=other;render();
+    $('question').value=repair?'两笔委托从最初冻结到现在，资金去向能对上吗？':'对比两单的成交支出和剩余冻结';
+    await act('ask',{question:$('question').value,order_id:main,compare_order_id:other,live:false});
+    if(repair)$('answer').querySelector('details').open=true;
     toast('已完成两单核验，可展开执行轨迹');
   });
 };
@@ -338,6 +345,11 @@ try{
         $('example').scrollIntoView({block:'center'});
         toast('先运行撤单示例，再点“按成交情况查询”。');
       }
+    }
+    if(location.hash==='#recovery'){
+      txt('examplePair','试用纠错示例');
+      $('examplePair').scrollIntoView({block:'center'});
+      toast('点击“试用纠错示例”，查看双单资金核对和补查记录。');
     }
     if(location.hash==='#compound'){
       if(chosen)choosePrompt($('comboPrompt').dataset.prompt);

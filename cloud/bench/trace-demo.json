@@ -1,11 +1,11 @@
 {
-  "version": "1.13.0",
-  "now": 1797402859257,
+  "version": "1.14.0",
+  "now": 1797402859264,
   "source": "synthetic",
   "rates_as_of": "2026-12-16",
   "records": [
     {
-      "at": 1797402842234,
+      "at": 1797402842240,
       "op": "ask",
       "schema": 2,
       "trace_id": "demo-10",
@@ -98,7 +98,7 @@
         {
           "name": "persist",
           "state": "ok",
-          "ms": 1
+          "ms": 2
         },
         {
           "name": "respond",
@@ -112,6 +112,18 @@
       "approved": true,
       "rounds": 1,
       "actual": "rules",
+      "recovery": {
+        "v": 1,
+        "state": "recovered",
+        "actions": [
+          {
+            "issue": "provider",
+            "action": "rules"
+          }
+        ],
+        "extra_calls": 0,
+        "extra_tokens": 0
+      },
       "memory": {
         "origin": "direct",
         "depth": 1,
@@ -123,7 +135,7 @@
         "code": "implicit"
       },
       "http": 200,
-      "ms": 21,
+      "ms": 22,
       "reason": "quota",
       "fallback": true,
       "replay": false,
@@ -134,7 +146,7 @@
       "usage": null
     },
     {
-      "at": 1797402810211,
+      "at": 1797402810216,
       "op": "ask",
       "schema": 2,
       "trace_id": "demo-09",
@@ -232,7 +244,7 @@
         {
           "name": "persist",
           "state": "ok",
-          "ms": 1
+          "ms": 2
         },
         {
           "name": "respond",
@@ -246,6 +258,18 @@
       "approved": true,
       "rounds": 1,
       "actual": "rules",
+      "recovery": {
+        "v": 1,
+        "state": "recovered",
+        "actions": [
+          {
+            "issue": "provider",
+            "action": "rules"
+          }
+        ],
+        "extra_calls": 0,
+        "extra_tokens": 0
+      },
       "memory": {
         "origin": "direct",
         "depth": 1,
@@ -257,7 +281,7 @@
         "code": "compound"
       },
       "http": 200,
-      "ms": 15022,
+      "ms": 15023,
       "reason": "timeout",
       "fallback": true,
       "replay": false,
@@ -268,7 +292,7 @@
       "usage": null
     },
     {
-      "at": 1797402792997,
+      "at": 1797402793001,
       "op": "ask",
       "schema": 2,
       "trace_id": "demo-08",
@@ -366,7 +390,7 @@
         {
           "name": "persist",
           "state": "ok",
-          "ms": 1
+          "ms": 2
         },
         {
           "name": "respond",
@@ -380,6 +404,18 @@
       "approved": true,
       "rounds": 1,
       "actual": "rules",
+      "recovery": {
+        "v": 1,
+        "state": "recovered",
+        "actions": [
+          {
+            "issue": "provider",
+            "action": "rules"
+          }
+        ],
+        "extra_calls": 0,
+        "extra_tokens": 0
+      },
       "memory": {
         "origin": "direct",
         "depth": 1,
@@ -391,7 +427,7 @@
         "code": "implicit"
       },
       "http": 200,
-      "ms": 213,
+      "ms": 214,
       "reason": "provider_503_network",
       "fallback": true,
       "replay": false,
@@ -402,7 +438,7 @@
       "usage": null
     },
     {
-      "at": 1797402775639,
+      "at": 1797402775642,
       "op": "ask",
       "schema": 2,
       "trace_id": "demo-07",
@@ -500,7 +536,7 @@
         {
           "name": "persist",
           "state": "ok",
-          "ms": 1
+          "ms": 2
         },
         {
           "name": "respond",
@@ -514,6 +550,18 @@
       "approved": true,
       "rounds": 1,
       "actual": "rules",
+      "recovery": {
+        "v": 1,
+        "state": "recovered",
+        "actions": [
+          {
+            "issue": "provider",
+            "action": "rules"
+          }
+        ],
+        "extra_calls": 0,
+        "extra_tokens": 0
+      },
       "memory": {
         "origin": "direct",
         "depth": 1,
@@ -525,7 +573,7 @@
         "code": "implicit"
       },
       "http": 200,
-      "ms": 357,
+      "ms": 358,
       "reason": "evidence",
       "fallback": true,
       "replay": false,
@@ -541,7 +589,7 @@
       }
     },
     {
-      "at": 1797402753416,
+      "at": 1797402753418,
       "op": "ask",
       "schema": 2,
       "trace_id": "demo-06",
@@ -639,7 +687,7 @@
         {
           "name": "persist",
           "state": "ok",
-          "ms": 1
+          "ms": 2
         },
         {
           "name": "respond",
@@ -653,6 +701,13 @@
       "approved": true,
       "rounds": 1,
       "actual": "deepseek-flash",
+      "recovery": {
+        "v": 1,
+        "state": "clean",
+        "actions": [],
+        "extra_calls": 0,
+        "extra_tokens": 0
+      },
       "memory": {
         "origin": "direct",
         "depth": 1,
@@ -664,7 +719,7 @@
         "code": "implicit"
       },
       "http": 200,
-      "ms": 5222,
+      "ms": 5223,
       "reason": "",
       "fallback": false,
       "replay": false,
@@ -680,7 +735,7 @@
       }
     },
     {
-      "at": 1797402736399,
+      "at": 1797402736401,
       "op": "ask",
       "schema": 2,
       "trace_id": "demo-05",
@@ -767,6 +822,18 @@
       "approved": false,
       "rounds": 1,
       "actual": "rules",
+      "recovery": {
+        "v": 1,
+        "state": "stopped",
+        "actions": [
+          {
+            "issue": "source_conflict",
+            "action": "stop"
+          }
+        ],
+        "extra_calls": 0,
+        "extra_tokens": 0
+      },
       "route": {
         "policy": "rules",
         "selected": "rules",
@@ -784,7 +851,7 @@
       "usage": null
     },
     {
-      "at": 1797402719378,
+      "at": 1797402719379,
       "op": "ask",
       "schema": 2,
       "trace_id": "demo-04",
@@ -872,7 +939,7 @@
         {
           "name": "persist",
           "state": "ok",
-          "ms": 1
+          "ms": 2
         },
         {
           "name": "respond",
@@ -886,6 +953,13 @@
       "approved": true,
       "rounds": 1,
       "actual": "rules",
+      "recovery": {
+        "v": 1,
+        "state": "clean",
+        "actions": [],
+        "extra_calls": 0,
+        "extra_tokens": 0
+      },
       "memory": {
         "origin": "direct",
         "depth": 1,
@@ -897,7 +971,7 @@
         "code": "explicit"
       },
       "http": 200,
-      "ms": 20,
+      "ms": 21,
       "reason": "",
       "fallback": false,
       "replay": false,
@@ -908,7 +982,7 @@
       "usage": null
     },
     {
-      "at": 1797402702371,
+      "at": 1797402702372,
       "op": "ask",
       "schema": 2,
       "trace_id": "demo-03",
@@ -1055,7 +1129,7 @@
         {
           "name": "persist",
           "state": "ok",
-          "ms": 1
+          "ms": 2
         },
         {
           "name": "respond",
@@ -1069,6 +1143,13 @@
       "approved": true,
       "rounds": 1,
       "actual": "deepseek-flash",
+      "recovery": {
+        "v": 1,
+        "state": "clean",
+        "actions": [],
+        "extra_calls": 0,
+        "extra_tokens": 0
+      },
       "memory": {
         "origin": "direct",
         "depth": 1,
@@ -1080,7 +1161,7 @@
         "code": "implicit"
       },
       "http": 200,
-      "ms": 357,
+      "ms": 358,
       "reason": "",
       "fallback": false,
       "replay": false,

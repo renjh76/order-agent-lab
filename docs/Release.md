@@ -1,9 +1,10 @@
-## Order Lab v1.13.0 · 对话记忆与核验偏好
+## Order Lab v1.14.0 · 读数异常、重算与安全停止
 
-[体验对话记忆](https://order-lab-replay.fanghao378077.chatgpt.site/#memory) · [查看 41 个场景](https://order-lab-replay.fanghao378077.chatgpt.site/ops#memory) · [方法与限制](https://github.com/renjh76/order-agent-lab/blob/v1.13.0/docs/Memory-v1.13.md)
+[试用双单纠错](https://order-lab-replay.fanghao378077.chatgpt.site/#recovery) · [查看配对测试](https://order-lab-replay.fanghao378077.chatgpt.site/ops#recovery) · [设计与复现](https://github.com/renjh76/order-agent-lab/blob/v1.14.0/docs/Recovery-v1.14.md)
 
-- 支持回到同一订单范围内最近四轮的任意一问。每轮有五分钟引用窗口，条件题重新判断，金额重新计算。
-- 勾选常用核验项并保存后，可在当前浏览器主动调用。支持临时增减项目、覆盖偏好和清除。30 天到期。
-- 41 项固定场景测试全部符合预期，包括 25 次有效核验、13 次澄清、3 次拒绝。全程未请求付费模型。独立 Python 校验器复算全部 25 份有效导出。
-- 补充测试脚本在 5 种订单状态下遍历全部 1,023 种非空偏好组合，共 5,115 组，独立于 41 项对话回归计数。
-- 附件新增 memory-results.json。使用 SHA256SUMS 可核验所有公开实验文件。
+- 只读工具缺失时可改查一次同版快照。派生金额错误时按原始成交重新计算，再由流水复核。
+- 原始证据矛盾、重复失败、核验中账本变化都会停止回答。保存时检查版本和会话，避免旧结果进入成功记录。
+- 工作台和问答追踪显示纠错动作。导出支持独立核验。公开站点的默认模型额度不变，独立 FastAPI 示例保持原流程。
+- 在 30 组受控配对试验中，对照组完成 7 组，启用恢复后完成 20 组。13 组可恢复故障全部修复，10 组应停止样本全部拦截。对照组是同版本检测后停止策略，模型响应由本地程序模拟。无新增真实模型实验。
+
+附件 recovery-results.json 为本次对照记录。其余附件包括早期版本的离线与真实模型实验，具体版本见各报告。

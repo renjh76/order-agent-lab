@@ -37,6 +37,10 @@ export function agentHealth(events){
   const modelMs=rows.flatMap(r=>r.spans.filter(s=>s.name==='provider').map(s=>s.ms)).filter(Number.isFinite);
   return {requests:rows.length,legacy:asks.length-rows.length,slow_ms:slowMs,
     completed:completed.length,approved:count(completed,x=>x.approved===true),
+    recovery:{recovered:count(completed,x=>x.recovery?.state==='recovered'),
+      stopped:count(rows,x=>x.recovery?.state==='stopped'),
+      rebuilt:count(completed,x=>x.recovery?.actions.some(a=>a.action==='recompute')),
+      rerouted:count(completed,x=>x.recovery?.actions.some(a=>a.action==='snapshot'))},
     repaired:count(completed,x=>x.rounds>1&&x.approved),adjusted:count(rows,x=>x.adjusted),
     blocked,failed,replayed:count(rows,x=>x.replay),fallback,
     calls:attempts.length,valid:providerOK,unknown:issues.missing,

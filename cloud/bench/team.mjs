@@ -40,7 +40,7 @@ async function setup(arm){
     return {status:res.status,value,ms:performance.now()-start};
   };
   const version=(await invoke('ready')).value.version;
-  assert.equal(version,arm==='original'?'1.5.0':'1.13.0');
+  assert.equal(version,arm==='original'?'1.5.0':'1.14.0');
   const mutate=async(op,payload)=>{
     const res=await invoke(op,{request_id:randomUUID(),revision,...payload});
     assert.equal(res.status,200);
@@ -111,7 +111,7 @@ async function faulty(arm){
       x.inject(key);
       const {status,value}=await x.ask(1,2,suite.cases[4][3]);
       const r=value.record?.result;
-      const repaired=['missingRule','missingFact'].includes(key);
+      const repaired=['missingRule','missingFact','badTotal','badPrice'].includes(key);
       const approved=r?.collaboration?.approved;
       const correct=repaired?status===200&&approved&&r.collaboration.rounds===2&&r.derived.average.price==='10.20'&&
         r.derived.released.total==='628.00'&&r.rules.some(t=>t.id==='C2'):status===409&&!r;
@@ -120,7 +120,8 @@ async function faulty(arm){
       out.push({key,status,action:status===409?'stop':approved?'repair':'unchecked'});
     }
     const after=await x.state();assert.deepEqual(after.ledger,before.ledger);
-    if(arm==='team')assert.equal(after.history.length,2);
+    if(arm==='team')assert.equal(after.history.length,4);
+    if(arm==='team')assert.equal(out.filter(x=>x.action==='repair').length,after.history.length);
     return out;
   }finally{x.close()}
 }
@@ -182,13 +183,14 @@ try{
   const single=await faulty('single'),team=await faulty('team');
   assert.equal(calls,0);
   await contract();
-  const report={sha,version:'1.13.0',node:process.version,measuredAt:new Date().toISOString(),rounds,summary,single,team};
+  const report={sha,version:'1.14.0',node:process.version,measuredAt:new Date().toISOString(),rounds,summary,single,team};
   assert.ok(summary.filter(x=>x.arm!=='original').every(x=>x.passed===24));
   assert.ok(summary.every(x=>x.calls===0&&x.tokens===0));
   if(measure)writeFileSync(url('team-results.json'),JSON.stringify(report,null,2)+'\n');
   else{
     const old=JSON.parse(readFileSync(url('team-results.json'),'utf8'));
-    assert.equal(sha,old.sha);assert.deepEqual(single,old.single);assert.deepEqual(team,old.team);
+    assert.equal(sha,old.sha);assert.deepEqual(single,old.single);// v1.14 allows one independently verified rebuild of a disputed derived number.
+    assert.deepEqual(team,old.team.map(x=>['badTotal','badPrice'].includes(x.key)?{...x,status:200,action:'repair'}:x));
     const stable=({p50,p95,...s})=>s;
     assert.deepEqual(summary.map(stable),old.summary.slice(1).map(stable));
   }

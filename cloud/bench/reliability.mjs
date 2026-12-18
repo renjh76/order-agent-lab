@@ -175,9 +175,10 @@ async function main(){
       const single=await test(d,{model,response,single:true,fault});
       const full=await test(d,{model,response,fault});
       assert.ok(single.team&&!single.team.pass);
-      if(fault==='missing')assert.ok(full.team.rounds===2&&full.team.facts&&full.team.scope&&!full.team.refs.length);
+      const repaired=fault==='missing'||(!prior&&fault==='cent');
+      if(repaired)assert.ok(full.team.rounds===2&&full.team.facts&&full.team.scope&&!full.team.refs.length);
       else assert.equal(full.status,409);
-      report.faults.push({model,fault,single:'unchecked',team:fault==='missing'?'repaired':'blocked'});
+      report.faults.push({model,fault,single:'unchecked',team:repaired?'repaired':'blocked'});
     }
   }
   for(const outage of ['bad','down','timeout'])report.outages.push(await test(d,{model:models[0],outage}));

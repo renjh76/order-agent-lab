@@ -510,3 +510,44 @@ def test_memory_flow_and_expiry(cloud, browser, width):
         assert not errors
     finally:
         context.close()
+
+@pytest.mark.parametrize("width", [375, 1280])
+def test_recovery_panel_and_trace(cloud, browser, width):
+    context = browser.new_context(viewport={"width": width, "height": 820}, locale="zh-CN")
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.set_default_timeout(6000)
+    try:
+        page.goto(cloud + "/ops#recovery")
+        expect(page.locator("#fixStory")).to_contain_text("10.20")
+        expect(page.locator("#recovery .numbers4")).to_contain_text("20 / 30")
+        expect(page.locator("#recovery .numbers4")).to_contain_text("10 / 10")
+        page.locator("#fixFilters button").nth(1).click()
+        expect(page.locator("#fixCases button")).to_have_count(10)
+        page.locator("#fixCases button").last.click()
+        expect(page.locator("#fixStory")).to_contain_text("刷新后重查")
+        page.locator("#fixFilters button").nth(2).click()
+        page.locator("#fixCases button").last.click()
+        expect(page.locator("#fixStory")).to_contain_text("未知")
+        with page.expect_download() as saved:
+            page.locator("#save").click()
+        data = json.loads(saved.value.path().read_text(encoding="utf8"))
+        assert data == json.loads((CLOUD / "bench/recovery-results.json").read_text(encoding="utf8"))
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.locator('#recovery a[href="/#recovery"]').click()
+        page.locator("#examplePair").click()
+        page.locator("#accept").click()
+        expect(page.locator("#reply")).to_contain_text("1600.00")
+        expect(page.locator("#evidence")).to_contain_text("补查缺失的规则")
+        expect(page.locator("#evidence")).to_be_visible()
+        expect(page.locator("#path")).to_contain_text("已纠错并复核")
+        page.locator("#openTrace").click()
+        expect(page.locator("#healthNotes")).to_contain_text("已纠错 1 次")
+        page.locator("#practice").click()
+        expect(page.locator("#healthNotes")).to_contain_text("停止回答 1 次")
+        page.locator("#traceFilter").select_option("retry")
+        expect(page.locator("#tracePanel")).to_contain_text("改用本地规则")
+        assert not errors
+    finally:
+        context.close()
