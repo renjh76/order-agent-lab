@@ -106,3 +106,5 @@ await send('state',null,409);
 await send('reset',make(0));
 assert.equal((await send('state')).orders.length,0);
 console.log('PASS dashboard, context, ledger, isolation, idempotency, conflicts, integrity, exports, refusal, visit/day/lifetime quotas');
+
+await import('./bench/lesson-test.mjs');

@@ -6,6 +6,12 @@
 
 按限价 10 元买入 100 股，冻结 1,000 元。40 股以 9.80 元成交，撤单时只退 600 元。成交支出 392 元，另外 8 元在成交时已经释放。Order Lab 把这笔账落实到逐笔流水，让助手引用证据解释金额，并支持脱离服务独立复算。
 
+## 看过解释后，你能自己算对下一单吗？
+
+[两笔撤单练习](https://order-lab-replay.fanghao378077.chatgpt.site/learn) · [汇总自愿反馈](https://order-lab-replay.fanghao378077.chatgpt.site/learn#report) · [试用与指标说明](docs/Lesson.md)
+
+先算一单，按流水区分成交退回的价差与撤单解冻，再用不同的股数和价格独立复算。两题均由模拟账本构建，不读取访客账户，也不调用模型。参与者可自愿复制结果码，复盘页在本地统计换题表现并导出汇总。此练习检验固定解释下的理解情况，不能用来宣称真实模型的准确率或转化提升。
+
 ## v1.16 · 关掉页面后，订单核验还能完成吗？
 
 [试用后台任务](https://order-lab-replay.fanghao378077.chatgpt.site/#queue) · [查看 20 组调度回放](https://order-lab-replay.fanghao378077.chatgpt.site/ops#queue) · [执行协议与复现](docs/Queue-v1.16.md)

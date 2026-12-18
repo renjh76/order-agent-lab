@@ -32,6 +32,64 @@ def cloud():
         app.wait(timeout=10)
 
 
+@pytest.mark.parametrize("width", [320, 375, 1280])
+def test_lesson_local_trial(cloud, browser, tmp_path, width):
+    context = browser.new_context(viewport={"width": width, "height": 820})
+    page = context.new_page()
+    page.set_default_timeout(4500)
+    errors, calls = [], []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("request", lambda req: calls.append(req.url))
+    try:
+        page.goto(cloud + "/learn")
+        assert page.locator("#confirmGuess").is_disabled()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert page.evaluate("document.querySelector('#progress').offsetHeight < 50")
+        first = page.locator(".big").inner_text()
+        page.locator("input[value=t]").check()
+        page.locator("#confirmGuess").click()
+        page.reload()
+        expect(page.locator("#reason")).to_contain_text("两次退回")
+        expect(page.locator("#proof")).to_contain_text(first)
+        page.locator("#next").click()
+        assert first != page.locator(".big").inner_text()
+        page.locator("input[value=c]").check()
+        page.locator("#confirmGuess").click()
+        page.get_by_role("button", name="成交价差").click()
+        page.evaluate("Object.defineProperty(navigator, 'clipboard', {value:undefined})")
+        page.locator("#copy").click()
+        code = page.locator("#receiptCode").input_value()
+        assert code.endswith("tc20")
+        page.locator("#restart").click()
+        page.locator("input[value=u]").check()
+        page.locator("#confirmGuess").click()
+        page.locator("#next").click()
+        page.locator("input[value=f]").check()
+        page.locator("#confirmGuess").click()
+        page.locator("#copy").click()
+        retry = page.locator("#receiptCode").input_value()
+        assert retry.endswith("uf01")
+        page.locator('a[href="/learn#report"]').click()
+        page.locator("#codes").fill("\n".join([code, code, retry, "<svg/onload=alert(1)>"]))
+        page.locator("#analyze").click()
+        expect(page.locator("#counts")).to_contain_text("有效 1 轮，重复 1 行，无效 1 行，冲突 0 轮，重练 1 轮")
+        expect(page.locator(".metric").nth(2)).to_contain_text("100.0%")
+        with page.expect_download() as download:
+            page.locator("#saveCsv").click()
+        out = tmp_path / "trial.csv"
+        download.value.save_as(out)
+        csv = out.read_text(encoding="utf-8-sig")
+        assert "首题未答对，换题答对,1,1,1.0000" in csv and code not in csv
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.locator("#clear").click()
+        assert not page.locator("#saveCsv").is_visible()
+        assert not errors
+        assert not [u for u in calls if "/api/" in u]
+        assert page.evaluate("localStorage.getItem('ol.key')") is None
+    finally:
+        context.close()
+
+
 @pytest.mark.parametrize("width", [375, 1280])
 def test_pair_workbench(cloud, browser, tmp_path, width):
     context = browser.new_context(viewport={"width": width, "height": 810}, locale="zh-CN")

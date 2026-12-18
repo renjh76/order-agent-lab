@@ -3,6 +3,7 @@ import {publicBench} from './bench/operations.mjs';
 import {scenarios} from './bench/scenarios.mjs';
 import {comparison} from './bench/comparison.mjs';
 import {reportHtml} from './bench/report.mjs';
+import {examples} from './bench/lesson.mjs';
 const read=p=>readFile(p,'utf8');
 await mkdir('dist/server',{recursive:true});
 await mkdir('dist/.openai',{recursive:true});
@@ -17,6 +18,10 @@ assets['/app.js']="'use strict';\n"+await read('src/queue-ui.js')+'\n'+await rea
 const header=assets['/'].slice(assets['/'].indexOf('<header>'),assets['/'].indexOf('</header>')+9)
   .replace('class="active" href="/"','href="/"').replace('href="/ops"','class="active" aria-current="page" href="/ops"');
 assets['/ops']=(await read('src/ops.html')).replace('<!-- NAV -->',header);
+assets['/learn']=(await read('src/learn.html')).replace('<!-- NAV -->',header.replace('class="active" aria-current="page" href="/ops"','href="/ops"'));
+assets['/learn.css']=await read('src/learn.css');
+assets['/learn.js']="'use strict';\nconst lessonCases="+JSON.stringify(examples)+";\n"+
+  await read('src/learn-core.js')+'\n'+await read('src/learn.js');
 assets['/ops.css']=await read('src/ops.css');
 const health=(await read('src/health.js')).replace('export function agentHealth','function agentHealth');
 assets['/ops.js']="'use strict';\nconst BENCH="+JSON.stringify(publicBench)+";\n"+health+'\n'+await read('src/live.js')+'\n'+stepText+'\n'+await read('src/queue-panel.js')+'\n'+await read('src/workflow-panel.js')+'\n'+await read('src/recovery-panel.js')+'\n'+await read('src/memory-panel.js')+'\n'+await read('src/react-panel.js')+'\n'+await read('src/composite-panel.js')+'\n'+await read('src/holdout.js')+'\n'+await read('src/ops.js');

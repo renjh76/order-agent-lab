@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>撤单的钱去哪了？ · Order Lab</title>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/learn.css">
+<script defer src="/learn.js"></script>
+</head>
+<body>
+<!-- NAV -->
+<main class="lab">
+  <section id="practice">
+    <div class="intro">
+      <div><h1 tabindex="-1" id="headline">撤单的钱去哪了？</h1><p id="caption">先看成交记录，再试着算一下撤单退回的金额。</p></div>
+      <ol aria-label="核对进度" id="progress"><li>试算</li><li>看流水</li><li>换一单</li><li>结果</li></ol>
+    </div>
+    <div class="spread">
+      <section id="ticket" class="receipt" aria-label="限价买单"></section>
+      <div class="desk">
+        <form id="guess">
+          <fieldset><legend>只算撤单这一步，可用余额增加了多少？</legend>
+          <p>本次模拟不收手续费。选最符合你判断的一项。</p>
+          <div id="choices"></div></fieldset>
+          <button id="confirmGuess" class="primary" disabled>查看资金流水</button>
+        </form>
+        <section id="explain" hidden>
+          <h2 id="verdict"></h2><p id="reason"></p>
+          <div id="events"></div>
+          <div id="proof"></div>
+          <button class="primary" id="next">换一笔订单试试</button>
+        </section>
+        <section id="feedback" hidden>
+          <h2>看完流水，还有哪里不清楚？</h2>
+          <p>选填。你可以复制结果发给邀请人，帮助改进解释。</p>
+          <div id="comments" role="group" aria-label="选择反馈"></div>
+          <button id="copy" class="primary">复制匿名结果</button>
+          <p id="copied" role="status"></p><input id="receiptCode" aria-label="手动复制结果码" readonly hidden>
+          <div class="extras"><a href="/">去工作台自定义订单</a><button type="button" class="link" id="restart">重新练习</button></div>
+        </section>
+      </div>
+    </div>
+    <p class="note" id="note">练习不影响模拟账户，不调用模型。进度保存在当前标签页，作答记录不会自动上传。</p>
+  </section>
+  <section id="report" hidden>
+    <div class="intro"><div><h1 tabindex="-1" id="reportTitle">撤单练习复盘</h1>
+    <p>只分析参与者自愿分享的结果码。粘贴内容仅在本机处理。</p></div><a href="/learn">返回练习</a></div>
+    <div class="reportGrid">
+      <section class="paper">
+        <label for="codes">结果码，每行一条</label>
+        <textarea id="codes" rows="7" spellcheck="false" maxlength="80000" placeholder="在练习结束时点「复制匿名结果」"></textarea>
+        <div class="extras"><button class="primary" id="analyze">生成复盘</button><button class="link" id="clear">清空</button></div>
+        <p id="counts" role="status"></p>
+      </section>
+      <section class="paper" aria-live="polite">
+        <h2>看完流水后，能独立算对另一单吗？</h2>
+        <div id="findings"><p>等待导入结果，尚无样本。</p></div>
+        <button class="outline" id="saveCsv" hidden>导出汇总 CSV</button>
+      </section>
+    </div>
+    <p class="note">仅统计有效的首次练习回执。同一轮去重，冲突与重练不计入。样本按练习计，无法跨设备识别同一人。自愿回传有选择偏差，两题难度也可能不同，结果不代表全站用户或因果效果。</p>
+  </section>
+  <footer><a href="/">模拟工作台</a><a href="/ops">运行监控</a><a href="/learn#report">汇总试用反馈</a></footer>
+  <noscript>请启用 JavaScript 以完成这两道练习。</noscript>
+</main>
+</body></html>

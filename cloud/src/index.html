@@ -5,7 +5,7 @@
 <header><div class="wrap top"><a class="logo" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#10324b"/><path d="M8 20h5c7 0 7-9 13-9h5M8 20h23M8 20h5c7 0 7 9 13 9h5" stroke="#69e7c1" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>Order Lab</a>
 <nav><a class="active" href="/">工作台</a><a href="/evaluation">模型评测</a><a href="/ops">运行监控</a><a href="/replay">案例回放</a><a href="https://github.com/renjh76/order-agent-lab" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M7 3H3v10h10V9M9 2h5v5M7 9l7-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></nav></div></header>
 <main class="wrap">
-<section class="heading"><div><h1>模拟交易工作台</h1><p>从一笔限价买单开始，跟踪每一笔资金变化。</p></div>
+<section class="heading"><div><h1>模拟交易工作台</h1><p>从一笔限价买单开始，跟踪每一笔资金变化。</p><a href="/learn" style="display:inline-block;margin-top:6px;font-weight:600">第一次来？用两笔订单练习撤单核算</a></div>
 <div class="actions"><button class="muted" id="reset">重置账户</button><button class="outline" id="example"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path d="M4 2l9 6-9 6z" fill="currentColor"/></svg>运行撤单示例</button></div></section>
 <div id="error" role="alert" hidden></div><div id="pending" hidden>上一笔操作未确认。<button id="retry">用原请求号重试</button><button id="refresh">刷新账本</button></div>
 <section class="balance" aria-label="模拟账户"><div class="strip"><span id="connection">正在连接模拟账户…</span><span>初始资金　¥10,000.00</span></div>
