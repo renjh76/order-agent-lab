@@ -38,6 +38,7 @@ function showTasks(execution){
 }
 function timeline(r,list){
   const path=$('path');path.replaceChildren();
+  if(r.queue)path.append(mk('p','后台核验 · 等待 '+r.queue.waiting_ms+' 毫秒，调度重试 '+r.queue.retries+' 次，接管 '+r.queue.takeovers+' 次。'));
   if(r.workflow)path.append(mk('p','分步核验 · '+r.workflow.completed+' 个节点完成，共 '+r.workflow.seq+' 个检查点，跨版本复用 '+r.workflow.retained+' 项，含暂停共 '+(r.workflow.elapsed_ms/1000).toFixed(1)+' 秒。'));
   if(!r.steps)return;
   const info=mk('div','');info.className='stepList';
@@ -108,7 +109,7 @@ function describeRouting(r){
   txt('routeNote',msg+' · '+detail+warning);
 }
 function disable(){
-  drawFlow();
+  drawFlow();queueControls();
   for(const id of ['submit','fill','example','cancel','reset','newTab','fillTab','ask','retry','refresh'])$(id).disabled=locked||(!db&&!['refresh','retry'].includes(id));
   $('ask').disabled=locked||!chosen;
   $('examplePair').disabled=locked||!db;
@@ -258,7 +259,7 @@ function remember(p){
   if(p)sessionStorage.setItem('ol.retry',JSON.stringify(p));else sessionStorage.removeItem('ol.retry');
 }
 async function load(){
-  db=await api('state');oid=localStorage.getItem('ol.selected');peer=sessionStorage.getItem('ol.peer')||'';render();tab(!!chosen?.open_quantity);
+  db=await api('state');await refreshJobs();oid=localStorage.getItem('ol.selected');peer=sessionStorage.getItem('ol.peer')||'';render();tab(!!chosen?.open_quantity);
 }
 async function run(fn){
   if(locked)return;locked=true;$('error').hidden=true;disable();
@@ -291,7 +292,7 @@ async function act(path,data={},repeat=false){
   db=res.state;
   db.workflow=flowActive(prior)&&prior.revision!==db.revision?{...prior,state:'stale'}:prior;
   if(path==='ask'){oid=body.order_id;peer=body.compare_order_id||'';render();show(res.record);$('answer').scrollIntoView({block:'nearest'});return}
-  choose(res.order_id);if(res.replayed)toast('已恢复原结果，没有重复记账');
+  choose(res.order_id);if(taskFeed?.jobs.length)await refreshJobs();if(res.replayed)toast('已恢复原结果，没有重复记账');
 }
 $('newTab').onclick=()=>tab(false);$('fillTab').onclick=()=>tab(true);
 for(const field of ['qty','size','price','limit'])$(field).oninput=amounts;
@@ -327,6 +328,7 @@ $('examplePair').onclick=async()=>{
     $('question').value=repair?'两笔委托从最初冻结到现在，资金去向能对上吗？':'对比两单的成交支出和剩余冻结';
     await act('ask',{question:$('question').value,order_id:main,compare_order_id:other,live:false});
     if(repair)$('answer').querySelector('details').open=true;
+    if(location.hash==='#queue'){$('question').value='两笔订单的初始冻结怎么分解？再算一下成交均价。';openQueue();toast('选择“提交三项核验”即可体验并行调度。');return}
     if(location.hash==='#workflow'&&!flowActive(db.workflow)){flowDemo();toast('问题已填好，请点击“创建任务”。');return}
     toast('已完成两单核验，可展开执行轨迹');
   });
@@ -341,8 +343,9 @@ $('refresh').onclick=()=>run(async()=>{await load();remember(null);toast('已刷
 try{
   session=localStorage.getItem('ol.key')||crypto.randomUUID().replaceAll('-','')+crypto.randomUUID().replaceAll('-','');
   localStorage.setItem('ol.key',session);remember(JSON.parse(sessionStorage.getItem('ol.retry')||'null'));amounts();run(async()=>{
-    bindFlow();await bindMemory();
+    bindFlow();bindQueue();await bindMemory();
     await load();startFlowUI();
+    if(location.hash==='#queue')openQueue();
     if(location.hash==='#memory')openMemory();
     if(location.hash==='#react'){
       if(chosen&&!peer)choosePrompt($('branchPrompt').dataset.prompt);

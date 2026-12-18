@@ -39,6 +39,7 @@ function drawDetail(r,review=false){
     r.outcome==='rejected'?'请检查输入内容和当前选中的模拟订单。':
     r.replay?'该次请求复用了已保存的答复，没有再次核验或计费。':'';
   const tell=[];
+  if(r.queue)tell.push('后台执行共 '+r.queue.elapsed+' 毫秒，含排队 '+r.queue.wait+' 毫秒，重试 '+r.queue.retries+' 次，接管 '+r.queue.takeovers+' 次。');
   if(r.workflow)tell.push('分步核验 '+r.workflow.done+'/'+r.workflow.total+'，重规划 '+r.workflow.replans+' 次，复用 '+r.workflow.retained+' 项。');
   if(r.recovery?.actions.length)tell.push(recoveryText(r.recovery.actions)+'。');
   if(r.memory){

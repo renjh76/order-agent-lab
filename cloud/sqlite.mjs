@@ -7,12 +7,12 @@ export function localDB(){
  const prepare=s=>{
    const q=raw.prepare(s);
    function bind(...args){
-     return {bind,first:async()=>q.get(...args)||null,run:async()=>({meta:q.run(...args)}),all:async()=>({results:q.all(...args)})}
+     return {bind,first:async()=>q.get(...args)||null,sync:()=>({meta:q.run(...args)}),run:async()=>({meta:q.run(...args)}),all:async()=>({results:q.all(...args)})}
    }return bind();
  };
  return {prepare,raw,async batch(stmts){
    raw.exec('BEGIN');
-   try{const results=[];for(const s of stmts)results.push(await s.run());raw.exec('COMMIT');return results}
+   try{const results=[];for(const s of stmts)results.push(s.sync());raw.exec('COMMIT');return results}
    catch(e){raw.exec('ROLLBACK');throw e}
  }};
 }

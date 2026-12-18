@@ -331,12 +331,33 @@ def verify_workflow(record):
             snapshots <= w['retries'], '最终检查点或复用统计不一致')
 
 
+def verify_queue(record):
+    """Check the queue receipt against the independently verified final checkpoint."""
+    result = record['result']
+    if not result or 'queue' not in result:
+        return
+    q = result['queue']
+    w = result.get('workflow')
+    fields = {'priority', 'created', 'started', 'finished', 'deadline', 'waiting_ms', 'elapsed_ms',
+              'retries', 'takeovers', 'checkpoints'}
+    require(isinstance(q, dict) and isinstance(w, dict) and set(q) == fields and
+            all(type(x) is int and x >= 0 for x in q.values()), '任务调度回执无效')
+    review = round(datetime.fromisoformat(record['started_at'].replace('Z', '+00:00')).timestamp() * 1000)
+    require(q['priority'] in (0, 1) and q['retries'] <= 2 and q['takeovers'] <= 2 and
+            q['checkpoints'] == w['seq'], '调度优先级、重试或检查点异常')
+    require(q['created'] == w['created'] <= q['started'] <= review <= q['finished'] < q['deadline']
+            and q['deadline'] == min(w['expires'], q['created'] + 120000) and
+            q['waiting_ms'] == q['started'] - q['created'] and
+            q['elapsed_ms'] == w['elapsed_ms'] == q['finished'] - q['created'], '调度耗时与执行时间不一致')
+
+
 def verify(record):
     """Verify every selected order, and recompute comparison data from both snapshots."""
     result = record['result'] or {}
     verify_memory(record)
     verify_recovery(result)
     verify_workflow(record)
+    verify_queue(record)
     comparison = result.get('comparison')
     secondary = record.get('compare_order_id')
     events = result.get('events', [])

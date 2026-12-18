@@ -8,7 +8,7 @@
 <main class="wrap">
 <section class="heading"><div><h1>运行监控</h1><p id="scope">仅显示当前模拟账户最近 24 小时内的操作。</p></div>
 <div class="actions"><button class="outline" id="refresh">刷新数据</button><button id="save" disabled>导出指标</button></div></section>
-<div class="switch" aria-label="查看数据"><a href="#live">Agent 追踪</a><a href="#mine">我的操作</a><a href="#load">并发测试</a><a href="#models">模型对照</a><a href="#retrieval">检索对照</a><a href="#team">协作评测</a><a href="#reliability">可靠性实测</a><a href="#routing">智能路由</a><a href="#holdout">泛化评测</a><a href="#composite">复合规划</a><a href="#react">多步规划</a><a href="#memory">记忆评测</a><a href="#recovery">纠错评测</a><a href="#workflow">任务续跑</a></div>
+<div class="switch" aria-label="查看数据"><a href="#live">Agent 追踪</a><a href="#mine">我的操作</a><a href="#load">并发测试</a><a href="#models">模型对照</a><a href="#retrieval">检索对照</a><a href="#team">协作评测</a><a href="#reliability">可靠性实测</a><a href="#routing">智能路由</a><a href="#holdout">泛化评测</a><a href="#composite">复合规划</a><a href="#react">多步规划</a><a href="#memory">记忆评测</a><a href="#recovery">纠错评测</a><a href="#workflow">任务续跑</a><a href="#queue">后台调度</a></div>
 <p role="status" id="notice" hidden></p>
 <section id="live" hidden>
 <div class="liveHead">
@@ -33,7 +33,7 @@
 </section>
 <section id="mine">
 <div class="line"><span class="caption" id="asof"></span>
-<div class="filter"><button data-op="all">全部</button><button data-op="ask">问答</button><button data-op="trade">模拟委托</button><button data-op="workflow">分步核验</button></div></div>
+<div class="filter"><button data-op="all">全部</button><button data-op="ask">问答</button><button data-op="trade">模拟委托</button><button data-op="workflow">分步核验</button><button data-op="queue">后台任务</button></div></div>
 <div class="numbers4" id="metrics"></div>
 <div class="split">
 <section class="card"><div class="line"><h2>请求耗时</h2><small id="p50"></small></div>
@@ -43,6 +43,6 @@
 <section class="card"><div class="line"><h2>操作记录</h2><label><input type="checkbox" id="unusual"> 仅看异常、澄清、重试与修正</label></div><p id="breakdown"></p><div id="historyTable"></div></section>
 <p class="foot">统计提交、成交、撤单和问答，最多保留最近 120 条供查看。加载页面、重置、未通过鉴权或限流的请求不计入。耗时截至业务响应生成，不含指标写入和浏览器传输。费用以有用量记录的调用按峰时单价估算。重置会清空指标，不恢复模型额度。</p>
 </section>
-<section id="load" hidden></section><section id="models" hidden></section><section id="retrieval" hidden></section><section id="team" hidden></section><section id="reliability" hidden></section><section id="routing" hidden></section><section id="holdout" hidden></section><section id="composite" hidden></section><section id="react" hidden></section><section id="memory" hidden></section><section id="recovery" hidden></section><section id="workflow" hidden></section>
+<section id="load" hidden></section><section id="models" hidden></section><section id="retrieval" hidden></section><section id="team" hidden></section><section id="reliability" hidden></section><section id="routing" hidden></section><section id="holdout" hidden></section><section id="composite" hidden></section><section id="react" hidden></section><section id="memory" hidden></section><section id="recovery" hidden></section><section id="workflow" hidden></section><section id="queue" hidden></section>
 <footer><a href="/">返回工作台</a><a href="https://github.com/renjh76/order-agent-lab/blob/main/docs/Operations-v1.4.md">复现方法</a><a href="https://api-docs.deepseek.com/quick_start/pricing/">DeepSeek 官方定价</a></footer>
 </main></body></html>

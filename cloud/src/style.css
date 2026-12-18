@@ -69,3 +69,19 @@ ol{list-style:none;padding:0;counter-reset:step;margin-top:20px}li{counter-incre
 #flowNodes li[data-state=done]{background:#def3ec;color:#105749}
 #flowNodes li[data-state=ready],#flowNodes li[data-state=retry]{background:#fff0ce;color:#764c0b}
 #flowNodes small{width:100%;font-size:.79rem;line-height:1.5}
+
+#queueBox{border:1px solid #bfd8d4;background:#f6fbfa;border-radius:12px;margin:16px 0;padding:14px 16px;overflow-wrap:anywhere}
+#queueBox summary{cursor:pointer;color:#105c50;font-weight:650}
+#queueBox .jobBar,#queueBox .jobHead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:9px 0}
+#queueBox .jobHead{align-items:start;justify-content:space-between}
+#queueBox .jobBar button,#queueBox label,#queueBox input{width:auto;margin:0}
+#queueBox label{display:flex;align-items:center;gap:5px;cursor:pointer}
+#queueBox a,#queueSummary,#queueBox label,#queueBox .link{font-size:.9rem}
+#queueList{display:grid;gap:8px;max-height:448px;overflow:auto}
+.jobRow{padding:10px 14px;border-radius:9px;border:1px solid #dce9e7;background:white}
+.jobRow .jobHead strong{flex:1;min-width:120px;font-size:1rem}
+.jobRow .jobHead b{font-size:.88rem;color:#8b4b10}
+.jobRow small{display:block;color:#475e6b;font-size:.86rem;line-height:1.55}
+.jobRow[data-phase=completed] b{color:#0b705d}
+.jobRow[data-phase=running] b{color:#145fa3}
+#queueBox .jobRow .jobBar{margin-bottom:0}

@@ -1,0 +1,223 @@
+{
+  "version": "1.16.0",
+  "rows": [
+    {
+      "id": "closed",
+      "group": "schedule",
+      "label": "提交后关闭页面",
+      "answers": 1,
+      "retries": 0,
+      "takeovers": 0,
+      "states": [
+        "completed"
+      ]
+    },
+    {
+      "id": "priority",
+      "group": "schedule",
+      "label": "三项任务优先级与双槽并发",
+      "answers": 3,
+      "retries": 0,
+      "takeovers": 0,
+      "states": [
+        "completed",
+        "completed",
+        "completed"
+      ]
+    },
+    {
+      "id": "capacity",
+      "group": "schedule",
+      "label": "队列满时整批拒绝",
+      "answers": 4,
+      "retries": 0,
+      "takeovers": 0,
+      "states": [
+        "completed",
+        "completed",
+        "completed",
+        "completed"
+      ]
+    },
+    {
+      "id": "dedup",
+      "group": "schedule",
+      "label": "重复提交与请求号冲突",
+      "answers": 1,
+      "retries": 0,
+      "takeovers": 0,
+      "states": [
+        "completed"
+      ]
+    },
+    {
+      "id": "pause",
+      "group": "control",
+      "label": "暂停与继续保留检查点",
+      "answers": 1,
+      "retries": 0,
+      "takeovers": 0,
+      "states": [
+        "completed"
+      ]
+    },
+    {
+      "id": "cancel",
+      "group": "control",
+      "label": "提交答案前取消任务",
+      "answers": 0,
+      "retries": 0,
+      "takeovers": 0,
+      "states": [
+        "cancelled"
+      ]
+    },
+    {
+      "id": "stale",
+      "group": "control",
+      "label": "成交变化后确认重规划",
+      "answers": 1,
+      "retries": 0,
+      "takeovers": 0,
+      "states": [
+        "completed"
+      ]
+    },
+    {
+      "id": "reset",
+      "group": "control",
+      "label": "重置后迟到结果不可写入",
+      "answers": 0,
+      "retries": 0,
+      "takeovers": 0,
+      "states": []
+    },
+    {
+      "id": "takeover",
+      "group": "recovery",
+      "label": "租约到期后接管，旧进程晚到",
+      "answers": 1,
+      "retries": 0,
+      "takeovers": 1,
+      "states": [
+        "completed"
+      ]
+    },
+    {
+      "id": "retry",
+      "group": "recovery",
+      "label": "暂时性存储故障后退避重试",
+      "answers": 1,
+      "retries": 1,
+      "takeovers": 0,
+      "states": [
+        "completed"
+      ]
+    },
+    {
+      "id": "exhaust",
+      "group": "recovery",
+      "label": "连续失败达到重试上限",
+      "answers": 0,
+      "retries": 2,
+      "takeovers": 0,
+      "states": [
+        "failed"
+      ]
+    },
+    {
+      "id": "timeout",
+      "group": "recovery",
+      "label": "超出任务时限停止提交",
+      "answers": 0,
+      "retries": 0,
+      "takeovers": 0,
+      "states": [
+        "timeout"
+      ]
+    },
+    {
+      "id": "rollback",
+      "group": "recovery",
+      "label": "终态与历史记录事务回滚",
+      "answers": 0,
+      "retries": 0,
+      "takeovers": 0,
+      "states": [
+        "failed"
+      ]
+    },
+    {
+      "id": "scope",
+      "group": "safety",
+      "label": "跨账户不可查结果或取消",
+      "answers": 1,
+      "retries": 0,
+      "takeovers": 0,
+      "states": [
+        "completed"
+      ]
+    },
+    {
+      "id": "reject",
+      "group": "safety",
+      "label": "拒绝付费参数与伪造结果",
+      "answers": 0,
+      "retries": 0,
+      "takeovers": 0,
+      "states": []
+    },
+    {
+      "id": "runtime",
+      "group": "safety",
+      "label": "无后台运行能力时明确拒绝",
+      "answers": 0,
+      "retries": 0,
+      "takeovers": 0,
+      "states": []
+    },
+    {
+      "id": "checksum",
+      "group": "safety",
+      "label": "排队进度损坏时拒绝执行",
+      "answers": 0,
+      "retries": 0,
+      "takeovers": 0,
+      "states": [
+        "corrupt"
+      ]
+    },
+    {
+      "id": "sweep",
+      "group": "recovery",
+      "label": "独立调度接管已失联的执行器",
+      "answers": 1,
+      "retries": 0,
+      "takeovers": 1,
+      "states": [
+        "completed"
+      ]
+    },
+    {
+      "id": "fence",
+      "group": "recovery",
+      "label": "连续丢失租约后停止接管",
+      "answers": 0,
+      "retries": 0,
+      "takeovers": 2,
+      "states": [
+        "failed"
+      ]
+    },
+    {
+      "id": "history",
+      "group": "safety",
+      "label": "问答历史已满时保护旧记录",
+      "answers": 0,
+      "retries": 0,
+      "takeovers": 0,
+      "states": []
+    }
+  ],
+  "external": 0
+}

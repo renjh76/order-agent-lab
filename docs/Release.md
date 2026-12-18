@@ -1,8 +1,8 @@
-## Order Lab v1.15.0 · 分步核验与断点续跑
+## Order Lab v1.16.0 · 异步核验与后台调度
 
-[试用分步核验](https://order-lab-replay.fanghao378077.chatgpt.site/#workflow) · [查看 20 项回放](https://order-lab-replay.fanghao378077.chatgpt.site/ops#workflow) · [执行协议与复现](https://github.com/renjh76/order-agent-lab/blob/v1.15.0/docs/Workflow-v1.15.md)
+[试用后台任务](https://order-lab-replay.fanghao378077.chatgpt.site/#queue) · [查看 20 组调度回放](https://order-lab-replay.fanghao378077.chatgpt.site/ops#queue) · [执行协议与复现](https://github.com/renjh76/order-agent-lab/blob/v1.16.0/docs/Queue-v1.16.md)
 
-- 工作台展示前置依赖、当前批次、证据版本和恢复状态。支持暂停、刷新续跑、取消和逐批推进。
-- 账本发生变化时暂停。确认重新规划后，保留未受影响的订单结果，重新核验账户资金和最终答案。两个窗口同时操作时，仅有一个可以提交同一检查点。
-- 20 个受控场景中，14 个完成，6 个按预期停止或失效。Python 独立复核 14 份完成记录并拒绝 12 份异常修改。报告见 workflow-results.json，其他附件保留各自原版的实验条件。
-- 本次只扩展云端 Worker 的规则执行路径。每账户保留一个任务，最长 30 分钟，关闭页面后不再自动推进。普通问答、付费额度和独立 FastAPI 示例保持原流程。未新增真实模型实验。
+- 新增单项提交与三项批量核验。提交成功后由 Worker 推进任务，关闭页面不影响已获得的后台执行时间。支持优先处理、暂停、继续、取消及按新账本重规划。
+- 每账户最多 4 项活动任务、2 项并发。原子领取、8 秒租约、版本检查与事务提交共同防止旧执行器覆盖新结果。进度在 D1 保存，模型预算保持不变。
+- 本次 queue-results.json 覆盖 20 组隔离调度测试。15 份完成记录通过独立核验，10 份异常回执均被拒绝。其他附件沿用各自实验版本。
+- 仅云端 Worker 和配套本地演示新增后台任务。采用本地规则，不调用付费模型。公网依靠提交和后续请求触发调度，未配置常驻定时巡检。

@@ -610,3 +610,67 @@ def test_resumable_workflow(cloud, browser, width):
         assert not errors
     finally:
         context.close()
+
+@pytest.mark.parametrize("width", [375, 1280])
+def test_queue_runs_after_page_closes(cloud, browser, width):
+    from time import monotonic, sleep
+
+    context = browser.new_context(viewport={"width": width, "height": 850}, locale="zh-CN")
+    errors = []
+    context.on("page", lambda p: p.on("pageerror", lambda error: errors.append(str(error))))
+    context.set_default_timeout(8000)
+    try:
+        page = context.new_page()
+        page.goto(cloud + "/ops#queue")
+        expect(page.locator("#queueStory")).to_contain_text("14 个节点")
+        expect(page.locator("#queue .numbers4")).to_contain_text("15 条")
+        page.locator("#queueFilters button").nth(2).click()
+        expect(page.locator("#queueStory")).to_contain_text("接管")
+        with page.expect_download() as saved:
+            page.locator("#save").click()
+        assert json.loads(saved.value.path().read_text(encoding="utf8")) == json.loads(
+            (CLOUD / "bench/queue-results.json").read_text(encoding="utf8"))
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.locator('#queue a[href="/#queue"]').click()
+        page.locator("#examplePair").click()
+        page.locator("#accept").click()
+        expect(page.locator("#reply")).to_contain_text("612.00")
+        headers = {"X-Lab-Key": page.evaluate("localStorage.getItem('ol.key')")}
+        with page.expect_response(lambda r: r.url.endswith('/api/queue') and r.status == 202) as res:
+            page.locator("#queueBatch").click()
+        assert len(res.value.json()["runs"]) == 3
+        page.close()
+        # Only read the passive queue endpoint. Reloading /state could trigger recovery.
+        limit = monotonic() + 8
+        while monotonic() < limit:
+            tasks = context.request.get(cloud + "/api/queue", headers=headers).json()["jobs"]
+            if len(tasks) == 3 and all(j["phase"] == "completed" for j in tasks):
+                break
+            sleep(.1)
+        else:
+            pytest.fail("background queue did not finish after closing the page")
+        page = context.new_page()
+        page.goto(cloud + "/#queue")
+        expect(page.locator("#queueCount")).to_contain_text("完成 3")
+        expect(page.locator("#queueList .jobRow")).to_have_count(3)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.locator("#queueList .jobRow").nth(1).get_by_text("查看结果").click()
+        expect(page.locator("#reply")).to_contain_text("10.20")
+        expect(page.locator("#path")).to_contain_text("后台核验")
+        with page.expect_download() as saved:
+            page.locator("#export").click()
+        verify(json.loads(saved.value.path().read_text(encoding="utf8")))
+        page.locator("#openTrace").click()
+        expect(page.locator("#tracePanel")).to_contain_text("后台执行")
+        page.goto(cloud + "/#queue")
+        page.locator("#question").fill("查成交均价")
+        page.locator("#queueHigh").check()
+        page.locator("#queueAdd").click()
+        expect(page.locator("#queueCount")).to_contain_text("完成 4")
+        expect(page.locator("#queueList .jobRow").first).to_contain_text("优先")
+        page.locator("#reset").click()
+        page.locator("#accept").click()
+        expect(page.locator("#queueList .jobRow")).to_have_count(0)
+        assert not errors
+    finally:
+        context.close()
